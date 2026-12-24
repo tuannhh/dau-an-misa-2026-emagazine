@@ -10,3 +10,4 @@ test('mọi chặng ánh sáng đều có kịch bản', () => { for (const m of
 test('liên kết nội bộ đều có đích', () => { for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), m[1]) })
 test('không còn chữ undefined', () => assert.ok(!/undefined|NaN/.test(html)))
 test('gói media khớp cỡ và định dạng', () => { if (!fs.existsSync('src/media/meta.json')) return; for (const g of new Set(DS.map(m => m.goi))) for (const d of ['avif', 'webp']) for (const c of ['lon', 'nho']) assert.ok(fs.existsSync(`src/media/goi-${g}-${d}-${c}.js`), g + d + c) })
+test('bản đồ chương 1 có đủ Hoàng Sa, Trường Sa và 34 tỉnh, thành phố', async () => { const VN = (await import('../src/gl/viet-nam.js')).default; assert.equal(VN.tinh.length, 34); assert.ok(VN.hoangSa.length >= 10); assert.ok(VN.truongSa.length >= 20); assert.match(html, /Quần đảo<br>Hoàng Sa/); assert.match(html, /Quần đảo<br>Trường Sa/) })

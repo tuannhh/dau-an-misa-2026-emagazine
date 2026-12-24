@@ -33,3 +33,21 @@
 **Đã làm:** lưới 12 cột, sáu nấc khoảng cách, tiêu đề chỉ xuống dòng giữa cụm, thêm câu dẫn cho 26 mục (chia lại chữ cũ, không thêm dữ kiện); số 26 ghép từ 26 mảnh chứa ảnh thật; logo NVIDIA trên nắp tản nhiệt kèm ghi chú nhãn hiệu; tắt hạt sau phần chữ. Codex soát mã, Antigravity soát hình.
 **Why:** 26 mảnh ứng với 26 dấu ấn nên bìa vừa là hình chính vừa là mục lục, tương tác có nghĩa chứ không chỉ trang trí.
 **Tài liệu kèm theo:** 05, 06, 07, 09.
+
+### 7. Đưa lên Vercel (24/12/2026)
+**Yêu cầu:** chủ dự án muốn deploy bản làm lại lên Vercel.
+**Đã làm:** tạo dự án `dau-an-misa-2026`, đưa bản đóng gói giống hệt cổng 8150, thêm `vercel.json`.
+**Why:** lấy từ container để bản công khai đúng bản đã kiểm, không lộ mã nguồn và memory bank.
+**Tài liệu kèm theo:** 07.
+
+### 8. Linh vật chạm vào chữ, bản đồ Việt Nam, câu mở 2027 (24/12/2026)
+**Yêu cầu:** câu mở năm 2027 gọn một đến hai dòng và bùng nổ hơn; linh vật ở bìa gần và tương tác với chữ; thay hình con chip ở mở chương 1 bằng hình thể hiện tầm vóc nhiệm vụ quốc gia.
+**Đã làm:** ba tư thế linh vật mới (Codex vẽ); bản đồ Việt Nam có Hoàng Sa, Trường Sa với đường truyền từ Hà Nội tới 34 tỉnh, thành phố; vụ nổ sáng ném chữ lên thành hai dòng; sửa lỗi chữ xếp dọc trên màn rất rộng.
+**Why:** nhiệm vụ được giao ở cấp quốc gia, hỗ trợ doanh nghiệp cả nước, nên bản đồ nói đúng ý hơn hình con chip.
+**Tài liệu kèm theo:** 06, 09.
+
+### 9. Nền mạch sống (24/12/2026)
+**Yêu cầu:** nền có hiệu ứng công nghệ, nhìn ấn tượng hơn.
+**Đã làm:** bản mạch sống chạy tín hiệu trên toàn trang, phản ứng theo chuột, cú bấm và tốc độ cuộn; mặt sàn mạch theo phối cảnh ở bìa; dải sáng xanh trôi chậm.
+**Why:** bản thử đầu cho mọi đường mạch cùng hiện, chữ bị rối, nên chỉ giữ một phần đường luôn hiện.
+**Tài liệu kèm theo:** 06.

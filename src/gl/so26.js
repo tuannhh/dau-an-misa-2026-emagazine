@@ -91,6 +91,7 @@ export function taoSo26({ nhe = false } = {}) {
     /** Điểm trên màn hình (tọa độ -1..1) chạm vào chỗ nào của số 26: { x, y, i }, i = -1 nếu ngoài nét. */
     tia(nx, ny, camera) { im.copy(so.matrixWorld).invert(); v3.set(nx, ny, .5).unproject(camera).applyMatrix4(im); g3.copy(camera.position).applyMatrix4(im); const t = (.06 - g3.z) / (v3.z - g3.z), x = g3.x + (v3.x - g3.x) * t, y = g3.y + (v3.y - g3.y) * t
       return { x, y, i: BIA.manh.findIndex(m => m.d.some(pl => trong(x, y, pl[0]))) } },
+    tamManh: i => BIA.manh[i].t,
     chieu(i, camera) { const [x, y] = BIA.manh[i].t; v3.set(x, y, .6).applyMatrix4(so.matrixWorld).project(camera); return { x: v3.x * .5 + .5, y: .5 - v3.y * .5 } },
     capNhat(giay, dt, { tan, mo, vao, chuot, luc, tinh }) {
       u.uTime.value = giay; u.uTan.value = tan; u.uMo.value = mo; u.uVao.value = vao; dangSong += dt; u.uSong.value = tinh ? 9 : dangSong

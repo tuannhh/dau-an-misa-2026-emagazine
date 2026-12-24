@@ -33,3 +33,17 @@ Chưa có. Ảnh Docker chạy được ở bất kỳ máy chủ nào; đặt H
 - Kho git mới có trên máy, chưa đẩy lên GitHub; `D:\_git` không được Drive sao lưu nên lịch sử chỉ có một bản.
 - Chưa thử trên điện thoại thật và Safari.
 - Các điểm nội dung chờ xác nhận: xem bảng ở 05.
+
+## Vercel (công khai trên internet)
+- Địa chỉ: https://dau-an-misa-2026.vercel.app, dự án `dau-an-misa-2026`, gói Hobby. Deploy bằng CLI, không nối với GitHub.
+- Chỉ đưa lên bản đã đóng gói lấy từ container `web`, không đưa mã nguồn. `vercel.json` lặp lại các header của `nginx/`; sửa một bên thì sửa cả bên kia.
+- Deploy lại (Git Bash), sau khi đã `docker compose up -d --build web`:
+```
+S=<thư mục trống tên dau-an-misa-2026, ngoài dự án>
+MSYS_NO_PATHCONV=1 docker compose exec -T web tar -C /usr/share/nginx/html --exclude='*.gz' --exclude=50x.html -cf - . | tar -C "$S" -xf -
+cp vercel.json "$S/"; cd "$S"; printf '.env*\n.gitignore\n' > .vercelignore
+vercel link --yes --project dau-an-misa-2026; rm -f .env.local
+ls index.html assets && vercel deploy --prod --yes
+```
+- Thiếu `MSYS_NO_PATHCONV=1` thì Git Bash đổi sai đường dẫn, `tar` không chép gì và Vercel nhận trang trống. `vercel link` tự tạo `.env.local` chứa mã truy cập, phải xóa.
+- Kiểm sau khi deploy: `GOC=https://dau-an-misa-2026.vercel.app/ node thu/kiem.mjs bia` (và `biadt`, `tuongtac`, `tocdo`).

@@ -16,7 +16,7 @@ export const BAI = {
     ],
   },
   chuong: [
-    { id: 1, ten: 'Tự hào|vị thế quốc gia', tu: 1, den: 11, canh: 'canh1', chang: 'c1',
+    { id: 1, ten: 'Tự hào|vị thế quốc gia', tu: 1, den: 11, banDo: ['Nhiệm vụ quốc gia năm 2026', 'Làm chủ AI Agent|tự vận hành'], chang: 'c1',
       dan: 'Một nhiệm vụ quốc gia được giao, một loạt danh hiệu được trao. Đằng sau mỗi tấm bằng khen là một việc cụ thể MISA đã làm cùng doanh nghiệp, hộ kinh doanh và cơ quan nhà nước.' },
     { id: 2, ten: 'Tiên phong|làm chủ AI', tu: 12, den: 16, canh: 'canh2', chang: 'c2',
       dan: 'Muốn đi đường dài với AI, phải tự dựng được nhà máy của mình. Đây là chương về hạ tầng, con người và cách làm phần mềm kiểu mới.' },
@@ -193,5 +193,5 @@ export const BAI = {
       ],
       anh: {}, nguon: [M('157427/misa-va-pvcombank-ky-ket-hop-tac-trien-khai-giai-phap-tai-chinh-so-cho-khach-hang/', 'MISA (PVcomBank)'), M('157719/misa-va-lotte-finance-hop-tac-thuc-day-giai-phap-tai-chinh-so-cho-khach-hang/', 'MISA (LOTTE Finance)'), M('157789/', 'MISA (HDBank)')] },
   },
-  ket: { tren: ['Bước vào năm 2027,', 'mục tiêu mới, hành động mới'], ba: ['Tận tâm phụng sự', 'Làm chủ AI', 'Phát triển bền vững'], duoi: 'Tiếp nối niềm tự hào và viết tiếp những dấu ấn mới!' },
+  ket: { tren: ['Bước vào năm 2027,', 'mục tiêu mới,|hành động mới'], ba: ['Tận tâm phụng sự', 'Làm chủ AI', 'Phát triển bền vững'], duoi: 'Tiếp nối niềm tự hào và viết tiếp những dấu ấn mới!' },
 }

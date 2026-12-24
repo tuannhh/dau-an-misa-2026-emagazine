@@ -20,7 +20,7 @@ export async function taoBia(gl, { giam, nhe, den }) {
     the.classList.add('co'); if (innerWidth < 1000) return
     // Thẻ đứng ngoài cụm chữ, cùng bên với chữ số đang chọn
     const w = the.offsetWidth, h = the.offsetHeight, nua = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bia-rong')) / 2
-    const x = Math.max(20, Math.min(innerWidth - w - 20, i < 13 ? innerWidth / 2 - nua - w - 14 : innerWidth / 2 + nua + 14)), y = Math.max(84, innerHeight - h - 150)   // đứng thấp để không che mặt linh vật
+    const x = Math.max(20, Math.min(innerWidth - w - 20, i < 13 ? innerWidth / 2 - nua - w - 14 : innerWidth / 2 + nua + 14)), y = 92   // đứng cao, phía trên đầu linh vật
     the.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`
   }
   function chon(i) { if (khoang) return; const moi = i !== nay || tuDong >= 0; tuDong = -1; if (moi) { nay = i; b.chon(i); hienThe(i) } dinh.classList.toggle('tro', i >= 0) }
@@ -59,16 +59,37 @@ export async function taoBia(gl, { giam, nhe, den }) {
     const a = k && $(`.bia-chuong [data-khoang="${k}"]`); a ? b.sangKhoang(+a.dataset.tu, +a.dataset.den) : b.sangKhoang(0)
   }
   nhomChuong.forEach(a => {
-    a.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; cuoiCung = performance.now(); sang(+a.dataset.khoang)
-      if (!giam && a.classList.contains('lv')) gsap.fromTo(a.firstElementChild, { y: 0 }, { y: -20, duration: .24, yoyo: true, repeat: 1, ease: 'power2.out' }) })
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; cuoiCung = performance.now(); sang(+a.dataset.khoang) })
     a.addEventListener('pointerleave', () => { cuoiCung = performance.now(); sang(0) })
     a.addEventListener('focus', () => a.matches(':focus-visible') && sang(+a.dataset.khoang)); a.addEventListener('blur', () => sang(0))
   })
-  // Linh vật dịch theo chuột, xa gần khác nhau
-  if (!giam && !nhe) {
-    const dich = (s, truc) => gsap.quickTo(s, truc, { duration: .9, ease: 'power3' })
-    const lop = [['.m1', 34], ['.m2', 16], ['.m3', 18], ['.m4', 40]].map(([s, k]) => [dich(s, 'x'), dich(s, 'y'), k])
-    addEventListener('pointermove', e => { if (scrollY > innerHeight) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; for (const [fx, fy, k] of lop) { fx(-x * k); fy(-y * k * .6) } }, { passive: true })
+  // ---- Linh vật bám vào chữ: một bạn đẩy số 2, một bạn vịn số 6, OneAI ngồi trong vòng số 6, AVA bay tới chỉ vào mảnh đang sáng.
+  // Điểm bám tính lại mỗi khung hình nên khi cụm chữ nghiêng, xoay thì linh vật đi theo.
+  const mc = $('.bia-mc'), dat = s => { const e = $(s); return { e, img: $$('img', e), x: gsap.quickSetter(e, 'x', 'px'), y: gsap.quickSetter(e, 'y', 'px') } }
+  const day = dat('.m2'), vin = dat('.m3'), ngoi = dat('.m1'), bay = dat('.m4'); let ax = null, ay = 0, truoc = performance.now(), co = {}
+  const doCo = () => { for (const [k, o] of Object.entries({ day, vin, ngoi, bay })) co[k] = [o.e.offsetWidth, o.e.offsetHeight] }
+  mc.classList.add('neo'); addEventListener('resize', () => setTimeout(doCo, 200)); mc.querySelectorAll('img').forEach(i => i.addEventListener('load', doCo)); doCo()
+  gl.nghe(() => {
+    if (scrollY > innerHeight * 1.2) return
+    const rong = innerWidth >= 1000, now = performance.now(), dt = Math.min(.05, (now - truoc) / 1000); truoc = now
+    if (rong) { const a = b.diem(-4.3, -1.15), c = b.diem(4.36, -.25); day.x(a.x - co.day[0] + 5); day.y(a.y - co.day[1] * .26); vin.x(c.x - 5); vin.y(c.y - co.vin[1] * .2) }
+    const n = b.diem(2.14, -1.24, .5); ngoi.x(n.x - co.ngoi[0] / 2); ngoi.y(n.y - co.ngoi[1] * .75)
+    // AVA: đầu ngón tay ở khoảng (10%, 19%) của ảnh
+    const m = nay >= 0 && !khoang ? b.tamManh(nay) : null, t = m ? b.diem(m[0] + .32, m[1] - .3, .9) : b.diem(rong ? 4.65 : 3.9, rong ? 2.75 : 2.5), k = giam ? 1 : 1 - Math.exp(-dt * 5.5)
+    const tx = Math.min(innerWidth - co.bay[0] * .8, t.x - co.bay[0] * .1), ty = t.y - co.bay[1] * .19; if (ax === null) { ax = tx; ay = ty }
+    const vx = (tx - ax) * k; ax += vx; ay += (ty - ay) * k; bay.x(ax); bay.y(ay + (giam ? 0 : Math.sin(now / 520) * 4)); bay.img[0].style.transform = `rotate(${Math.max(-16, Math.min(16, vx * 1.6)).toFixed(2)}deg)`
+  })
+  // Chạm tới là có phản ứng: đẩy, kéo cả cụm chữ, hoặc nhún một cái cho sóng lan ra
+  const daySo = (luc = .5) => { if (giam) return; gsap.timeline({ overwrite: true }).to(day.img, { x: -14, rotation: -3, duration: .22, ease: 'power2.out' }).to(day.img, { x: 0, rotation: 0, duration: .5, ease: 'elastic.out(1,.5)' }); gsap.delayedCall(.24, () => { b.xoay(luc, 0); b.song(-4.3, -1.1) }) }
+  const keoSo = (luc = .5) => { if (giam) return; gsap.timeline({ overwrite: true }).to(vin.img, { x: 12, rotation: 3, duration: .3, ease: 'power2.out' }).to(vin.img, { x: 0, rotation: 0, duration: .7, ease: 'elastic.out(1,.5)' }); b.xoay(-luc, 0); b.song(4.3, -.3) }
+  const nhun = () => { if (giam) return; gsap.timeline({ overwrite: true }).to(ngoi.img, { y: -26, scaleY: 1.06, duration: .24, ease: 'power2.out' }).to(ngoi.img, { y: 0, scaleY: 1, duration: .24, ease: 'power2.in', onComplete: () => b.song(2.1, -1.2) }).fromTo(ngoi.img, { scaleY: .88 }, { scaleY: 1, duration: .5, ease: 'elastic.out(1,.4)' }) }
+  gsap.set([...day.img, ...vin.img], { transformOrigin: '50% 100%' }); gsap.set(ngoi.img, { transformOrigin: '50% 75%' })
+  for (const [o, f] of [[day, daySo], [vin, keoSo], [ngoi, nhun]]) o.e.addEventListener('pointerenter', e => e.pointerType !== 'touch' && f())
+  if (!giam) {
+    // Vào cảnh sau khi 26 mảnh ghép xong
+    gsap.fromTo(day.img, { xPercent: -130, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .8, delay: 1.5, ease: 'power3.in', onComplete: () => daySo(.55) }); gsap.fromTo(vin.img, { xPercent: 120, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1, delay: 1.7, ease: 'power3.out' })
+    gsap.fromTo(ngoi.img, { yPercent: -260, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, delay: 2.1, ease: 'bounce.out', onComplete: () => b.song(2.1, -1.2) }); gsap.fromTo(bay.img, { opacity: 0 }, { opacity: 1, duration: .6, delay: 2.3 })
+    let luot = 0; setInterval(() => { if (document.hidden || gio || khoang || !oBia() || innerWidth < 1000 || performance.now() - cuoiCung < 5000) return; [daySo, nhun, keoSo][luot++ % 3](.32) }, 5200)
   }
 
   // ---- Khi không ai chạm vào, các mảnh lần lượt tự sáng theo thứ tự 1 đến 26

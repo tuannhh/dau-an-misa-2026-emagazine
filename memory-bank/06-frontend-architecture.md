@@ -13,6 +13,9 @@
 | `src/gl/hinh-vi-mach.js` | Chip AI và đường mạch, chương 1 |
 | `src/gl/hinh-diem.js` | Phần mềm, bộ não, bầy agent, phố chợ, đồng hồ, mạng lưới, con đường |
 | `src/gl/so26.js`, `manh-26.js` | Cụm "DẤU ẤN MISA 26": 26 mảnh, mỗi mảnh một dấu ấn; `manh-26.js` do `cong-cu/lam-manh-26.mjs` sinh ra |
+| `src/gl/ban-do.js`, `viet-nam.js` | Bản đồ Việt Nam bằng ánh sáng ở mở chương 1; `viet-nam.js` do `cong-cu/lam-ban-do.mjs` sinh ra |
+| `src/gl/mach-nen.js` | Nền mạch sống: tấm đường mạch vẽ sẵn, lặp liền mép, và hàm GLSL cho tín hiệu chạy |
+| `src/gl/no-sang.js` | Vụ nổ sáng ở câu mở năm 2027 |
 | `src/gl/duong-chu.js` | Nét chữ để hạt ghép thành 26 và 2027 |
 | `src/gl/gpu-b300.js` | Mô hình GPU bung lớp, mục 14; logo NVIDIA vẽ từ đường nét gốc lên nắp tản nhiệt |
 
@@ -25,6 +28,18 @@
 - Rê chuột lên một mảnh: ảnh thật hiện màu, thẻ tên dấu ấn hiện bên cạnh. Bấm: gợn sóng rồi tới bài. Kéo: xoay cả cụm. Rê vào linh vật hoặc tên chương: sáng các mảnh của chương đó. Để yên: các mảnh lần lượt sáng 1 đến 26. Cuộn: vỡ thành 26 mảnh.
 - Điện thoại: chạm mảnh để xem thẻ, chạm thẻ để đọc, vuốt ngang để xoay.
 - Chữ HTML `.bia-khoi` hiện ngay từ đầu và nhường chỗ khi có lớp `co-gl`, nên máy yếu không thấy khoảng trống.
+
+- Linh vật bám vào chữ: `bia.js` tính lại điểm bám mỗi khung hình (`gl.bia.diem`). Một bạn đẩy số 2, một bạn vịn số 6, OneAI ngồi trong vòng số 6, AVA bay tới mảnh đang sáng. Màn dưới 1000px: hai gấu trúc dùng ảnh đứng (`lv-hep`) ở dưới dòng chữ.
+
+## Mở chương 1 và câu mở năm 2027
+- Chương có `banDo` trong `bai.js` thì mở ra bản đồ thay cho ảnh. Hai chặng `c1`, `c1b`; `tia` bật đường truyền từ Hà Nội; `xr`, `vua` giữ cho Trường Sa luôn nằm trọn trong màn hình.
+- Bản đồ phải luôn có và ghi tên quần đảo Hoàng Sa, Trường Sa; `npm test` kiểm điều này. Dữ liệu gốc Natural Earth không gắn hai quần đảo vào Việt Nam nên tọa độ đảo khai báo riêng trong `lam-ban-do.mjs`.
+- Câu mở năm 2027: hai dòng trên máy tính, ba dòng trên điện thoại. Cuộn tới thì nổ, rê thì chữ nhô lên, bấm thì nổ lại.
+
+## Nền mạch sống
+- Vẽ ngay trong shader nền, không thêm lượt vẽ. Khoảng một phần tư số đường luôn hiện và có tín hiệu chạy; phần còn lại chỉ sáng lên quanh con trỏ hoặc khi vòng sóng (bấm chuột) đi qua. Cuộn nhanh thì tín hiệu chạy nhanh theo.
+- Độ rõ theo chặng: khóa `mach` trong `chang.js` (mặc định 1, điện thoại nhân 0,6). `san` bật mặt sàn mạch ở bìa, chân trời bám theo đáy số 26 (`chan`).
+- Giữ nền dịu ở giữa màn hình: người dùng từng góp ý nền lộn xộn, nên không cho mọi đường mạch cùng hiện.
 
 ## Khuôn mẫu lặp lại
 - **Khung digital**: `khung()` tạo khung vát góc, nẹp sáng, mở ra từ góc khi vào màn hình, bấm để phóng to.

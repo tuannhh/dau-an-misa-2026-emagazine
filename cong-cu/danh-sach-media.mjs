@@ -5,10 +5,10 @@ const V = (ma, goi, rong, them = {}) => ({ ma, tep: `ve/${ma}.png`, goi, rong, .
 // Video: { ma, tep: 'video/ten.mp4', goi, w, h }. Nén trước bằng: bash cong-cu/nen-video.sh goc.mov media-goc/video/ten.mp4
 export default [
   { ma: 'logo', tep: 'logo/misa.png', goi: 'mo', rong: 420, khongMat: true },
-  V('mc-ava', 'mo', 620), V('mc-ceo', 'mo', 620), V('mc-oneai', 'mo', 520), V('mc-banhang', 'mo', 620),
+  V('mc-ava', 'mo', 520), V('mc-ceo', 'mo', 520), V('mc-oneai-ngoi', 'mo', 420), V('mc-banhang', 'mo', 620),
+  V('mc-ceo-day', 'mo', 700), V('mc-banhang-tua', 'mo', 620),   // tư thế chạm vào số 26, dùng trên máy tính
   A('bia-tam', 'mo', 2400),   // 26 ảnh trong các mảnh pha lê ở bìa, sinh bởi ghep-tam-bia.mjs
   // Chương 1
-  { ma: 'canh1', tep: 've/tho/canh1-chip.png', goi: 'c1a', rong: 1920 },
   A('1', 'c1a', 1920), A('2', 'c1a'), A('sv_nhom', 'c1a'), A('4.3', 'c1a', 1700), A('5', 'c1a'), A('5.1', 'c1a', 1100), A('6c', 'c1a', 1700), A('6.1', 'c1a', 1300),
   A('7', 'c1b'), A('7.1', 'c1b', 1200), A('8c', 'c1b'), A('8.1', 'c1b', 1200, { cat: [0, 0, .975, .865] }), A('9c', 'c1b'), A('9.1', 'c1b', 1200, { cat: [0, 0, 1, .885] }), A('sk_nhan', 'c1b', 1600), A('sk_nhom', 'c1b', 1200), A('sk_cn', 'c1b', 1200), { ma: 'il11', tep: 've/il11.png', goi: 'c1b', rong: 1300 },
   // Chương 2

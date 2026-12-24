@@ -1,6 +1,7 @@
 // Dựng HTML của toàn bài lúc đóng gói (không chạy trên trình duyệt).
 import fs from 'node:fs'
 import { BAI } from '../noi-dung/bai.js'
+import VN from '../gl/viet-nam.js'
 let meta = {}; try { meta = JSON.parse(fs.readFileSync(new URL('../media/meta.json', import.meta.url), 'utf8')) } catch { try { meta = JSON.parse(fs.readFileSync('src/media/meta.json', 'utf8')) } catch { console.warn('Chưa có src/media/meta.json: chạy npm run media') } }
 const so2 = n => String(n).padStart(2, '0')
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -27,8 +28,13 @@ const A = (n, ma, o) => khung(ma, D[n].anh[ma], o)
 // Hàng ảnh: mọi ảnh cao bằng nhau, bề ngang chia theo tỉ lệ. ds: [mã, ngang, dọc, vị trí]
 const hang = (n, ds, lop = '') => `<div class="hang ${lop}">${ds.map(([ma, a, b, pos]) => khung(ma, D[n].anh[ma], { tl: `${a}/${b}`, pos, r: (a / b).toFixed(4) })).join('')}</div>`
 
-const moChuong = k => `<section class="mo-chuong" id="chuong-${k.id}" data-chuong="${k.id}" aria-labelledby="c-${k.id}"><div class="mc-tren" data-chang="${k.chang}"></div>
+const moChuong = k => k.banDo ? moBanDo(k) : `<section class="mo-chuong" id="chuong-${k.id}" data-chuong="${k.id}" aria-labelledby="c-${k.id}"><div class="mc-tren" data-chang="${k.chang}"></div>
 <div class="mc-dinh"><div class="mc-ten"><p>Chương ${k.id}</p><h2 id="c-${k.id}">${cum(k.ten)}</h2></div><div class="mc-cua" aria-hidden="true"><div class="mc-anh">${anh(k.canh)}</div><i></i></div><p class="mc-dan">${c(k.dan)}</p></div></section>`
+// Chương 1 không mở ra ảnh mà mở ra bản đồ Việt Nam bằng ánh sáng (src/gl/ban-do.js); .bd-du là bản vẽ tĩnh khi máy không có WebGL.
+const moBanDo = k => `<section class="mo-chuong co-ban-do" id="chuong-${k.id}" data-chuong="${k.id}" aria-labelledby="c-${k.id}"><div class="mc-tren mc-nua" data-chang="${k.chang}"></div><div class="mc-tren mc-nua hai" data-chang="${k.chang}b"></div>
+<div class="mc-dinh"><svg class="bd-du" viewBox="-3.2 -3.8 6.6 7.6" aria-hidden="true"><path d="${VN.vung.map(v => 'M' + v.map(([a, b]) => `${a} ${(-b).toFixed(3)}`).join('L') + 'Z').join('')}"/>${[...VN.hoangSa, ...VN.truongSa].map(([a, b]) => `<circle cx="${a}" cy="${(-b).toFixed(3)}" r=".035"/>`).join('')}</svg>
+<ul class="bd-nhan" aria-hidden="true"><li data-neo="haNoi">Hà Nội</li><li data-neo="hoangSa">Quần đảo<br>Hoàng Sa</li><li data-neo="truongSa">Quần đảo<br>Trường Sa</li></ul>
+<div class="mc-ten"><p>Chương ${k.id}</p><h2 id="c-${k.id}">${cum(k.ten)}</h2></div><div class="nv"><p>${c(k.banDo[0])}</p><strong>${cum(k.banDo[1])}</strong><p class="nv-dan">${c(k.dan)}</p></div></div></section>`
 
 // Bốn khuôn dùng lại: doi (ảnh một bên, chữ một bên), lon (đầu bài ngang, ảnh lớn, thân bài hai cột), và các biến thể thêm một hàng dưới.
 const c1 = () => `<div class="vung" data-chang="c1bai">
@@ -68,8 +74,8 @@ ${bai(26, 'lon', dauBai(26) + `<div class="hinh ba-tay">${D[26].ba.map(b => `<se
 const THAN = { 1: c1, 2: c2, 3: c3, 4: c4 }
 const muc = () => BAI.chuong.map(k => `<li><a class="mk" href="#chuong-${k.id}">${c(k.ten)}</a><ol start="${k.tu}">${Array.from({ length: k.den - k.tu + 1 }, (_, i) => k.tu + i).map(n => `<li><a href="#dau-${so2(n)}"><b>${so2(n)}</b><span>${c(D[n].tieu)}</span></a></li>`).join('')}</ol></li>`).join('')
 
-// Bốn linh vật ở bìa, mỗi bạn dẫn vào một chương: [ảnh, lớp vị trí, chương]
-const LINH_VAT = [['mc-ceo', 'm2', 1], ['mc-oneai', 'm1', 2], ['mc-banhang', 'm3', 3], ['mc-ava', 'm4', 4]]
+// Linh vật ở bìa: [ảnh, lớp vị trí, chương dẫn tới, ảnh thay cho màn hẹp]. Máy tính: đẩy, vịn, ngồi lên số 26; riêng AVA (chương 0) bay theo mảnh đang sáng.
+const LINH_VAT = [['mc-ceo-day', 'm2', 1, 'mc-ceo'], ['mc-oneai-ngoi', 'm1', 2], ['mc-banhang-tua', 'm3', 3, 'mc-banhang'], ['mc-ava', 'm4', 0]]
 
 export function dungTrang() {
   const thuoc = Array.from({ length: 26 }, (_, i) => i + 1).map(n => { const k = BAI.chuong.find(q => n >= q.tu && n <= q.den); return `<a href="#dau-${so2(n)}" data-n="${n}" class="${n === k.tu ? 'dau-chuong' : ''}" aria-label="Dấu ấn ${n}: ${tron(D[n].tieu)}"><span>${so2(n)} ${c(D[n].tieu)}</span></a>` }).join('')
@@ -79,13 +85,13 @@ export function dungTrang() {
 <main id="noi-dung">
 <section class="bia" id="bia" data-chang="bia"><div class="bia-dinh">
 <h1><span class="bia-khoi">${c(BAI.bia.tren)} <b>26</b></span><span class="bia-chu"><span class="bia-nam">${c(BAI.bia.nam)}</span><span class="bia-phu">${c(BAI.bia.duoi)}</span></span></h1>
-<div class="bia-mc" aria-hidden="true">${LINH_VAT.map(([ma, lop, k]) => `<a class="lv ${lop}" href="#chuong-${k}" data-khoang="${k}" tabindex="-1">${anh(ma)}</a>`).join('')}</div>
+<div class="bia-mc" aria-hidden="true">${LINH_VAT.map(([ma, lop, k, hep]) => k ? `<a class="lv ${lop}" href="#chuong-${k}" data-khoang="${k}" tabindex="-1">${anh(ma, '', hep ? 'lv-rong' : '')}${hep ? anh(hep, '', 'lv-hep') : ''}</a>` : `<span class="lv ${lop}">${anh(ma)}</span>`).join('')}</div>
 <nav class="bia-chuong" aria-label="Bốn chương">${BAI.chuong.map(k => `<a href="#chuong-${k.id}" data-khoang="${k.id}" data-tu="${k.tu}" data-den="${k.den}"><span>${so2(k.tu)} - ${so2(k.den)}</span><b>${cum(k.ten)}</b></a>`).join('')}</nav>
 <a class="cuon" href="#mo-dau">${c(BAI.bia.goi)}</a>
 <a class="bia-the" href="#dau-01" tabindex="-1" aria-hidden="true"><i></i><span><b></b><em></em></span></a><img class="an" data-anh="bia-tam" alt="" aria-hidden="true"></div></section>
 <section class="mo-dau" id="mo-dau" data-chang="mo"><h2>${cum(BAI.mo.tieu)}</h2><p class="sapo">${c(BAI.mo.sapo)}</p><div class="van">${BAI.mo.doan.map(p => `<p>${c(p)}</p>`).join('')}</div></section>
 ${BAI.chuong.map(k => `<div class="chuong c${k.id}">${moChuong(k)}${THAN[k.id]()}</div>`).join('\n')}
-<section class="ket" id="ket"><div class="ket-duong" data-chang="ket1"><p>${BAI.ket.tren.map(t => `<span>${c(t)}</span>`).join(' ')}</p></div><div class="ket-cuoi"><div class="ket-chu" data-chang="ket2"><h2>${BAI.ket.ba.map(b => `<span>${c(b)}</span>`).join(' ')}</h2><p>${c(BAI.ket.duoi)}</p></div><div class="ket-anh" data-chang="ket3">${anh('ketmc', 'Đội ngũ AI Agent của MISA bước về phía trước')}</div></div></section>
+<section class="ket" id="ket"><div class="ket-duong" data-chang="ket1"><div class="kd-dinh"><p><span class="kd-1">${c(BAI.ket.tren[0])}</span> <span class="kd-2">${cum(BAI.ket.tren[1])}</span></p></div></div><div class="ket-cuoi"><div class="ket-chu" data-chang="ket2"><h2>${BAI.ket.ba.map(b => `<span>${c(b)}</span>`).join(' ')}</h2><p>${c(BAI.ket.duoi)}</p></div><div class="ket-anh" data-chang="ket3">${anh('ketmc', 'Đội ngũ AI Agent của MISA bước về phía trước')}</div></div></section>
 </main>
 <footer class="chan" data-chang="ket3"><p>E-magazine “26 dấu ấn tiên phong Agentic AI”, Tập đoàn MISA, tháng 12/2026. Tư liệu tổng hợp từ MISA, các cơ quan nhà nước và báo chí, nguồn ghi dưới mỗi dấu ấn. Linh vật, cảnh mở chương và hình ghi “minh họa” do AI vẽ.</p><p><a href="#bia">Về đầu trang</a> <a class="tai" href="./tai-ve/dau-an-misa-2026.html" download>Tải bản đọc không cần mạng</a></p></footer>
 <dialog id="phong" aria-label="Xem ảnh lớn"><form method="dialog"><button class="dong">Đóng</button></form><img alt=""><p></p></dialog>`
