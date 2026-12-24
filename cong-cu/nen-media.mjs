@@ -6,8 +6,8 @@ const GOC = 'media-goc', RA = 'src/media', DO_CL = { avif: 52, webp: 74 }
 const CO = { lon: m => m.rong, nho: m => Math.min(m.rong, 900) }
 const thieu = DS.filter(m => !existsSync(path.join(GOC, m.tep)))
 if (thieu.length) { console.warn('CẢNH BÁO thiếu tệp:', thieu.map(m => m.tep).join(', ')); if (process.env.CHAT_CHE === '1') process.exit(1) }
-// Xóa nội dung chứ không xóa thư mục: ở bản phát triển đây là điểm gắn ổ Docker.
-await fs.mkdir(RA, { recursive: true }); for (const t of await fs.readdir(RA)) await fs.rm(`${RA}/${t}`, { recursive: true, force: true })
+// Chỉ ghi đè, không xóa gì: gói thừa của lần trước không được trang nào gọi tới nên vô hại; bản Docker luôn nén vào thư mục mới.
+await fs.mkdir(RA, { recursive: true })
 const goi = {}, meta = {}; let goc = 0
 async function lam(m) {
   const tep = path.join(GOC, m.tep); const duoi = path.extname(m.tep).toLowerCase(); goc += (await fs.stat(tep)).size

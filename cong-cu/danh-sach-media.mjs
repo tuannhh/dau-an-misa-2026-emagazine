@@ -6,6 +6,7 @@ const V = (ma, goi, rong, them = {}) => ({ ma, tep: `ve/${ma}.png`, goi, rong, .
 export default [
   { ma: 'logo', tep: 'logo/misa.png', goi: 'mo', rong: 420, khongMat: true },
   V('mc-ava', 'mo', 620), V('mc-ceo', 'mo', 620), V('mc-oneai', 'mo', 520), V('mc-banhang', 'mo', 620),
+  A('bia-tam', 'mo', 2400),   // 26 ảnh trong các mảnh pha lê ở bìa, sinh bởi ghep-tam-bia.mjs
   // Chương 1
   { ma: 'canh1', tep: 've/tho/canh1-chip.png', goi: 'c1a', rong: 1920 },
   A('1', 'c1a', 1920), A('2', 'c1a'), A('sv_nhom', 'c1a'), A('4.3', 'c1a', 1700), A('5', 'c1a'), A('5.1', 'c1a', 1100), A('6c', 'c1a', 1700), A('6.1', 'c1a', 1300),

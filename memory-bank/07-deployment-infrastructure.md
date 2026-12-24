@@ -15,8 +15,14 @@ docker compose --profile dev up -d dev
 ```
 Lần đầu tự nén ảnh vào volume `media`. Đổi ảnh thì chạy `docker compose exec dev npm run media`.
 
+Khi đổi ảnh, tệp cũ trong volume được ghi đè, không bị xóa.
+
 ## Kiểm thử
-`npm test` (chạy tự động khi đóng gói).
+`npm test` (chạy tự động khi đóng gói). Kiểm bằng trình duyệt thật: `node thu/kiem.mjs <kịch bản>` với `bia`, `biadt`, `tuongtac`, `tocdo`, `dtdd`, `motfile`, `khonggl`, `itcd`, `webp`. Đặt `GOC=http://localhost:8151/` để kiểm bản dev.
+
+## Làm lại hình ở bìa
+- Đổi ảnh trong 26 mảnh: `node cong-cu/ghep-tam-bia.mjs` rồi nén lại ảnh.
+- Đổi cách cắt mảnh hoặc chữ: `cong-cu/lam-manh-26.mjs`, cần `opentype.js` và `polygon-clipping` (không nằm trong `package.json` vì chỉ dùng khi sinh lại).
 
 ## Triển khai lên môi trường thật
 Chưa có. Ảnh Docker chạy được ở bất kỳ máy chủ nào; đặt HTTPS ở lớp phía trước.

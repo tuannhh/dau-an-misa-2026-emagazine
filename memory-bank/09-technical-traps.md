@@ -4,7 +4,7 @@
 `-w /app`, `-v` bị đổi thành đường dẫn Windows. Đặt `export MSYS_NO_PATHCONV=1`.
 
 ## 2. `src/media` là điểm gắn ổ ở bản dev
-Xóa cả thư mục báo `EBUSY`, Vite chạy tiếp mà không có ảnh. `nen-media.mjs` chỉ xóa nội dung bên trong.
+Xóa cả thư mục báo `EBUSY`, Vite chạy tiếp mà không có ảnh. `nen-media.mjs` chỉ ghi đè.
 
 ## 3. `node --test <thư mục>` hỏng ở Node 24
 Phải trỏ thẳng tệp: `node --test kiem-thu/noi-dung.test.js`.
@@ -35,3 +35,12 @@ Hành lang chỉ chạy ngang khi cao từ 600px; dưới 760px chữ tự nhỏ
 
 ## 12. Mở thẳng `#dau-25` dừng ở mục 22
 Lenis giữ chiều cao trang đo trước khi hành lang ngang giãn ra, nên chặn cuộn sớm. `cuonToi()` gọi `lenis.resize()` trước khi cuộn. Vị trí đọc khi tải lại do `main.js` tự nhớ (`scrollRestoration = 'manual'`), vì để trình duyệt tự khôi phục thì tranh chấp với `#`.
+
+## 13. Ngón tay nhấc lên cũng phát `pointerleave`
+Với cảm ứng, trình duyệt gửi `pointerleave` ngay sau `pointerup`. Xử lý chung với chuột thì thẻ ở bìa vừa hiện đã tắt. Phải kiểm `pointerType`.
+
+## 14. Số thứ tự truyền qua `varying` bị lệch
+`vMa` nội suy ra 6,9999 làm chọn nhầm ô ảnh, mảnh bị nhiễu hạt. Trong fragment shader phải làm tròn trước khi dùng.
+
+## 15. Phông Days vẽ sai dấu cách không ngắt
+U+A0 hiện thành chữ "A". `@font-face` loại mã này bằng `unicode-range`.

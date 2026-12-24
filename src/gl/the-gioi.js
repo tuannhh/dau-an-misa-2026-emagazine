@@ -24,7 +24,7 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   let dpr = Math.min(devicePixelRatio || 1, nhe ? 1.5 : 1.6); renderer.setPixelRatio(dpr)
   const N = nhe ? 34000 : 96000
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 80); camera.position.z = 14
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: nhe ? 0 : 4 }))
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }))
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .4, .55, .42)
   composer.addPass(new RenderPass(scene, camera)); if (!nhe) composer.addPass(bloom); composer.addPass(new OutputPass())
 
@@ -76,16 +76,23 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   // Bảng chặng
   let cho = [], vh = 1, dung = null
   const S = {}, mA = {}, mB = {}
-  const thongSo = (ten) => { const k = CHANG[ten]; return dung && k.dt ? { ...k, ...k.dt } : k }
+  // Cụm chữ ở bìa tự tính cỡ và chỗ đứng theo màn hình; trang nhận lại vị trí qua biến --bia-day, --bia-rong để xếp chữ bên dưới.
+  const bia = { s: 1, y: .5, rx: 0, ry: 0, mx: 0, my: 0, vao: giam ? 2 : 0, cho: false }
+  function xepBia(w, h) { const c = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z, r = c * w / h; const doc = w / h < .85
+    bia.s = doc ? r * .9 / so26.rong : Math.min(1, r * .56 / so26.rong); const tren = c / 2 - Math.max(doc ? 78 : 84, h * .085) / h * c; bia.y = tren - so26.dinh * bia.s
+    const g = document.documentElement.style; g.setProperty('--bia-day', ((.5 - (bia.y - so26.cao / 2 * bia.s) / c) * h).toFixed(1) + 'px'); g.setProperty('--bia-rong', (so26.rong * bia.s / c * h).toFixed(1) + 'px') }
+  const thongSo = (ten) => { const k = CHANG[ten]; if (ten === 'bia') return { ...k, x: 0, y: bia.y, s: bia.s * so26.cao / 5 }; return dung && k.dt ? { ...k, ...k.dt } : k }
   const mauCache = new Map(), mau = h => mauCache.get(h) ?? (mauCache.set(h, new THREE.Color(h)), mauCache.get(h))
+  // Chặng có 'neo' [bộ chọn, 0 mép trên .. 1 mép dưới]: hình đi theo phần tử đó, y là khoảng lệch lên trên
+  const mocNeo = ten => { const n = thongSo(ten).neo, el = n && document.querySelector(n[0]); if (!el) return null; const r = el.getBoundingClientRect(); return r.top + scrollY + r.height * n[1] }
   function do_() {
     vh = innerHeight; dung = innerWidth / innerHeight < .85
-    cho = [...document.querySelectorAll('[data-chang]')].map(el => { const r = el.getBoundingClientRect(); return { ten: el.dataset.chang, tren: r.top + scrollY, duoi: r.bottom + scrollY, el } }).sort((a, b) => a.tren - b.tren)
+    cho = [...document.querySelectorAll('[data-chang]')].map(el => { const r = el.getBoundingClientRect(); return { ten: el.dataset.chang, tren: r.top + scrollY, duoi: r.bottom + scrollY, neo: mocNeo(el.dataset.chang), el } }).sort((a, b) => a.tren - b.tren)
   }
-  function kichCo() { const w = innerWidth, h = canvas.clientHeight || innerHeight; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); composer.setPixelRatio(dpr); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); u.uPx.value = h * dpr / 41; uNen.ti.value = w / h; do_() }
+  function kichCo() { const w = innerWidth, h = canvas.clientHeight || innerHeight; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); composer.setPixelRatio(dpr); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); u.uPx.value = h * dpr / 41; uNen.ti.value = w / h; xepBia(w, h); do_() }
 
   const chuot = { x: 0, y: 0, mx: 0, my: 0, luc: 0 }
-  if (!nhe) addEventListener('pointermove', e => { chuot.mx = e.clientX / innerWidth * 2 - 1; chuot.my = 1 - e.clientY / innerHeight * 2; chuot.luc = 1 }, { passive: true })
+  if (!nhe && !giam) addEventListener('pointermove', e => { chuot.mx = e.clientX / innerWidth * 2 - 1; chuot.my = 1 - e.clientY / innerHeight * 2; chuot.luc = 1; chuot.co = true }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { chuot.co = false })
   const nghe = new Set(); let dau = performance.now(), giay = 0, truoc = 0, chay = false, id = 0, cham = 0, khung = 0, bac = 0, bungMuot = 0
   const v3 = new THREE.Vector3(), im = new THREE.Matrix4()
   let hA = '', hB = ''
@@ -109,20 +116,24 @@ export function taoTheGioi(canvas, { nhe, giam }) {
     if (hB !== B.hinh) { const h = layHinh(hB = B.hinh); geo.setAttribute('vB', h.p); geo.setAttribute('sB', h.s) }
     const kChuot = 1 - Math.exp(-dt * 4); chuot.x += (chuot.mx - chuot.x) * kChuot; chuot.y += (chuot.my - chuot.y) * kChuot; chuot.luc *= .985
     camera.position.x = chuot.x * .55; camera.position.y = chuot.y * .32; camera.lookAt(0, 0, 0)
-    // Màn dọc: hình có 'cuon' trôi theo trang để không bao giờ nằm sau chữ
-    const px = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z / vh, troi = (k, z) => k.cuon ? (scrollY - z.tren) * px : 0
+    // Hình có 'neo' hoặc 'cuon' trôi theo trang để không bao giờ nằm sau chữ
+    const px = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z / vh, troi = (k, z) => z.neo != null ? (scrollY + vh / 2 - z.neo) * px : k.cuon ? (scrollY - z.tren) * px : 0
     nhom.position.set(S.x, S.y + noi(troi(A, a), troi(B, b), e), S.z); nhom.scale.setScalar(S.s); nhom.rotation.set(S.rx + Math.sin(giay * .23) * S.lac * .4 - chuot.y * .1, S.ry + Math.sin(giay * .31) * S.lac + (A.xoayY || B.xoayY ? giay * noi(A.xoayY || B.xoayY || 0, B.xoayY || A.xoayY || 0, e) : 0) + chuot.x * .14, S.rz + giay * noi(A.xoay || 0, B.xoay || 0, e))
     u.uT.value = A.hinh === B.hinh ? 0 : tm; u.uTime.value = giay; u.uMo.value = S.mo; u.uNgay.value = S.ngay
     u.c0.value.copy(mA.c0); u.c1.value.copy(mA.c1); u.c2.value.copy(mA.c2)
     nhom.updateMatrixWorld(); v3.set(chuot.mx, chuot.my, .5).unproject(camera).sub(camera.position).normalize(); const kc = (S.z - camera.position.z) / v3.z; v3.multiplyScalar(kc).add(camera.position).applyMatrix4(im.copy(nhom.matrixWorld).invert()); u.uChuot.value.copy(v3); u.uLuc.value = chuot.luc * .9
     uNen.a.value.copy(mA.toi); uNen.b.value.copy(mA.sang); uNen.ngay.value = S.ngay; uNen.t.value = giay; v3.set(S.x, S.y, 0).project(camera); uNen.tam.value.set(v3.x * .5 + .5, v3.y * .5 + .5)
-    // Số 26: xoay nhẹ, tan ra khi rời bìa
-    const bia = thongSo('bia'); so26.group.position.set(bia.x, bia.y, 0); so26.group.scale.setScalar(bia.s); so26.group.rotation.set(-chuot.y * .1 + .02, Math.sin(giay * .35) * .16 + chuot.x * .28, 0)
-    const tan = 1 - S.so26; so26.capNhat(giay, giam ? 0 : muot(.02, .8, tan), giam ? S.so26 : 1 - muot(.6, .95, tan), camera); if (S.so26 > .01) { u.uMo.value = Math.max(S.mo, muot(.05, .5, tan) * .95 * (1 - muot(.8, 1, tan)) + S.mo) ; if (A.hinh === B.hinh) { nhom.rotation.y = noi(so26.group.rotation.y, nhom.rotation.y, muot(.2, 1, tan)) } }
+    // Bìa: cụm chữ nghiêng theo chuột, kéo ngang để xoay, vỡ thành 26 mảnh khi cuộn đi
+    const tan = S.so26 > .01 ? Math.max(1 - S.so26, muot(.12, .98, scrollY / vh)) : 1, tanH = giam ? 0 : muot(.02, 1, tan); if (bia.cho) bia.vao = Math.min(2, bia.vao + dt * .62)
+    { const l = 1 - Math.exp(-dt * 5); bia.ry += (bia.my - bia.ry) * l; bia.rx += (bia.mx - bia.rx) * l; if (!bia.giu) { bia.my *= Math.exp(-dt * 1.6); bia.mx *= Math.exp(-dt * 1.6) } }
+    so26.group.position.set(0, bia.y, 0); so26.group.scale.setScalar(bia.s); so26.group.rotation.set(-chuot.y * .13 + bia.rx, Math.sin(giay * .35) * .05 + chuot.x * .24 + bia.ry, 0)
+    if (S.so26 > .01) { so26.group.updateMatrixWorld(); const c = nhe ? { x: 99, y: 99 } : so26.tia(chuot.mx, chuot.my, camera); so26.capNhat(giay, dt, { tan: tanH, mo: giam ? S.so26 : 1, vao: bia.vao, chuot: c, luc: giam || nhe || !chuot.co ? 0 : 1, tinh: giam })
+      u.uMo.value = Math.max(S.mo, muot(.1, .6, tan) * .9 * (1 - muot(.8, 1, tan)) + S.mo); if (A.hinh === B.hinh) nhom.rotation.y = noi(so26.group.rotation.y, nhom.rotation.y, muot(.2, 1, tan)) } else so26.group.visible = false
     // GPU B300
     const cg = cho.find(k => k.ten === 'gpu')
     if (cg && S.gpu > .001) { const g = moiGPU(); const tl = muot(cg.tren + vh * .35, cg.duoi - vh * .95, scrollY + vh * .5) ; bungMuot += (tl - bungMuot) * (giam ? 1 : 1 - Math.exp(-dt * 7)); g.group.visible = g.den.visible = true
-      g.capNhat(bungMuot, giay); const co = (dung ? .45 : 1) * noi(1.12, .98, bungMuot) * (.7 + .3 * S.gpu); g.group.scale.setScalar(co); g.group.position.set(dung ? -.5 : 2.2, (dung ? (vh < 700 ? 1.7 : 1.2) : -.1) - (1 - S.gpu) * 6, 0); g.group.rotation.set(.52 - bungMuot * .2, -.6 + bungMuot * 1.15 + Math.sin(giay * .3) * .05 + chuot.x * .16, 0)
+      const ra = (scrollY - (cg.duoi - vh)) * px   // hết cảnh ghim thì khối GPU trôi lên cùng trang
+      g.capNhat(bungMuot, giay); const co = (dung ? .45 : .94) * noi(1.08, .98, bungMuot) * (.7 + .3 * S.gpu); g.group.scale.setScalar(co); g.group.position.set(dung ? -.5 : 2.75, (dung ? (vh < 700 ? 1.7 : 1.2) : -.1) + (ra > 0 ? ra : (S.gpu - 1) * 6), 0); g.group.rotation.set(.62 - bungMuot * .22 - chuot.y * .1, -.5 + bungMuot * .95 + Math.sin(giay * .3) * .05 + chuot.x * .34, 0)
     } else if (gpu) gpu.group.visible = gpu.den.visible = false
     bloom.strength = S.bloom; bloom.enabled = bac < 2 && S.bloom > .02
     for (const f of nghe) f({ S, gpu, camera, bung: bungMuot, giay, chang: t < .5 ? a.ten : b.ten })
@@ -131,6 +142,10 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   let matCanh = false
   const api = {
     batDau() { if (chay || matCanh) return; chay = true; truoc = performance.now(); id = requestAnimationFrame(ve) }, dungLai() { chay = false; cancelAnimationFrame(id) },
+    /** Điều khiển cụm chữ ở bìa. */
+    bia: { mo: () => { bia.cho = true }, anh: url => new THREE.TextureLoader().load(url, t => so26.datAnh(t)), chon: so26.chon, sangKhoang: so26.sangKhoang, song: so26.song,
+      tia: (x, y) => so26.tia(x / innerWidth * 2 - 1, 1 - y / (canvas.clientHeight || innerHeight) * 2, camera), chieu: i => { const p = so26.chieu(i, camera); return { x: p.x * innerWidth, y: p.y * (canvas.clientHeight || innerHeight) } },
+      xoay: (dx, dy, giu) => { bia.giu = giu; bia.my = Math.max(-1.1, Math.min(1.1, bia.my + dx)); bia.mx = Math.max(-.5, Math.min(.5, bia.mx + dy)) }, tha: () => { bia.giu = false } },
     doLai: do_, nghe: f => nghe.add(f), tim: () => ({ bac, dpr, N, info: renderer.info.render, cham })
   }
   kichCo(); let hen; addEventListener('resize', () => { clearTimeout(hen); hen = setTimeout(kichCo, 120) })

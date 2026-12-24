@@ -27,3 +27,9 @@
 **Đã làm:** dữ liệu git đặt ở `D:\_git`; không đưa vào kho: `node_modules`, `src/media`, nhật ký, ảnh chụp thử và ảnh 8.2.
 **Why:** Google Drive chèn `desktop.ini` làm hỏng `.git` trong vùng đồng bộ; ảnh 8.2 có thông tin của doanh nghiệp khác.
 **Tài liệu kèm theo:** 02, 07.
+
+### 6. Làm lại chữ, bố cục và bìa (24/12/2026)
+**Yêu cầu:** chủ dự án thấy ngắt chữ, bố cục còn lộn xộn; cần phân cấp chính phụ, khoảng trống cân đối; thêm logo NVIDIA lên hình GPU B300; bìa và cụm "Dấu ấn MISA 26 (MISA trong năm 2026)" phải ấn tượng và nhiều tương tác hơn.
+**Đã làm:** lưới 12 cột, sáu nấc khoảng cách, tiêu đề chỉ xuống dòng giữa cụm, thêm câu dẫn cho 26 mục (chia lại chữ cũ, không thêm dữ kiện); số 26 ghép từ 26 mảnh chứa ảnh thật; logo NVIDIA trên nắp tản nhiệt kèm ghi chú nhãn hiệu; tắt hạt sau phần chữ. Codex soát mã, Antigravity soát hình.
+**Why:** 26 mảnh ứng với 26 dấu ấn nên bìa vừa là hình chính vừa là mục lục, tương tác có nghĩa chứ không chỉ trang trí.
+**Tài liệu kèm theo:** 05, 06, 07, 09.

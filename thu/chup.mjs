@@ -14,7 +14,7 @@ await g('Page.navigate', { url }); for (let i = 0; i < 60; i++) { await ngu(300)
 let k = 0
 for (const v of ds.split(',')) { const [, el, them] = /^([#.][^+]+?)?\+?(-?[\d.]*)$/.exec(v)
   const y = await js(el ? `(()=>{const e=document.querySelector(${JSON.stringify(el)});return e.getBoundingClientRect().top+scrollY+${+them || 0}*innerHeight})()` : `${+them}*(document.documentElement.scrollHeight-innerHeight)`)
-  const y0 = await js('scrollY'); const bn = 8; for (let i = 1; i <= bn; i++) { await js(`scrollTo({top:${y0 + (y - y0) * i / bn},behavior:'instant'})`); await ngu(70) } await ngu(1500)
+  const y0 = await js('scrollY'); const bn = 8; for (let i = 1; i <= bn; i++) { await js(`scrollTo({top:${y0 + (y - y0) * i / bn},behavior:'instant'})`); await ngu(70) } await ngu(1500); if (process.env.CHUOT) { const [x, y] = process.env.CHUOT.split(',').map(Number); for (let i = 1; i < 9; i++) await g('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x * i / 8, y: y * i / 8 }); await ngu(900) }
   const s = await g('Page.captureScreenshot', { format: 'jpeg', quality: 82 }); fs.writeFileSync(`${ra}-${String(k++).padStart(2, '0')}.jpg`, Buffer.from(s.data, 'base64')) }
 console.log('cao', await js('document.documentElement.scrollHeight/innerHeight'), 'tràn ngang', await js('document.documentElement.scrollWidth-innerWidth'), 'lỗi', JSON.stringify([...new Set(loi)].slice(0, 12), null, 1))
 if (process.env.JS) console.log(JSON.stringify(await js(process.env.JS)))

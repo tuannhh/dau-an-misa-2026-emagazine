@@ -5,6 +5,12 @@
 - Mỗi con số, câu trích phải có trong `nguon`. Kết quả tra cứu lưu ở `research/codex/a.json`, `b.json`; `research/doi-chieu.py` dò lại số liệu với trang nguồn.
 - Kiểm thử chặn đóng gói nếu thiếu dấu ấn, thiếu ảnh hoặc thiếu nguồn.
 
+### Cách viết một mục
+- `tieu`: dấu `|` là chỗ **được phép** xuống dòng. Mỗi cụm giữa hai dấu là một khối liền, không bao giờ bị cắt giữa cụm. Cụm dài quá khoảng 22 ký tự sẽ chật trên điện thoại.
+- `sapo`: câu dẫn, một hoặc hai câu, đọc riêng vẫn hiểu; không lặp lại ở `doan`.
+- `doan`: thân bài, chỉ thêm ý mới. Số đã nằm ở `so` thì không nhắc lại trong `doan`.
+- Từ ghép dễ bị ngắt đôi thì thêm vào danh sách `GHEP` trong `dung-trang.js`.
+
 ### Quyết định nội dung đã chốt hoặc cần nhớ
 | Mục | Nội dung |
 |---|---|
