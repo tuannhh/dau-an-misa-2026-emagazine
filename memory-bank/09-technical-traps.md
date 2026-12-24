@@ -1,0 +1,37 @@
+# 09. Bẫy kỹ thuật
+
+## 1. Git Bash đổi đường dẫn khi gọi Docker
+`-w /app`, `-v` bị đổi thành đường dẫn Windows. Đặt `export MSYS_NO_PATHCONV=1`.
+
+## 2. `src/media` là điểm gắn ổ ở bản dev
+Xóa cả thư mục báo `EBUSY`, Vite chạy tiếp mà không có ảnh. `nen-media.mjs` chỉ xóa nội dung bên trong.
+
+## 3. `node --test <thư mục>` hỏng ở Node 24
+Phải trỏ thẳng tệp: `node --test kiem-thu/noi-dung.test.js`.
+
+## 4. Lenis hủy cuộn khi gọi `start()`
+Hộp mục lục dừng Lenis. Sự kiện `close` đến sau, gọi `start()` làm mất lệnh cuộn vừa phát, bấm mục lục không đi đâu. Phải `start()` **trước** khi `scrollTo`.
+
+## 5. NeutralToneMapping làm nền trắng thành xám
+Màu trên 0,76 bị nén. Shader nền trong `the-gioi.js` nhân bù ở chế độ ban ngày.
+
+## 6. Hạt cộng sáng rất dễ cháy trắng
+96.000 hạt chồng nhau cộng bloom sẽ thành mảng trắng. Chỉnh `mo` và `bloom` trong `chang.js`, không tăng cỡ hạt.
+
+## 7. Dựng GPU gây khựng trên điện thoại
+Dựng lúc cuộn tới mục 14 làm khung hình đứng 1,8 giây (CPU giả lập chậm 4 lần). Giờ dựng sẵn lúc rảnh, còn khoảng 0,3 giây.
+
+## 8. Google Drive chèn `desktop.ini`
+Đã loại trong `.dockerignore`. Nếu tạo git thì để dữ liệu ở `D:\_git`.
+
+## 9. Phông chữ đã cắt gọn
+`src/font` chỉ chứa ký tự tiếng Việt và dấu câu thường dùng. Thêm ký tự lạ thì chạy lại `cong-cu/lam-font.mjs`.
+
+## 10. `add_header ... always` lưu cả lỗi
+Đặt `always` cho bộ nhớ đệm một năm thì trình duyệt giữ luôn phản hồi 404. Chỉ dùng `always` cho header bảo mật.
+
+## 11. Khung ghim cao một màn hình cắt mất chữ ở màn thấp
+Hành lang chỉ chạy ngang khi cao từ 600px; dưới 760px chữ tự nhỏ lại. Thử ở 1366×640 sau mỗi lần thêm chữ vào mục 5 đến 11, 12, 14, 17.
+
+## 12. Mở thẳng `#dau-25` dừng ở mục 22
+Lenis giữ chiều cao trang đo trước khi hành lang ngang giãn ra, nên chặn cuộn sớm. `cuonToi()` gọi `lenis.resize()` trước khi cuộn. Vị trí đọc khi tải lại do `main.js` tự nhớ (`scrollRestoration = 'manual'`), vì để trình duyệt tự khôi phục thì tranh chấp với `#`.

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-mot-file/
+src/media/
+logs/
+desktop.ini
+Thumbs.db
+
+# Ảnh chụp thử, tệp tạo lại được
+thu/anh/
+thu/vendor/
+thu/mot-file.html
+thu/*.mp4
+
+# Lộ mã số thuế và tên doanh nghiệp khác, trang không dùng
+media-goc/anh/8.2.jpg

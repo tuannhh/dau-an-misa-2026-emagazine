@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#020b2e;overflow:hidden}p{position:fixed;left:10px;top:0;color:#fff;font:16px monospace}</style><p id=p></p>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three'; import {HINH} from '../src/gl/hinh-diem.js'
+const W=innerWidth,H=innerHeight,ks=Object.keys(HINH),q=new URLSearchParams(location.search),chon=q.get('h')?[q.get('h')]:ks,C=chon.length>1?4:1,R=Math.ceil(chon.length/C)
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);r.setScissorTest(true);r.setClearColor(0x020b2e);r.outputColorSpace=T.LinearSRGBColorSpace
+const n=+q.get('n')||96000,log=[]
+chon.forEach((k,i)=>{const t0=performance.now();const o=HINH[k](n);const ms=performance.now()-t0;let nan=0,mx=0;for(let j=0;j<n;j++){const l=Math.hypot(o.viTri[j*3],o.viTri[j*3+1],o.viTri[j*3+2]);if(!(l>=0))nan++;mx=Math.max(mx,l||0)}log.push(`${k} ${ms.toFixed(0)}ms nan${nan} r${mx.toFixed(1)}`)
+const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(o.viTri,3));g.setAttribute('s',new T.BufferAttribute(o.sac,1));const w=W/C,h=H/R
+const p=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`attribute float s;varying float v;void main(){v=s;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=${(h/41).toFixed(2)}*(.7+1.5*s*s)/-m.z;gl_PointSize=max(gl_PointSize,1.);}`,fragmentShader:`varying float v;void main(){float a=smoothstep(.5,.08,length(gl_PointCoord-.5))*(.22+.62*v);vec3 c=v<.5?mix(vec3(.07,.27,.78),vec3(.22,.72,1.),v*2.):mix(vec3(.22,.72,1.),vec3(.9,.98,1.),v*2.-1.);gl_FragColor=vec4(c*a,a);}`}))
+const S=new T.Scene();p.rotation.y=+(q.get('ry')||.15);p.rotation.x=+(q.get('rx')||0);S.add(p);const c=new T.PerspectiveCamera(40,w/h,.1,99);c.position.z=14;const x=i%C*w,y=H-h-(i/C|0)*h;r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(S,c)})
+p.textContent=log.join(' | ');document.title='xong'
+</script>

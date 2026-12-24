@@ -1,0 +1,496 @@
+[
+  {
+    "id": 14,
+    "facts": [
+      {
+        "noi_dung": "Ngày 22/12/2026, MISA công bố đã đầu tư hệ thống siêu máy tính NVIDIA DGX B300 tại nhà máy AI của tập đoàn.",
+        "url": "https://www.misa.vn/159933/misa-vinh-du-nhan-bang-khen-cua-ubnd-tp-ha-noi-tai-le-ton-vinh-doanh-nhan-doanh-nghiep-thang-long-2026/",
+        "bao": "MISA",
+        "ngay_dang": "2026-12-22"
+      },
+      {
+        "noi_dung": "MISA cho biết hệ thống phục vụ nghiên cứu, huấn luyện và vận hành các mô hình AI quy mô lớn.",
+        "url": "https://www.misa.vn/159933/misa-vinh-du-nhan-bang-khen-cua-ubnd-tp-ha-noi-tai-le-ton-vinh-doanh-nhan-doanh-nghiep-thang-long-2026/",
+        "bao": "MISA",
+        "ngay_dang": "2026-12-22"
+      },
+      {
+        "noi_dung": "Tại hội thảo với Hiệp hội Kế toán và Kiểm toán Việt Nam ngày 8/7/2026, MISA vẫn mô tả DGX B300 là bước đầu tư dự kiến sau DGX H200.",
+        "url": "https://www.misa.vn/157857/misa-vaa-to-chuc-hoi-thao-chuyen-sau-xu-the-tac-dong-cua-ai-mo-huong-nang-tam-nghe-ke-toan-kiem-toan-trong-ky-nguyen-so/",
+        "bao": "MISA",
+        "ngay_dang": "2026-07-08"
+      },
+      {
+        "noi_dung": "MISA cho biết nhiệm vụ năm 2026 là phát triển các tác nhân AI có thể phối hợp xử lý nghiệp vụ liên tục 24/7 trong phạm vi được giao.",
+        "url": "https://www.misa.vn/157091/misa-su-dung-cong-nghe-nvidia-xay-dung-nen-tang-ai-tu-van-hanh-24-7/",
+        "bao": "MISA",
+        "ngay_dang": "2026-05-11"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": "Nguồn tháng 12 nói về hệ thống DGX B300. Chưa xác minh ngày nhập hàng, số GPU, ngày vận hành hay mức tăng tốc thực tế khi chạy tác nhân AI."
+  },
+  {
+    "id": 15,
+    "facts": [
+      {
+        "noi_dung": "Ngày 13/4/2026, MISA công bố hai bên thống nhất thúc đẩy Agentic Coding, hướng tới tự động hóa 100% hoạt động lập trình bằng AI.",
+        "url": "https://www.misa.vn/156881/misa-bat-tay-microsoft-thuc-day-lap-trinh-tu-dong-100-bang-ai/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-13"
+      },
+      {
+        "noi_dung": "Tại thời điểm công bố, 650 lập trình viên MISA đã sử dụng các công cụ AI, trong đó có GitHub Copilot.",
+        "url": "https://www.misa.vn/156881/misa-bat-tay-microsoft-thuc-day-lap-trinh-tu-dong-100-bang-ai/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-13"
+      },
+      {
+        "noi_dung": "MISA dự kiến mở rộng triển khai tới toàn bộ đội ngũ phát triển sản phẩm gồm hơn 1.200 người.",
+        "url": "https://www.misa.vn/156881/misa-bat-tay-microsoft-thuc-day-lap-trinh-tu-dong-100-bang-ai/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-13"
+      },
+      {
+        "noi_dung": "Ông Bùi Thanh Minh, Phó Tổng Giám đốc Thường trực MISA, kỳ vọng hợp tác với Microsoft giúp cải thiện năng suất và chất lượng sản phẩm.",
+        "url": "https://www.misa.vn/156881/misa-bat-tay-microsoft-thuc-day-lap-trinh-tu-dong-100-bang-ai/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-13"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "Chúng tôi ấn tượng với cách tiếp cận bài bản và táo bạo của MISA trong việc triển khai AI ở quy mô lớn.",
+        "nguoi": "Linda Dwiyanti",
+        "chuc_danh": "Giám đốc Cloud và AI phụ trách các doanh nghiệp vừa và nhỏ khu vực ASEAN, Microsoft",
+        "url": "https://www.misa.vn/156881/misa-bat-tay-microsoft-thuc-day-lap-trinh-tu-dong-100-bang-ai/"
+      }
+    ],
+    "canh_bao": "100% là mục tiêu. Bài viết không nêu ngày và địa điểm ký thỏa thuận."
+  },
+  {
+    "id": 16,
+    "facts": [
+      {
+        "noi_dung": "NVIDIA đăng nghiên cứu tình huống về việc MISA xây dựng nhà máy AI tại Việt Nam để giảm phụ thuộc vào API mô hình ngôn ngữ bên ngoài và kiểm soát dữ liệu tốt hơn.",
+        "url": "https://www.nvidia.com/en-us/case-studies/misa-ai-factory-enterprise-workflow-automation-vietnam/",
+        "bao": "NVIDIA",
+        "ngay_dang": null
+      },
+      {
+        "noi_dung": "MISA triển khai tại chỗ 8 hệ thống NVIDIA DGX H200 nối với nhau qua mạng NVIDIA Quantum InfiniBand.",
+        "url": "https://www.nvidia.com/en-us/case-studies/misa-ai-factory-enterprise-workflow-automation-vietnam/",
+        "bao": "NVIDIA",
+        "ngay_dang": null
+      },
+      {
+        "noi_dung": "Cụm máy phục vụ cả huấn luyện và suy luận, cho phép tinh chỉnh các mô hình từ 8 tỷ đến 235 tỷ tham số.",
+        "url": "https://www.nvidia.com/en-us/case-studies/misa-ai-factory-enterprise-workflow-automation-vietnam/",
+        "bao": "NVIDIA",
+        "ngay_dang": null
+      },
+      {
+        "noi_dung": "NVIDIA ghi nhận hơn 50 tác nhân AI có sẵn phục vụ khách hàng. Doanh nghiệp cũng có thể tự thiết kế tác nhân theo nhu cầu.",
+        "url": "https://www.nvidia.com/en-us/case-studies/misa-ai-factory-enterprise-workflow-automation-vietnam/",
+        "bao": "NVIDIA",
+        "ngay_dang": null
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "At first, employees were concerned that AI might take over their jobs.",
+        "nguoi": "Le Lan Phuoc",
+        "chuc_danh": "Marketing Manager, Noomfood",
+        "url": "https://www.nvidia.com/en-us/case-studies/misa-ai-factory-enterprise-workflow-automation-vietnam/"
+      }
+    ],
+    "canh_bao": "Trang NVIDIA không ghi ngày đăng. Chưa xác minh thời điểm công bố trong năm 2026 hoặc việc NVIDIA chính thức xếp MISA là hình mẫu tiêu biểu tại châu Á."
+  },
+  {
+    "id": 17,
+    "facts": [
+      {
+        "noi_dung": "Ngày 17/11/2026, Báo Điện tử Chính phủ đưa tin MISA đã cung cấp AVA Bán hàng trên toàn quốc cho doanh nghiệp, hộ và cá nhân kinh doanh.",
+        "url": "https://baochinhphu.vn/misa-dua-nhan-vien-ai-ban-hang-24-7-vao-phuc-vu-doanh-nghiep-toan-quoc-102261117191034217.htm",
+        "bao": "Báo Điện tử Chính phủ",
+        "ngay_dang": "2026-11-17"
+      },
+      {
+        "noi_dung": "AVA tiếp nhận hội thoại, tư vấn, hỗ trợ chốt đơn và chăm sóc khách hàng 24/7 trên hệ sinh thái bán hàng MISA.",
+        "url": "https://baochinhphu.vn/misa-dua-nhan-vien-ai-ban-hang-24-7-vao-phuc-vu-doanh-nghiep-toan-quoc-102261117191034217.htm",
+        "bao": "Báo Điện tử Chính phủ",
+        "ngay_dang": "2026-11-17"
+      },
+      {
+        "noi_dung": "Người bán có thể thiết lập kiến thức sản phẩm, chính sách và kịch bản tư vấn để AI dẫn dắt cuộc trao đổi theo nhu cầu khách hàng.",
+        "url": "https://baochinhphu.vn/misa-dua-nhan-vien-ai-ban-hang-24-7-vao-phuc-vu-doanh-nghiep-toan-quoc-102261117191034217.htm",
+        "bao": "Báo Điện tử Chính phủ",
+        "ngay_dang": "2026-11-17"
+      },
+      {
+        "noi_dung": "Tại Diễn đàn Chuyển đổi số ngành Công Thương ngày 3/12/2026 ở Hà Nội, ông Nguyễn Quang Khải, Phó Giám đốc Khối Giải pháp Bán lẻ MISA, trình bày về ứng dụng thương mại điện tử.",
+        "url": "https://www.misa.vn/159731/misa-dong-hanh-cung-bo-cong-thuong-thuc-day-ung-dung-ai-agent-nang-cao-hieu-qua-thuong-mai-dien-tu/",
+        "bao": "MISA",
+        "ngay_dang": "2026-12-03"
+      },
+      {
+        "noi_dung": "MISA mô tả AVA có thể gợi ý mua thêm, hỗ trợ thanh toán, sửa, hủy hoặc gộp đơn trên nhiều kênh bán hàng.",
+        "url": "https://www.misa.vn/159731/misa-dong-hanh-cung-bo-cong-thuong-thuc-day-ung-dung-ai-agent-nang-cao-hieu-qua-thuong-mai-dien-tu/",
+        "bao": "MISA",
+        "ngay_dang": "2026-12-03"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": "Ngày 17/11 là ngày đăng tin. Chưa xác định ngày đầu tiên mở dịch vụ."
+  },
+  {
+    "id": 18,
+    "facts": [
+      {
+        "noi_dung": "Ngày 21/1/2026, MISA và UBND xã Đông Thạnh, TP.HCM, ra mắt hệ thống AI và robot lễ tân tại trung tâm hành chính công của xã.",
+        "url": "https://www.misa.vn/156171/misa-dong-hanh-cung-xa-dong-thanh-dua-robot-tich-hop-ai-vao-phuc-vu-trung-tam-hanh-chinh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-01-21"
+      },
+      {
+        "noi_dung": "Robot trò chuyện bằng tiếng Việt, hướng dẫn lấy số và tìm quầy, tra cứu thành phần hồ sơ, phí và thời hạn giải quyết.",
+        "url": "https://www.misa.vn/156171/misa-dong-hanh-cung-xa-dong-thanh-dua-robot-tich-hop-ai-vao-phuc-vu-trung-tam-hanh-chinh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-01-21"
+      },
+      {
+        "noi_dung": "Ông Nguyễn Lê Trọng Tâm, Phó Chủ tịch UBND xã Đông Thạnh, cho biết trong giai đoạn thí điểm, robot giúp cán bộ tiết kiệm thời gian xử lý các việc lặp lại.",
+        "url": "https://www.misa.vn/156171/misa-dong-hanh-cung-xa-dong-thanh-dua-robot-tich-hop-ai-vao-phuc-vu-trung-tam-hanh-chinh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-01-21"
+      },
+      {
+        "noi_dung": "Ngày 27/3/2026, UBND xã Cẩm Mỹ, Đồng Nai, phối hợp với MISA triển khai trợ lý AI và giới thiệu robot lễ tân tại Trung tâm Phục vụ hành chính công xã.",
+        "url": "https://cammy.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/cam-my-trien-khai-ung-dung-robot-le-tan-phuc-vu-nguoi-dan-va-doanh-nghiep-trong-giai-quyet-thu-tuc-hanh-chinh-tai-trung-tam-phuc-vu-hanh-chinh-cong-xa-370.html",
+        "bao": "UBND xã Cẩm Mỹ, Đồng Nai",
+        "ngay_dang": "2026-03-27"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "Robot này hỗ trợ người dân tra cứu hồ sơ, thủ tục hành chính; tư vấn, hướng dẫn quy trình thực hiện.",
+        "nguoi": "Huỳnh Minh Quang",
+        "chuc_danh": "Phó Giám đốc Tập đoàn MISA, theo UBND xã Cẩm Mỹ",
+        "url": "https://cammy.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/cam-my-trien-khai-ung-dung-robot-le-tan-phuc-vu-nguoi-dan-va-doanh-nghiep-trong-giai-quyet-thu-tuc-hanh-chinh-tai-trung-tam-phuc-vu-hanh-chinh-cong-xa-370.html"
+      }
+    ],
+    "canh_bao": "Chưa có số liệu tổng hợp về số trung tâm vận hành thường xuyên."
+  },
+  {
+    "id": 19,
+    "facts": [
+      {
+        "noi_dung": "Ngày 18/8/2026 tại Trung tâm triển lãm I.E.C, bà Nguyễn Thị Ngoan, Phó Tổng Giám đốc MISA, báo cáo kết quả kết nối vốn tại sự kiện chuyển đổi số do Ngân hàng Nhà nước chủ trì.",
+        "url": "https://www.misa.vn/158309/",
+        "bao": "MISA",
+        "ngay_dang": "2026-08-18"
+      },
+      {
+        "noi_dung": "Tổng giải ngân qua MISA Lending đạt 40.090 tỷ đồng. Tổng hạn mức được cấp là 23.860 tỷ đồng.",
+        "url": "https://www.misa.vn/158309/",
+        "bao": "MISA",
+        "ngay_dang": "2026-08-18"
+      },
+      {
+        "noi_dung": "Nền tảng kết nối 16 ngân hàng, phục vụ cộng đồng khoảng 400.000 doanh nghiệp và hộ kinh doanh sử dụng hệ sinh thái MISA.",
+        "url": "https://www.misa.vn/158309/",
+        "bao": "MISA",
+        "ngay_dang": "2026-08-18"
+      },
+      {
+        "noi_dung": "Riêng năm 2025, số tiền giải ngân là 18.725 tỷ đồng và hạn mức được cấp là 10.675 tỷ đồng.",
+        "url": "https://www.misa.vn/158309/",
+        "bao": "MISA",
+        "ngay_dang": "2026-08-18"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": "40.090 tỷ đồng là tổng giải ngân được báo cáo đến thời điểm sự kiện, không phải số riêng năm 2026. Chưa có số người vay thực nhận để xác nhận cụm “hàng nghìn”."
+  },
+  {
+    "id": 20,
+    "facts": [
+      {
+        "noi_dung": "Chiều 11/2/2026, Cục Thuế và MISA phối hợp tập huấn trực tuyến cho hộ kinh doanh về ghi sổ, kê khai và nộp thuế.",
+        "url": "https://www.gdt.gov.vn/wps/portal/%21ut/p/z1/tVPRboIwFP0VX3gkvZTSskenRtGxySYgfSGNIrKNqqNR9_eWLVuyB8HF2Jfbm5x7zu3JKeJojrgU-yIXqthI8a77hNO0F0x60SQCcMNpHzzfZ1Ho9QFmDMXfgGF3RNiDBpAhgEfunx5HvcACz0b8knk4c7rQNh8hjvhCqq1aoyRfqs5iI1UmlQGVSHX_VWV2qH4vqRJHAzBgaoBaC5l3sAHEyegdADUthxCTMMFMYQlsUrECeyUIdexlrbRdFEuUXISO26zjzQ-Pa70_DNOBdtQPGKXMwq7n_AAazG8TSfSS7OySY4LifZEdUCg3H6WOw8s_PRi1KtArFRrphxO4LT2-kn7cFm_9_4rX3Y53dcjrYB8Vmt845dsyDEvX_jTfnt3DbLXOy9Qf2E5dqhNP5lAH/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+        "bao": "Cục Thuế",
+        "ngay_dang": "2026-02-11"
+      },
+      {
+        "noi_dung": "Ban tổ chức đặt mục tiêu xử lý 100% vướng mắc của các hộ kinh doanh.",
+        "url": "https://www.gdt.gov.vn/wps/portal/%21ut/p/z1/tVPRboIwFP0VX3gkvZTSskenRtGxySYgfSGNIrKNqqNR9_eWLVuyB8HF2Jfbm5x7zu3JKeJojrgU-yIXqthI8a77hNO0F0x60SQCcMNpHzzfZ1Ho9QFmDMXfgGF3RNiDBpAhgEfunx5HvcACz0b8knk4c7rQNh8hjvhCqq1aoyRfqs5iI1UmlQGVSHX_VWV2qH4vqRJHAzBgaoBaC5l3sAHEyegdADUthxCTMMFMYQlsUrECeyUIdexlrbRdFEuUXISO26zjzQ-Pa70_DNOBdtQPGKXMwq7n_AAazG8TSfSS7OySY4LifZEdUCg3H6WOw8s_PRi1KtArFRrphxO4LT2-kn7cFm_9_4rX3Y53dcjrYB8Vmt845dsyDEvX_jTfnt3DbLXOy9Qf2E5dqhNP5lAH/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+        "bao": "Cục Thuế",
+        "ngay_dang": "2026-02-11"
+      },
+      {
+        "noi_dung": "Cục Thuế ghi nhận hơn 3 triệu lượt xem phát trực tiếp trên mạng xã hội.",
+        "url": "https://www.gdt.gov.vn/wps/portal/%21ut/p/z1/tVPRboIwFP0VX3gkvZTSskenRtGxySYgfSGNIrKNqqNR9_eWLVuyB8HF2Jfbm5x7zu3JKeJojrgU-yIXqthI8a77hNO0F0x60SQCcMNpHzzfZ1Ho9QFmDMXfgGF3RNiDBpAhgEfunx5HvcACz0b8knk4c7rQNh8hjvhCqq1aoyRfqs5iI1UmlQGVSHX_VWV2qH4vqRJHAzBgaoBaC5l3sAHEyegdADUthxCTMMFMYQlsUrECeyUIdexlrbRdFEuUXISO26zjzQ-Pa70_DNOBdtQPGKXMwq7n_AAazG8TSfSS7OySY4LifZEdUCg3H6WOw8s_PRi1KtArFRrphxO4LT2-kn7cFm_9_4rX3Y53dcjrYB8Vmt845dsyDEvX_jTfnt3DbLXOy9Qf2E5dqhNP5lAH/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+        "bao": "Cục Thuế",
+        "ngay_dang": "2026-02-11"
+      },
+      {
+        "noi_dung": "Ông Mai Sơn, Phó Cục trưởng Cục Thuế, cho biết người học được hướng dẫn thực hành từ ghi sổ, xuất hóa đơn điện tử đến kê khai và nộp thuế.",
+        "url": "https://thoibaotaichinhvietnam.vn/cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong-192204.html",
+        "bao": "Thời báo Tài chính Việt Nam",
+        "ngay_dang": "2026-02-11"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "đồng hành, thấu hiểu, trách nhiệm",
+        "nguoi": "Lê Hồng Quang",
+        "chuc_danh": "Tổng Giám đốc MISA",
+        "url": "https://thoibaotaichinhvietnam.vn/cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong-192204.html"
+      }
+    ],
+    "canh_bao": "Chưa có tỷ lệ xử lý thực tế. Nguồn ghi “hơn 10.000 nghìn” hộ đăng ký, có dấu hiệu lặp đơn vị nên không sử dụng con số này."
+  },
+  {
+    "id": 21,
+    "facts": [
+      {
+        "noi_dung": "Ngày 29/4/2026, MISA thông báo tiếp tục tặng miễn phí trọn đời MISA eShop trên điện thoại cho hộ kinh doanh có doanh thu dưới 1 tỷ đồng/năm.",
+        "url": "https://www.misa.vn/157043/chinh-phu-nang-nguong-mien-thue-misa-tiep-tuc-mien-phi-phan-mem-tron-doi-cho-ho-kinh-doanh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-29"
+      },
+      {
+        "noi_dung": "MISA cho biết chương trình trước đó áp dụng ngưỡng doanh thu 500 triệu đồng/năm.",
+        "url": "https://www.misa.vn/157043/chinh-phu-nang-nguong-mien-thue-misa-tiep-tuc-mien-phi-phan-mem-tron-doi-cho-ho-kinh-doanh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-29"
+      },
+      {
+        "noi_dung": "Chủ hộ có thể ghi nhận giao dịch và doanh thu, lập hóa đơn điện tử, kê khai thuế và theo dõi sổ kế toán trên điện thoại.",
+        "url": "https://www.misa.vn/157043/chinh-phu-nang-nguong-mien-thue-misa-tiep-tuc-mien-phi-phan-mem-tron-doi-cho-ho-kinh-doanh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-29"
+      },
+      {
+        "noi_dung": "Tính năng lập đơn bằng giọng nói cho phép người bán đọc tên hàng và số lượng để nhập giao dịch.",
+        "url": "https://www.misa.vn/157043/chinh-phu-nang-nguong-mien-thue-misa-tiep-tuc-mien-phi-phan-mem-tron-doi-cho-ho-kinh-doanh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-04-29"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": "Phần công bố ưu đãi ghi “dưới 1 tỷ”, còn đoạn mô tả người dùng ghi “từ 1 tỷ đồng/năm trở xuống”. Chưa thể khẳng định hộ có doanh thu đúng 1 tỷ đồng được miễn phí."
+  },
+  {
+    "id": 22,
+    "facts": [
+      {
+        "noi_dung": "Từ 18 đến 20/9/2026, MISA phối hợp với Cục Thương mại điện tử và Kinh tế số thuộc Bộ Công Thương hỗ trợ tiểu thương chợ truyền thống tại Hưng Yên.",
+        "url": "https://www.misa.vn/158745/misa-dong-loat-ra-quan-ho-tro-tieu-thuong-tinh-hung-yen-ung-dung-tmdt-nang-cao-hieu-qua-ban-hang-da-kenh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-09-18"
+      },
+      {
+        "noi_dung": "Đội ngũ MISA đến chợ Phố Hiến, chợ Gạo và chợ Đầu để hướng dẫn trực tiếp cách ứng dụng công nghệ vào bán hàng.",
+        "url": "https://www.misa.vn/158745/misa-dong-loat-ra-quan-ho-tro-tieu-thuong-tinh-hung-yen-ung-dung-tmdt-nang-cao-hieu-qua-ban-hang-da-kenh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-09-18"
+      },
+      {
+        "noi_dung": "Tiểu thương được hướng dẫn dùng MISA eShop để quản lý nhiều kênh bán hàng. Phần mềm hỗ trợ đối soát tiền thu hộ, kết nối vận chuyển và lập hóa đơn từ máy tính tiền.",
+        "url": "https://www.misa.vn/158745/misa-dong-loat-ra-quan-ho-tro-tieu-thuong-tinh-hung-yen-ung-dung-tmdt-nang-cao-hieu-qua-ban-hang-da-kenh/",
+        "bao": "MISA",
+        "ngay_dang": "2026-09-18"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "Khi chuyển lên TMĐT, MISA eShop giúp quản lý tập trung hơn, an tâm hơn và hiệu quả hơn",
+        "nguoi": "Nguyễn Thị Huệ",
+        "chuc_danh": "Tiểu thương chợ Phố Hiến",
+        "url": "https://www.misa.vn/158745/misa-dong-loat-ra-quan-ho-tro-tieu-thuong-tinh-hung-yen-ung-dung-tmdt-nang-cao-hieu-qua-ban-hang-da-kenh/"
+      }
+    ],
+    "canh_bao": "Đã xác minh đợt ra quân tại Hưng Yên. Chưa tìm thấy danh sách địa phương hoặc lịch triển khai chứng minh việc ra quân đồng loạt trên toàn quốc."
+  },
+  {
+    "id": 23,
+    "facts": [
+      {
+        "noi_dung": "Chiều 20/11/2026 tại Hà Nội, Cục Thông tin và Truyền thông Chính phủ thuộc Văn phòng Chính phủ và MISA ký bản ghi nhớ chuyển đổi số giai đoạn 2026–2030.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      },
+      {
+        "noi_dung": "Cục trưởng Nguyễn Hồng Sâm và bà Đinh Thị Thúy, Phó Chủ tịch Hội đồng quản trị MISA, phát biểu tại lễ ký.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      },
+      {
+        "noi_dung": "Bản ghi nhớ có hiệu lực từ tháng 12/2026 đến hết ngày 31/12/2030, cụ thể hóa chiến lược chuyển đổi số và dữ liệu của Văn phòng Chính phủ được phê duyệt ngày 12/11/2025.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      },
+      {
+        "noi_dung": "MISA hỗ trợ cung cấp công cụ số, công cụ AI và phối hợp đào tạo kỹ năng cho đội ngũ làm công tác thông tin, truyền thông của Cục.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      },
+      {
+        "noi_dung": "Cục hỗ trợ giới thiệu các mô hình và kết quả phát triển sản phẩm công nghệ số của MISA trên các nền tảng truyền thông của Cục.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      },
+      {
+        "noi_dung": "Hai bên thống nhất cụ thể hóa từng hoạt động bằng hợp đồng hoặc thỏa thuận riêng và sơ kết vào cuối mỗi năm hoặc khi cần.",
+        "url": "https://vpcp.chinhphu.vn/cuc-thong-tin-va-truyen-thong-chinh-phu-va-tap-doan-misa-ky-ket-hop-tac-chien-luoc-ve-chuyen-doi-so-giai-doan-2026-2030-115261120191624421.htm",
+        "bao": "Văn phòng Chính phủ",
+        "ngay_dang": "2026-11-20"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": ""
+  },
+  {
+    "id": 24,
+    "facts": [
+      {
+        "noi_dung": "Chiều 11/6/2026, UBND tỉnh Thanh Hóa tổ chức lễ ký thỏa thuận về khoa học công nghệ, đổi mới sáng tạo và chuyển đổi số giai đoạn 2026–2030 với MISA, MobiFone và Tập đoàn G.",
+        "url": "https://baothanhhoa.vn/ky-ket-thoa-thuan-hop-tac-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-290807.htm",
+        "bao": "Báo Thanh Hóa",
+        "ngay_dang": "2026-06-11"
+      },
+      {
+        "noi_dung": "MISA tham vấn cho tỉnh trong quá trình xây dựng và triển khai chính sách hỗ trợ chuyển đổi số cho doanh nghiệp, hợp tác xã, hộ và cá nhân kinh doanh.",
+        "url": "https://baothanhhoa.vn/ky-ket-thoa-thuan-hop-tac-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-290807.htm",
+        "bao": "Báo Thanh Hóa",
+        "ngay_dang": "2026-06-11"
+      },
+      {
+        "noi_dung": "Phạm vi tham vấn còn bao gồm hoạt động xây dựng chính quyền số tại các sở, ngành, đơn vị hành chính sự nghiệp và UBND xã, phường.",
+        "url": "https://baothanhhoa.vn/ky-ket-thoa-thuan-hop-tac-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-290807.htm",
+        "bao": "Báo Thanh Hóa",
+        "ngay_dang": "2026-06-11"
+      },
+      {
+        "noi_dung": "Bà Đinh Thị Thúy, Phó Chủ tịch Hội đồng quản trị MISA, phát biểu tại lễ ký ở Thanh Hóa.",
+        "url": "https://baothanhhoa.vn/ky-ket-thoa-thuan-hop-tac-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-290807.htm",
+        "bao": "Báo Thanh Hóa",
+        "ngay_dang": "2026-06-11"
+      },
+      {
+        "noi_dung": "Tại Hà Nội, ngày 30/9/2026, MISA nhận thư cảm ơn của lãnh đạo UBND thành phố về đóng góp cho Kế hoạch 100 ngày chuyển đổi số.",
+        "url": "https://www.misa.vn/158969/misa-duoc-ubnd-tp-ha-noi-ghi-nhan-nhung-no-luc-dong-hanh-trien-khai-ke-hoach-100-ngay-chuyen-doi-so-thuc-day-ung-dung-cong-nghe/",
+        "bao": "MISA",
+        "ngay_dang": "2026-10-01"
+      }
+    ],
+    "trich_dan": [],
+    "canh_bao": "Nguồn về Hà Nội xác nhận hoạt động phối hợp và thư cảm ơn. Chưa tìm thấy văn bản hoặc tin về lễ ký giữa MISA và UBND TP Hà Nội có phạm vi như bản gốc."
+  },
+  {
+    "id": 25,
+    "facts": [
+      {
+        "noi_dung": "Ngày 16/3/2026 tại Hà Nội, MISA ký hợp tác với các ngân hàng và gần 100 đại lý thuế, đơn vị kế toán dịch vụ để triển khai chương trình Bình dân học vụ kê khai.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      },
+      {
+        "noi_dung": "Cục Thuế, Thuế thành phố Hà Nội và Hội Tư vấn thuế Việt Nam chứng kiến lễ ký.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      },
+      {
+        "noi_dung": "VietinBank, SHB và LPBank là các ngân hàng được MISA nêu tên. Các ngân hàng hỗ trợ thanh toán và tư vấn mở tài khoản.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      },
+      {
+        "noi_dung": "Tổng Giám đốc MISA Lê Hồng Quang cho biết chương trình tập trung giúp các hộ thuộc diện kê khai và nộp thuế quý I/2026 thực hiện đúng quy định.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      },
+      {
+        "noi_dung": "Theo bà Bùi Thị Trang, Giám đốc Khối Giải pháp Bán lẻ MISA, kế hoạch kết hợp hướng dẫn trực tiếp và trực tuyến đến hết tháng 4/2026.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      },
+      {
+        "noi_dung": "Chương trình dự kiến 97 buổi phát trực tiếp, theo hai khung giờ 10–12 giờ và 20–22 giờ, hướng dẫn ghi sổ, lập tờ khai và nộp thuế.",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/",
+        "bao": "MISA",
+        "ngay_dang": "2026-03-16"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "nắm rõ quy định và thực hiện thuận lợi, đúng pháp luật",
+        "nguoi": "Lê Hồng Quang",
+        "chuc_danh": "Tổng Giám đốc MISA",
+        "url": "https://www.misa.vn/156489/misa-hop-tac-gan-100-chuyen-gia-thue-ngan-hang-trien-khai-chuong-trinh-binh-dan-hoc-vu-ke-khai-cam-tay-chi-viec-giup-ho-kinh-doanh-ghi-chep-so-sach-ke-khai-nop-thue-thanh-cong/"
+      }
+    ],
+    "canh_bao": "Gần 100 là số đơn vị đại lý thuế và kế toán dịch vụ theo thông cáo. Chưa xác minh số phiên thực tế đã hoàn thành."
+  },
+  {
+    "id": 26,
+    "facts": [
+      {
+        "noi_dung": "Ngày 28/5/2026, MISA ký thỏa thuận chiến lược với Ngân hàng TMCP Đại chúng Việt Nam (PVcomBank) về giải pháp tài chính cho doanh nghiệp và hộ kinh doanh.",
+        "url": "https://www.misa.vn/157427/misa-va-pvcombank-ky-ket-hop-tac-trien-khai-giai-phap-tai-chinh-so-cho-khach-hang/",
+        "bao": "MISA",
+        "ngay_dang": "2026-05-28"
+      },
+      {
+        "noi_dung": "Hai bên hướng tới đơn giản hóa vay vốn, thanh toán và quản trị dòng tiền, đồng thời ứng dụng AI và dữ liệu lớn trong đánh giá tín dụng và chăm sóc khách hàng.",
+        "url": "https://www.misa.vn/157427/misa-va-pvcombank-ky-ket-hop-tac-trien-khai-giai-phap-tai-chinh-so-cho-khach-hang/",
+        "bao": "MISA",
+        "ngay_dang": "2026-05-28"
+      },
+      {
+        "noi_dung": "Ngày 15/6/2026, MISA và Công ty Tài chính TNHH MTV Lotte Việt Nam (LOTTE Finance) ký hợp tác số hóa quy trình vay từ đăng ký đến chăm sóc sau giải ngân.",
+        "url": "https://www.misa.vn/157719/misa-va-lotte-finance-hop-tac-thuc-day-giai-phap-tai-chinh-so-cho-khach-hang/",
+        "bao": "MISA",
+        "ngay_dang": "2026-06-15"
+      },
+      {
+        "noi_dung": "Doanh nghiệp và hộ kinh doanh trong hệ sinh thái MISA có thể tiếp cận khoản vay tín chấp của LOTTE Finance qua MISA Lending với hạn mức tối đa 2 tỷ đồng.",
+        "url": "https://www.misa.vn/157719/misa-va-lotte-finance-hop-tac-thuc-day-giai-phap-tai-chinh-so-cho-khach-hang/",
+        "bao": "MISA",
+        "ngay_dang": "2026-06-15"
+      },
+      {
+        "noi_dung": "Ngày 26/6/2026, MISA và Ngân hàng TMCP Phát triển TP.HCM (HDBank) ký hợp tác chiến lược, trong đó có kết nối ngân hàng điện tử qua JETPAY BankHub.",
+        "url": "https://www.misa.vn/157789/",
+        "bao": "MISA",
+        "ngay_dang": "2026-06-26"
+      },
+      {
+        "noi_dung": "Hai bên dự kiến đưa gói vay doanh nghiệp lên MISA Lending vào tháng 7/2026, với hạn mức tối đa 25 tỷ đồng cho vay thế chấp và 10 tỷ đồng cho vay tín chấp.",
+        "url": "https://www.misa.vn/157789/",
+        "bao": "MISA",
+        "ngay_dang": "2026-06-26"
+      }
+    ],
+    "trich_dan": [
+      {
+        "cau": "MISA xác định sứ mệnh của mình là đồng hành cùng doanh nghiệp và người dân trong hành trình chuyển đổi số.",
+        "nguoi": "Nguyễn Thị Ngoan",
+        "chuc_danh": "Phó Tổng Giám đốc MISA, Giám đốc điều hành JETPAY",
+        "url": "https://www.misa.vn/157719/misa-va-lotte-finance-hop-tac-thuc-day-giai-phap-tai-chinh-so-cho-khach-hang/"
+      }
+    ],
+    "canh_bao": "LOTTE Finance là công ty tài chính. Ba thông báo xác nhận các nội dung tài chính và ngân hàng số, chưa xác minh được thỏa thuận cụ thể về bảo hiểm."
+  }
+]

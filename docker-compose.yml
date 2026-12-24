@@ -1,0 +1,20 @@
+name: dau-an-misa-2026
+services:
+  web:
+    build: .
+    image: dau-an-misa-2026-emagazine:latest
+    ports: ["8150:8080"]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+  # Chỉ dùng khi sửa code: docker compose --profile dev up dev
+  dev:
+    profiles: [dev]
+    build: { context: ., target: thu-vien }
+    command: sh -c "[ -f src/media/meta.json ] || node cong-cu/nen-media.mjs; npx vite --host 0.0.0.0 --port 5173"
+    ports: ["127.0.0.1:8151:5173"]
+    volumes: [".:/app", "node_modules:/app/node_modules", "media:/app/src/media"]
+volumes: { node_modules: {}, media: {} }

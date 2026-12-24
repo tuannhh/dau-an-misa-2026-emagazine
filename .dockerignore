@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-mot-file
+research
+logs
+thu
+memory-bank
+**/desktop.ini
+**/Thumbs.db
+.git

@@ -1,0 +1,25 @@
+# 05. Nội dung và luồng xử lý
+
+## Luồng: nội dung và nguồn
+- Toàn bộ chữ ở `src/noi-dung/bai.js`, khóa theo số dấu ấn 1 đến 26.
+- Mỗi con số, câu trích phải có trong `nguon`. Kết quả tra cứu lưu ở `research/codex/a.json`, `b.json`; `research/doi-chieu.py` dò lại số liệu với trang nguồn.
+- Kiểm thử chặn đóng gói nếu thiếu dấu ấn, thiếu ảnh hoặc thiếu nguồn.
+
+### Quyết định nội dung đã chốt hoặc cần nhớ
+| Mục | Nội dung |
+|---|---|
+| 11 | Chủ dự án chốt 23/12/2026: giữ câu chung "Sản phẩm công nghệ số của MISA", không nêu tên sản phẩm. Là mục duy nhất không có nguồn |
+| 3 | Hội Doanh nhân trẻ công bố 21/12/2026, lễ trao 29/12/2026. "TOP 30" theo tài liệu gốc, chưa thấy trong nguồn công khai |
+| 7 | Không dùng số hạng mục của giải, không cần cho bài |
+| 14 | Nguồn chỉ nói "đầu tư hệ thống DGX B300", không có số lượng nên không ghi |
+| 19 | 40.090 tỷ là **lũy kế** đến 18/8/2026; riêng 2025 là 18.725 tỷ |
+| 24 | Với Hà Nội chỉ có nguồn về thư cảm ơn 30/9/2026, chưa thấy tin ký kết. Ảnh 24.1c chụp ở Bắc Ninh |
+| Ảnh 8.2 | Không dùng: lộ mã số thuế và tên doanh nghiệp khác |
+
+## Luồng: nén và nhúng ảnh
+1. Khai báo ở `cong-cu/danh-sach-media.mjs`: mã, tệp, gói, bề ngang tối đa.
+2. `nen-media.mjs` nén mỗi ảnh ra AVIF (q52) và WebP (q74), hai cỡ (đủ cỡ, tối đa 900px), kèm ảnh mờ 20px.
+3. Ghi gói `goi-<gói>-<dạng>-<cỡ>.js`. Gói: mo, c1a, c1b, c2, c3, c4, ket.
+4. Trình duyệt (`src/tai-anh.js`) thử AVIF, chọn cỡ theo bề ngang × mật độ điểm ảnh (≤1000 dùng bản nhỏ), tải gói khi còn cách chương hai màn hình, đổi base64 thành Blob URL. Sau 2,5 giây tải dần phần còn lại; bật tiết kiệm dữ liệu thì không tải trước.
+
+Video: chưa có tư liệu. Đường đi đã sẵn: `nen-video.sh` nén dưới 4MB, khai báo trong danh sách media, trang tự dựng thẻ `<video>` tắt tiếng và chỉ phát khi trên màn hình.
