@@ -31,7 +31,7 @@ function chayHanh(p) { if (!quang) return; const x = -p * quang; ray.style.trans
 const dau = $$('[data-dau]').sort((a, b) => a.dataset.dau - b.dataset.dau); let moc = []
 const dinhTrang = el => { let y = el.getBoundingClientRect().top + scrollY; return y }
 function doMoc() { moc = dau.map(el => { if (quang && el.classList.contains('k-hanh')) { const t = Math.min(quang, Math.max(0, el.offsetLeft - (innerWidth - el.offsetWidth) / 2)); return dinhTrang(hanh) + t / quang * (hanh.offsetHeight - innerHeight) } return dinhTrang(el) }) }
-function toi(id, ngay) { const m = /^dau-(\d+)$/.exec(id); const el = document.getElementById(id); if (!el) return; doMoc(); const ghim = el.matches('.gpu,.ava,.chuyen') && getComputedStyle(el.firstElementChild).position === 'sticky'; cuonToi(m ? moc[m[1] - 1] + (ghim ? innerHeight * .45 : 0) : dinhTrang(el), ngay) }
+function toi(id, ngay) { const m = /^dau-(\d+)$/.exec(id); const el = document.getElementById(id); if (!el) return; doMoc(); const ghim = el.matches('.gpu,.ava,.chuyen') && getComputedStyle(el.firstElementChild).position === 'sticky'; const chua = ghim ? innerHeight * .45 : quang && el.matches('.k-hanh') ? 0 : -26; cuonToi(m ? moc[m[1] - 1] + chua : dinhTrang(el), ngay) }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.getAttribute('href').slice(1); if (muc.open) { muc.close(); lenis?.start() } toi(id); history.replaceState(null, '', '#' + id); const h = document.getElementById(id); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } })
 document.addEventListener('focusin', e => { const t = e.target.closest('.k-hanh'); if (t && quang && e.target.matches(':focus-visible') && e.target !== t) { doMoc(); $('.hanh-dinh').scrollLeft = 0; cuonToi(moc[t.dataset.dau - 1]) } })
 
@@ -53,7 +53,9 @@ for (const s of $$('.mo-chuong')) {
   const cua = $('.mc-cua', s), dan = $('.mc-dan', s), ten = $('.mc-ten', s)
   ScrollTrigger.create({ trigger: s, start: 'top top', end: 'bottom bottom', onUpdate: ({ progress: p }) => { const m = gsap.parseEase('power2.inOut')(gsap.utils.clamp(0, 1, (p - .22) / .46)); cua.classList.toggle('mo', m > .001); cua.style.setProperty('--m', m.toFixed(4)); dan.style.setProperty('--hien', gsap.utils.clamp(0, 1, (p - .68) / .1).toFixed(3)); ten.style.visibility = m > .98 ? 'hidden' : '' } })
   } else { const ten = $('.mc-ten', s), nv = $('.nv', s); ScrollTrigger.create({ trigger: s, start: 'top top', end: 'bottom bottom', onUpdate: ({ progress: p }) => { const a = gsap.utils.clamp(0, 1, (p - .24) / .12), h = gsap.utils.clamp(0, 1, (p - .4) / .12); ten.style.cssText = `opacity:${(1 - a).toFixed(3)};transform:translateY(${(-60 * a).toFixed(1)}px);visibility:${a >= 1 ? 'hidden' : 'visible'}`; nv.style.setProperty('--hien', h.toFixed(3)) } }) }
-  if (!giam) SplitText.create($('h2', s), { type: 'words,chars', wordsClass: 'tu', aria: 'auto', autoSplit: true, onSplit: t => gsap.from(t.chars, { opacity: 0, filter: 'blur(14px)', scale: 1.5, stagger: { each: .018, from: 'random' }, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 45%', toggleActions: 'play none none reverse' } }) })
+  // Tên chương: phần viết tay hiện như đang viết, phần in hoa ráp từng chữ
+  if (!giam) gsap.fromTo($('h2 .cum', s), { clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -15% -40% -10%)', duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: s, start: 'top 50%', toggleActions: 'play none none reverse' } })
+  if (!giam) SplitText.create($('h2 .cum:last-child', s), { type: 'words,chars', wordsClass: 'tu', aria: 'auto', autoSplit: true, onSplit: t => gsap.from(t.chars, { opacity: 0, filter: 'blur(14px)', scale: 1.5, stagger: { each: .018, from: 'random' }, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 45%', toggleActions: 'play none none reverse' } }) })
 }
 
 // ---- Khung ảnh mở ra, con số đóng dấu
@@ -62,14 +64,14 @@ if (!giam) $$('.khung,.moc').forEach(el => { el.classList.add('cho'); io.observe
 $$('.ma-nguon i').forEach((i, n) => i.style.setProperty('--n', n))
 
 // ---- Ba chặng SaaS, AIaaS, AaaS
-const buoc = $$('.buoc li'); ScrollTrigger.create({ trigger: '.chuyen', start: 'top top', end: 'bottom bottom', onUpdate: s => { const i = Math.min(2, s.progress * 3 | 0); buoc.forEach((b, j) => b.classList.toggle('nay', i === j)) }, onRefresh: s => buoc.forEach((b, j) => b.classList.toggle('nay', Math.min(2, s.progress * 3 | 0) === j)) })
+const buoc = $$('.buoc li,.ch-hinh>div'); ScrollTrigger.create({ trigger: '.chuyen', start: 'top top', end: 'bottom bottom', onUpdate: s => { const i = Math.min(2, s.progress * 3 | 0); buoc.forEach(b => b.classList.toggle('nay', i === +b.dataset.b)) }, onRefresh: s => buoc.forEach(b => b.classList.toggle('nay', Math.min(2, s.progress * 3 | 0) === +b.dataset.b)) })
 if (!giam) {
   // Bìa: linh vật và chữ rời đi khi cuộn, nhường chỗ cho 26 mảnh vỡ ra
-  gsap.timeline({ scrollTrigger: { trigger: '.bia', start: 'top top', end: 'bottom bottom', scrub: .4 } }).to('.bia-chu,.bia-chuong,.cuon', { autoAlpha: 0, y: -50, duration: .4 }, 0)
-    // Linh vật ở lại cùng chữ cho tới lúc số 26 vỡ, rồi bị hất văng ra cùng các mảnh
-    .to('.m2', { xPercent: -170, yPercent: 30, rotation: -70, autoAlpha: 0, ease: 'power2.in', duration: .4 }, .2).to('.m3', { xPercent: 190, yPercent: 20, rotation: 60, autoAlpha: 0, ease: 'power2.in', duration: .4 }, .2)
-    .to('.m1', { yPercent: 120, scale: 3.4, rotation: 40, autoAlpha: 0, ease: 'power2.in', duration: .46 }, .1).to('.m4', { xPercent: 180, yPercent: -260, rotation: 25, autoAlpha: 0, ease: 'power2.in', duration: .5 }, .1).to({}, { duration: .38 })
-  gsap.from('.bia-nam,.bia-phu', { opacity: 0, y: 26, duration: .9, stagger: .12, delay: 1.1, ease: 'power3.out' })
+  { const t = gsap.timeline({ scrollTrigger: { trigger: '.bia', start: 'top top', end: 'bottom bottom', scrub: .4 } }).to('.bia-cum,.bia-chuong,.cuon,.bia-cong,.bia-logo', { autoAlpha: 0, y: -50, duration: .4 }, 0)
+    // Người và linh vật ở lại cho tới lúc số 26 vỡ, rồi bị hất văng ra cùng các mảnh
+    for (const [lop, x, y, r] of [['nam', -170, 10, -40], ['nhansu', -60, 190, -50], ['docsach', 160, -160, 60], ['totnghiep', 40, 260, 40], ['bacsi', 190, 20, 40], ['ba', 0, 220, 8], ['bay', -190, -220, -40]]) t.to('.lv.' + lop, { xPercent: x, yPercent: y, rotation: r, scale: 1.5, autoAlpha: 0, ease: 'power2.in', duration: .42 }, .14)
+    t.to({}, { duration: .4 }) }
+  gsap.from('.bia-cum', { opacity: 0, scale: .82, y: 40, duration: 1, delay: 1.2, ease: 'back.out(1.5)' }); gsap.from('.bia-logo', { yPercent: -100, duration: .9, delay: .2, ease: 'power3.out' }); gsap.from('.bia-cong text', { opacity: 0, duration: .8, delay: 2 }); gsap.from('.bia-chuong a', { opacity: 0, duration: .8, stagger: .12, delay: 1.8 })
   // Câu mở năm 2027: ánh sáng gom về cổng, nổ tung và ném từng chữ lên thành hai dòng. Rê chuột thì chữ nhô lên, bấm thì nổ lại.
   { const doan = $('.ket-duong'), cau = $('p', doan); let xong = false, tl = null
     const tach = SplitText.create(cau, { type: 'words,chars', charsClass: 'kt', aria: 'auto' }), chu = tach.chars
@@ -84,11 +86,16 @@ if (!giam) {
       tl = gsap.timeline({ onComplete: () => { xong = true } }).to(chu, { x: i => v[i][0] * .05, y: i => v[i][1] * .08, scale: .94, duration: .36, ease: 'power2.in' }).to(chu, { x: i => -v[i][0] * .1, y: i => -v[i][1] * .16, scale: 1.1, rotation: () => gsap.utils.random(-9, 9), duration: .16, ease: 'power2.out' }).to(chu, { x: 0, y: 0, scale: 1, rotation: 0, duration: 1.1, ease: 'elastic.out(1,.45)' }) })
     if (!nhe) { const keo = chu.map(e => [gsap.quickTo(e, 'y', { duration: .45, ease: 'power3' }), gsap.quickTo(e, 'scale', { duration: .45, ease: 'power3' })])
       doan.addEventListener('pointermove', e => { if (!xong) return; chu.forEach((el, i) => { const [a, b] = lech(el), g = tamNo(), d = Math.hypot(e.clientX - g.x + a, (e.clientY - g.y + b) * 1.2) / (innerWidth * .11), k = Math.exp(-d * d); keo[i][0](-k * innerHeight * .022); keo[i][1](1 + k * .16) }) }, { passive: true }) } }
-  // 40.090 đếm lên
-  const dem = $('[data-dem]'), o = { v: 0 }; gsap.to(o, { v: 40090, duration: 2.2, ease: 'power3.out', onUpdate: () => dem.textContent = Math.round(o.v).toLocaleString('vi-VN'), scrollTrigger: { trigger: dem, start: 'top 82%', once: true } })
+  // Mọi con số đếm lên khi hiện ra: giữ nguyên chữ đi kèm (~, +, triệu, lần), khóa bề ngang để chữ bên cạnh không nhảy
+  const chaySo = (el, giay = 1.7) => { const chu = el.textContent, m = /\d+(?:[.,]\d+)*/.exec(chu); if (!m) return
+    const nghin = /^\d{1,3}(\.\d{3})+$/.test(m[0]), le = nghin ? 0 : (m[0].split(',')[1] ?? '').length, dich = +(nghin ? m[0].replaceAll('.', '') : m[0].replace(',', '.')), khong = /^0\d/.test(m[0]) ? m[0].length : 0, o = { v: 0 }
+    const viet = v => chu.replace(m[0], khong ? String(Math.round(v)).padStart(khong, '0') : v.toLocaleString('vi-VN', { minimumFractionDigits: le, maximumFractionDigits: le, useGrouping: nghin }))
+    if (!Number.isFinite(dich) || dich === 0) return; el.setAttribute('aria-label', chu); el.style.minWidth = el.offsetWidth + 'px'; el.textContent = viet(0)
+    gsap.to(o, { v: dich, duration: giay, ease: 'power3.out', onUpdate: () => { el.textContent = viet(o.v) }, onComplete: () => { el.textContent = chu; el.style.minWidth = '' } }) }
+  const ioSo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ioSo.unobserve(e.target); chaySo(e.target, e.target.matches('.so') ? .9 : 1.9) } }), { threshold: .6 }); $$('.cac-so dt,.so,[data-dem],.cot-chu b').forEach(e => ioSo.observe(e)); goc._chaySo = chaySo
   gsap.from('.cot', { scaleX: 0, duration: 1.8, ease: 'power3.inOut', scrollTrigger: { trigger: '.cot', start: 'top 88%', once: true } })
   gsap.fromTo('.viec li', { '--v': 0 }, { '--v': 1, stagger: .12, ease: 'back.out(1.8)', duration: .5, scrollTrigger: { trigger: '.ava-hinh', start: 'top 65%', toggleActions: 'play none none reverse' } })
-  SplitText.create('.ket h2', { type: 'chars', aria: 'auto', onSplit: t => gsap.from(t.chars, { opacity: 0, filter: 'blur(14px)', scale: 1.5, stagger: { each: .014, from: 'random' }, duration: .9, scrollTrigger: { trigger: '.ket h2', start: 'top 80%' } }) })
+  SplitText.create('.ket h2', { type: 'chars', aria: 'auto', onSplit: t => gsap.from(t.chars, { opacity: 0, filter: 'blur(14px)', scale: 1.5, stagger: { each: .014, from: 'random' }, duration: .9, scrollTrigger: { trigger: '.ket-cuoi', start: 'top 45%' } }) })
 }
 
 // ---- Thế giới 3D (tải sau chữ để màn đầu hiện ngay)
@@ -100,9 +107,15 @@ async function moGL() {
     gl.nghe(({ S, gpu, camera, bung }) => { const hien = S.gpu > .9 && gpu ? gsap.utils.clamp(0, 1, (bung - .55) / .25) * gsap.utils.clamp(0, 1, 1 - Math.abs(day.getBoundingClientRect().top) / 60) : 0; if (!hien && !day._h) return; day._h = hien
       const W = innerWidth, H = day.clientHeight || innerHeight, hep = W < 1000
       const vt = nhan.map(li => { const ob = gpu?.neo[li.dataset.neo]; if (!ob) return null; v ??= camera.position.clone(); ob.getWorldPosition(v).project(camera); return { x: (v.x * .5 + .5) * W, y: (.5 - v.y * .5) * H } })
-      const th = vt.map((p, i) => i).sort((a, b) => (vt[a]?.y ?? 0) - (vt[b]?.y ?? 0)); const cao = hep ? (H < 700 ? 50 : 53) : 62; let yy = -99
-      for (const i of th) { const p = vt[i]; if (!p) continue; const x = hep ? W - 112 : W - Math.max(200, W * .13), y = Math.max(p.y, yy + cao); yy = y; nhan[i].style.cssText = `opacity:${hien};transform:translate(${x}px,${y}px) translateY(-50%)`
+      // Nhãn xếp dọc theo đúng thứ tự các lớp, cao bao nhiêu tính bấy nhiêu nên không bao giờ đè nhau; hết chỗ bên dưới thì đẩy dần lên
+      const th = vt.map((p, i) => i).sort((a, b) => (vt[a]?.y ?? 0) - (vt[b]?.y ?? 0)), caoN = nhan.map(l => l.offsetHeight + (hep ? 6 : 14)), chu = $('.gpu .chu').getBoundingClientRect(), dinh = day.getBoundingClientRect().top
+      const day_ = hep && W < H ? chu.top - dinh - 4 : H - (hep ? 26 : 56), yN = []; let yy = hep ? 50 : 76
+      for (const i of th) { yN[i] = Math.max((vt[i]?.y ?? 0) - caoN[i] / 2, yy); yy = yN[i] + caoN[i] } yy = day_
+      for (const i of [...th].reverse()) { yN[i] = Math.min(yN[i], yy - caoN[i]); yy = yN[i] }
+      for (const i of th) { const p = vt[i]; if (!p) continue; const x = hep ? W - nhan[i].offsetWidth - 10 : W - Math.max(236, W * .165), y = yN[i] + caoN[i] / 2; nhan[i].style.cssText = `opacity:${hien};transform:translate(${x}px,${y}px) translateY(-50%)`
         for (const [k, z] of [['x1', p.x], ['y1', p.y], ['x2', x - 12], ['y2', y]]) net[i].setAttribute(k, z.toFixed(1)); cham[i].setAttribute('cx', p.x); cham[i].setAttribute('cy', p.y) } day.style.opacity = hien })
+    // Con số lợi ích trên mô hình GPU chạy mỗi lần các lớp tách ra
+    if (!giam) { let da = false; gl.nghe(({ S, bung }) => { const mo = S.gpu > .9 && bung > .6; if (mo && !da) $$('.gpu-nhan b').forEach(e => goc._chaySo(e, 1.6)); if (mo !== da && (mo || bung < .3)) da = mo }) }
     const nhanBD = $$('.bd-nhan li'); let coBD = false
     gl.nghe(({ S }) => { const h = gsap.utils.clamp(0, 1, (S.tia - .05) * 6) * gsap.utils.clamp(0, 1, S.mo * 3 - .6); if (!h && !coBD) return; coBD = h > 0; for (const li of nhanBD) { const p = gl.neoBanDo(li.dataset.neo); li.style.cssText = `opacity:${h.toFixed(3)};transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)` } })
     ScrollTrigger.addEventListener('refresh', () => gl.doLai()); gl.batDau(); taoBia(gl, { giam, nhe, den: toi }); gl.napDan()

@@ -29,5 +29,5 @@ export function tamMach(renderer, { nhe = false } = {}) {
 
 /** Hàm GLSL: mach(uv, giờ) trả về (mọi đường mạch, số ít đường luôn hiện, tín hiệu đang chạy trên các đường luôn hiện). */
 export const MACH = /* glsl */`uniform sampler2D uMach;
-  vec3 mach(vec2 q,float gio){ vec4 m=texture2D(uMach,q); float a=m.r; if(a<.004) return vec3(0.); float di=m.g/a, id=m.b/a; float ro=step(.74,fract(id*17.3));
+  vec3 mach(vec2 q,float gio){ vec4 m=texture2D(uMach,q); float a=m.r; if(a<.004) return vec3(0.); float di=m.g/a, id=m.b/a; float ro=step(.86,fract(id*17.3));
     float f=fract(di*.55-gio*(.10+.12*fract(id*5.3))+id*9.7); float dau=smoothstep(1.,.985,f)*pow(f,14.); return vec3(a,a*ro,a*dau*ro); }`

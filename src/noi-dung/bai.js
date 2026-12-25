@@ -1,12 +1,13 @@
 // TOÀN BỘ NỘI DUNG CỦA E-MAGAZINE. Sửa chữ ở đây rồi đóng gói lại.
 // Dấu | trong tiêu đề là chỗ được phép xuống dòng: chữ chỉ ngắt ở đó, không bao giờ ngắt giữa một cụm từ.
+// Mục 14: nhan là con số và lợi ích gắn vào từng lớp của mô hình GPU.
 // Mỗi mục: tieu (tiêu đề), sapo (câu dẫn, đọc riêng vẫn hiểu), doan (thân bài), so (số nổi bật), trich (câu trích).
 // Mọi dữ kiện đều có nguồn ở mục `nguon`. Không thêm con số nào nếu không có nguồn.
 const M = (ma, ten = 'MISA') => ({ ten, url: `https://www.misa.vn/${ma}` })
 export const BAI = {
   ten: '26 dấu ấn tiên phong Agentic AI',
   moTa: 'Nhìn lại năm 2026 của Tập đoàn MISA qua 26 dấu ấn: vị thế quốc gia, làm chủ AI, đưa công nghệ vào đời sống và kết nối kiến tạo giá trị bền vững.',
-  bia: { tren: 'Dấu ấn MISA', nam: 'MISA trong năm 2026', duoi: '26 dấu ấn tiên phong Agentic AI', goi: 'Cuộn để mở số báo' },
+  bia: { ten: 'Dấu ấn hành trình Agentic AI: 26 dấu ấn của MISA trong năm 2026', cong: 'Looking back to 2026', goi: 'Cuộn để mở số báo' },
   mo: {
     tieu: 'Một năm,|hai mươi sáu lần|để lại dấu.',
     sapo: 'Ngày 5/1/2026, MISA công bố định vị mới: từ doanh nghiệp phần mềm trở thành tập đoàn AI. Phần còn lại của năm là câu trả lời.',
@@ -104,12 +105,13 @@ export const BAI = {
       anh: { 'il13': 'Hình minh họa: các AI Agent đồng hành cùng doanh nghiệp tăng trưởng' },
       nguon: [M('157405/agentic-enterprise-doanh-nghiep-tu-van-hanh-gop-phan-tao-dong-luc-moi-tang-truong-hai-con-so-cua-viet-nam/')] },
     14: { tieu: 'Siêu chip|NVIDIA B300|vào nhà máy AI', ngay: 'Công bố ngày 22/12/2026',
-      sapo: 'Hệ thống siêu máy tính NVIDIA DGX B300 bổ sung sức mạnh cho nhà máy AI của tập đoàn.',
-      doan: ['Thiết bị được chính nhân viên MISA tiếp nhận và lắp vào tủ máy, phục vụ nghiên cứu, huấn luyện và vận hành các mô hình AI quy mô lớn.',
-        'Đích đến là tăng tốc phát triển những AI Agent có thể tự vận hành 24/7, đúng với nhiệm vụ quốc gia MISA nhận cuối năm 2025.'],
-      nhan: { tanNhiet: 'Khối tản nhiệt', chipLet: 'Hai chip tính toán đặt cạnh nhau', boNho: 'Bộ nhớ băng thông cao HBM', bangMach: 'Bảng mạch cấp nguồn', dauNoi: 'Đầu nối mật độ cao' },
+      sapo: 'Siêu máy tính NVIDIA DGX B300 cho MISA thêm sức để AI trả lời nhanh hơn, hiểu sâu hơn và phục vụ được nhiều khách hàng hơn cùng lúc.',
+      doan: ['Với khách hàng, sức mạnh ấy hiện ra rất đời thường: AI Agent đọc hết một bộ hồ sơ dài trong một lần, trả lời gần như tức thì, kể cả vào giờ cao điểm.',
+        'Với MISA, đó là nhà máy AI đặt ngay trong hạ tầng của tập đoàn: chủ động huấn luyện, vận hành những AI Agent làm việc 24/7, đúng với nhiệm vụ quốc gia đã nhận.'],
+      // Số liệu của NVIDIA: DGX B300 (2 lần, 1,5 lần so với DGX B200; 2,1 TB; 144 petaFLOPS), dòng Blackwell Ultra so với Hopper (35 lần)
+      nhan: { tanNhiet: ['24/7', 'Chạy bền liên tục cho AI Agent tự vận hành'], chipLet: ['Gấp 2 lần', 'Hiểu ngữ cảnh nhanh hơn, AI phản hồi gần như tức thì'], boNho: ['2,1 TB', 'Bộ nhớ lớn, đọc trọn hồ sơ dài trong một lần'], bangMach: ['Tới 35 lần', 'Mức giảm chi phí cho mỗi câu trả lời AI'], dauNoi: ['8 GPU', 'Hợp sức thành một bộ não, phục vụ đông người cùng lúc'] },
       anh: { 'b300_thung': 'Nhân viên MISA tiếp nhận thùng thiết bị NVIDIA', 'b300_gpu': 'Mô-đun GPU B300 vừa mở thùng', 'b300_rack': 'Lắp đặt trong tủ máy' },
-      nguon: [M('159933/misa-vinh-du-nhan-bang-khen-cua-ubnd-tp-ha-noi-tai-le-ton-vinh-doanh-nhan-doanh-nghiep-thang-long-2026/')] },
+      nguon: [{ ten: 'NVIDIA DGX B300', url: 'https://www.nvidia.com/en-us/data-center/dgx-b300/' }, M('159933/misa-vinh-du-nhan-bang-khen-cua-ubnd-tp-ha-noi-tai-le-ton-vinh-doanh-nhan-doanh-nghiep-thang-long-2026/')] },
     15: { tieu: 'Cùng Microsoft|thúc đẩy|Agentic Coding', ngay: 'Tháng 4/2026',
       sapo: 'MISA và Microsoft thống nhất mục tiêu tự động hóa 100% hoạt động lập trình bằng AI.',
       doan: ['Phần mềm sẽ được viết bởi các AI Agent, còn lập trình viên trở thành người ra đề, giám sát và chịu trách nhiệm.',

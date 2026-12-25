@@ -8,6 +8,8 @@ for f in [f'media-goc/ve/tho/{m}.png' for m in sys.argv[1:]] or sorted(glob.glob
     al = 1 - np.clip((m - .10*m0) / (.80*m0), 0, 1)
     # chỉ xoá vùng hồng nối với nền hoặc đủ hồng thật
     al = np.where(m < 18, 1, al)
+    # tóc tím, má hồng: chỗ nằm sâu trong hình (cách nền trên 5 px) thì giữ nguyên màu gốc
+    sau = cv2.erode((m < .55 * m0).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))) > 0; al = np.where(sau, 1, al)
     c = (a - nen * (1 - al)[..., None]) / np.maximum(al, .05)[..., None]
     b2, g2, r2 = c[...,0], c[...,1], c[...,2]
     du = np.clip(np.minimum(r2, b2) - g2, 0, None) * (al < .995)

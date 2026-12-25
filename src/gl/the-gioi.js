@@ -11,13 +11,14 @@ import { taoSo26, diemChu } from './so26.js'
 import { taoGPU } from './gpu-b300.js'
 import { banDo, taoTruyen, NEO_BAN_DO } from './ban-do.js'
 import { taoNo } from './no-sang.js'
+import { dauAI, quang, napDauAI } from './dau-ai.js'
 import { CHANG } from './chang.js'
 import { tamMach, MACH } from './mach-nen.js'
 import { NHIEU } from './nhieu.glsl.js'
 
-const HINH = { viMach, banDo, ...HINH_GOC }
+const HINH = { viMach, banDo, dauAI, quang, ...HINH_GOC }
 
-const SO = ['x','y','z','s','rx','ry','rz','lac','xoay','xoayY','mo','so26','gpu','ngay','bloom','tia','no','mach','san'], MAU = ['toi','sang','c0','c1','c2']
+const SO = ['x','y','z','s','rx','ry','rz','lac','xoay','xoayY','mo','so26','gpu','ngay','bloom','tia','no','mach','sk'], MAU = ['toi','sang','c0','c1','c2']
 const muot = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
 const noi = (a, b, t) => a + (b - a) * t
 
@@ -32,27 +33,29 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   composer.addPass(new RenderPass(scene, camera)); if (!nhe) composer.addPass(bloom); composer.addPass(new OutputPass())
 
   // Nền chuyển màu
-  const uNen = { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, tam: { value: new THREE.Vector2(.5, .5) }, ti: { value: 1 }, ngay: { value: 0 }, t: { value: 0 }, uMach: { value: tamMach(renderer, { nhe }) }, gio: { value: 0 }, troi: { value: new THREE.Vector2() }, chuot: { value: new THREE.Vector3(.5, .5, 0) }, song: { value: new THREE.Vector3(.5, .5, 9) }, chan: { value: .36 }, mach_: { value: 0 }, san: { value: 0 }, m1: { value: new THREE.Color() }, m2: { value: new THREE.Color() } }
+  const uNen = { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, tam: { value: new THREE.Vector2(.5, .5) }, ti: { value: 1 }, ngay: { value: 0 }, t: { value: 0 }, uMach: { value: tamMach(renderer, { nhe }) }, gio: { value: 0 }, troi: { value: new THREE.Vector2() }, chuot: { value: new THREE.Vector3(.5, .5, 0) }, song: { value: new THREE.Vector3(.5, .5, 9) }, mach_: { value: 0 }, sk: { value: 0 }, skO: { value: new THREE.Vector4(0, 0, 1, 1) }, skF: { value: 0 }, uSk: { value: new THREE.DataTexture(new Uint8Array([10, 60, 200, 255]), 1, 1) }, m1: { value: new THREE.Color() }, m2: { value: new THREE.Color() } }
   const nen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: uNen,
     vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,1.,1.); }',
-    fragmentShader: `varying vec2 u; uniform vec3 a,b; uniform vec2 tam; uniform float ti,ngay,t,gio,chan,mach_,san; uniform vec2 troi; uniform vec3 chuot,song,m1,m2; ${NHIEU} ${MACH}
+    fragmentShader: `varying vec2 u; uniform vec3 a,b; uniform vec2 tam; uniform float ti,ngay,t,gio,mach_,sk,skF; uniform vec4 skO; uniform sampler2D uSk; uniform vec2 troi; uniform vec3 chuot,song,m1,m2; ${NHIEU} ${MACH}
       void main(){ vec2 p=(u-tam)*vec2(ti,1.); float d=length(p); float g=exp(-d*d*mix(3.2,1.7,ngay)); g*=.8+.35*nhieu(vec3(p*1.8,t*.05)); float n=(bam(vec3(gl_FragCoord.xy,1.))-.5)/190.;
         vec3 c=mix(a,b,clamp(g*mix(.62,.95,ngay),0.,1.));
         // Mạch sống: đường mạch chìm, sáng lên quanh con trỏ và theo vòng sóng khi bấm; tín hiệu luôn chạy
         vec2 q=vec2((u.x-.5)*ti,u.y-.5);
         // Dải sáng mềm trôi chậm
         { float w=nhieu(vec3(q.x*.9+t*.03,q.y*1.6-t*.02+troi.y*.6,t*.035)), w2=nhieu(vec3(q.x*1.7-t*.02,q.y*.8+troi.y*.4+4.,t*.03+7.)); float dai=smoothstep(.05,.75,w)*.5+smoothstep(.1,.8,w2)*.5; c=mix(c+mix(m1,vec3(.05,.22,1.),.8)*dai*.055,mix(c,m1,dai*.05),ngay); }
-        if(mach_+san>.01){ float dc=length((u-chuot.xy)*vec2(ti,1.)), gan=chuot.z*exp(-dc*dc*26.);
+        if(mach_>.01){ float dc=length((u-chuot.xy)*vec2(ti,1.)), gan=chuot.z*exp(-dc*dc*26.);
           float rs=length((u-song.xy)*vec2(ti,1.)); float vong=exp(-pow((rs-song.z*.95)*8.,2.))*exp(-song.z*1.4);
           float mep=smoothstep(.2,.7,length(q*vec2(.62,1.)));   // giữa màn hình dịu hơn mép để chữ dễ đọc
           vec3 gn=mach(q*.8+troi,gio); float yen=.3+.7*mep;
-          float net=gn.y*.1*yen+gn.x*(.012+gan*.32+vong*.75); float chay=gn.z*(.95*yen+gan*1.4);
+          float net=gn.y*.055*yen+gn.x*(gan*.16+vong*.5); float chay=gn.z*(.5*yen+gan*.7);
           vec3 l=m1*net+mix(m1,m2,.6)*chay;
           c=mix(c+l*mach_,mix(c,m1,clamp((net*.8+chay*.5)*mach_,0.,.8)),ngay);
-          // Mặt sàn ở bìa: cùng bản mạch, trải theo phối cảnh về chân trời sau số 26
-          if(san>.01){ float h=chan-u.y; float sg=exp(-abs(h)*(h>0.?9.:26.))*exp(-q.x*q.x*1.5); c+=m1*sg*.22*san; c+=m2*exp(-abs(h)*520.)*exp(-q.x*q.x*2.6)*.55*san;
-            if(h>.002){ float z=.16/h; vec2 f=vec2(q.x*z*1.25+troi.x,z*.62+gio*.045); vec3 s=mach(f,gio*1.5); float xaMo=exp(-z*.2)*smoothstep(.0,.03,h)*mix(1.,.28,smoothstep(chan*.5,chan*.85,h));   // gần người xem thì mờ đi, nhường chỗ cho tên chương
-              float v2=abs(fract(q.x*z*2.5)-.5); float ke=smoothstep(.5,.5-.02*z-.004,v2); c+=(m1*(s.x*(.3+gan*1.1+vong*1.3)+s.y*.2+(1.-ke)*.08)+m2*s.z*1.7)*xaMo*san; } } }
+        }
+        // Tấm sáng cong hai bên như trong mẫu, rất mờ, trôi chậm theo trang
+        { float bx=abs(q.x)/ti, m=smoothstep(.2,.5,bx); for(int i=0;i<2;i++){ float f=float(i); float y=fract(.5+q.y*.5+troi.y*.35+f*.47)*2.-1.; float d2=y-(.12+.5*bx*bx)*(q.x>0.?1.:.8)+f*.1; float vien=exp(-abs(d2)*190.)+exp(-abs(d2-.17)*190.); float trong_=smoothstep(0.,.01,d2)*smoothstep(.18,.17,d2);
+            vec3 l=vec3(.08,.36,1.)*(vien*.26+trong_*.035)*m*(1.-smoothstep(.75,.98,abs(y))); c=mix(c+l,mix(c,m1,(vien*.1+trong_*.02)*m),ngay); } }
+        // Sân khấu ở bìa: ảnh nền đặt sao cho mặt bục nằm ngay dưới chân số 26
+        if(sk>.004){ vec2 s=(u-skO.xy)*skO.zw; float f=mix(1.,smoothstep(.0,.22,s.y)*smoothstep(1.,.72,s.y),skF); c=mix(c,texture2D(uSk,clamp(s,.002,.998)).rgb,sk*f); }
         // Bù phần nén sáng của NeutralToneMapping để nền ban ngày trắng thật
         float d1=min(max(c.r,max(c.g,c.b)),.985); float d2=d1<.76?d1:.0576/(1.-d1)+.52; c=c*mix(1.,d2/max(d1,1e-3),ngay)+.04*ngay;
         gl_FragColor=vec4(c+n,1.); }` })); nen.frustumCulled = false; nen.renderOrder = -10; scene.add(nen)
@@ -83,7 +86,7 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   const kho = {}; const hoanVi = new Uint32Array(N); for (let i = 0; i < N; i++) hoanVi[i] = i; for (let i = N - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; const t = hoanVi[i]; hoanVi[i] = hoanVi[j]; hoanVi[j] = t }
   function layHinh(ten) {
     if (kho[ten]) return kho[ten]
-    const { viTri, sac } = HINH[ten] ? HINH[ten](N) : diemChu(ten, N, ten === '26' ? 5 : 4.2); const p = new Float32Array(N * 3), s = new Float32Array(N)
+    const ket = HINH[ten] ? HINH[ten](N) : diemChu(ten, N, ten === '26' ? 5 : 4.2); if (!ket) return layHinh('mangLuoi'); const { viTri, sac } = ket, p = new Float32Array(N * 3), s = new Float32Array(N)
     for (let i = 0; i < N; i++) { const j = hoanVi[i]; p[i*3] = viTri[j*3]; p[i*3+1] = viTri[j*3+1]; p[i*3+2] = viTri[j*3+2]; s[i] = sac[j] }
     return (kho[ten] = { p: new THREE.BufferAttribute(p, 3), s: new THREE.BufferAttribute(s, 1) })
   }
@@ -94,14 +97,21 @@ export function taoTheGioi(canvas, { nhe, giam }) {
 
   // Bảng chặng
   let cho = [], vh = 1, dung = null
-  const S = {}, mA = {}, mB = {}
+  const S = {}, mA = {}, mB = {}; let coSk = 0
   // Cụm chữ ở bìa tự tính cỡ và chỗ đứng theo màn hình; trang nhận lại vị trí qua biến --bia-day, --bia-rong để xếp chữ bên dưới.
   const bia = { s: 1, y: .5, rx: 0, ry: 0, mx: 0, my: 0, vao: giam ? 2 : 0, cho: false }
-  function xepBia(w, h) { const c = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z, r = c * w / h; const doc = w / h < .85
-    bia.s = doc ? r * .9 / so26.rong : Math.min(1, r * .56 / so26.rong); const tren = c / 2 - Math.max(doc ? 78 : 84, h * .085) / h * c; bia.y = tren - so26.dinh * bia.s
-    uNen.chan.value = .5 + (bia.y - so26.cao / 2 * bia.s) / c + .035
-    const g = document.documentElement.style; g.setProperty('--bia-day', ((.5 - (bia.y - so26.cao / 2 * bia.s) / c) * h).toFixed(1) + 'px'); g.setProperty('--bia-rong', (so26.rong * bia.s / c * h).toFixed(1) + 'px') }
-  const thongSo = (ten) => { const k = CHANG[ten]; if (ten === 'bia') return { ...k, x: 0, y: bia.y, s: bia.s * so26.cao / 5 }; const o = dung && k.dt ? { ...k, ...k.dt } : k; if (o.xr == null) return o; const nua = Math.tan(camera.fov * Math.PI / 360) * camera.position.z * camera.aspect, x = o.xr * nua; const thap = dung && vh < 700; return { ...o, x, y: o.y + (thap ? .75 : 0), s: Math.min(o.s, (nua * .98 - x) / o.vua) * (thap ? .8 : 1) } }
+  const SK = { x: 0, y: 0, w: 1, h: 1 }   // khung ảnh sân khấu trên màn hình, px
+  function xepBia(w, h) { const c = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z, px = c / h, doc = w / h < .85, thap = h < 520
+    // Màn dọc: số, cụm chữ và bốn chương chia nhau chiều cao; chỗ dư dồn bớt lên trên cho cân
+    const tiLe = so26.cao / so26.rong, chan = w > 600 ? 300 : 200, t0 = Math.max(116, h * .19), caoDoc = Math.min(w * .76 * tiLe, 580 * tiLe, (h - t0 - chan) / 1.8), du = Math.max(0, h - t0 - chan - caoDoc * 1.8)
+    const tren = doc ? t0 + du * .45 : thap ? h * .2 : Math.max(118, h * .178), caoSo = doc ? caoDoc : Math.min(h * (thap ? .4 : .405), w * .4 * tiLe)
+    bia.s = caoSo * px / so26.cao; bia.y = c / 2 - (tren + caoSo / 2) * px
+    const day = tren + caoSo, rongSo = caoSo * so26.rong / so26.cao
+    SK.w = doc ? Math.max(w * 1.9, rongSo * 2.6) : Math.max(w, rongSo * 2.35, day / .6 * 1.5, (h - day) / .4 * 1.5); SK.h = SK.w / 1.5; SK.x = (w - SK.w) / 2; SK.y = day - SK.h * .605
+    uNen.skO.value.set(SK.x / w, 1 - (SK.y + SK.h) / h, w / SK.w, h / SK.h); uNen.skF.value = doc ? 1 : 0
+    const g = document.documentElement.style; for (const [k, v] of Object.entries({ '--bia-tren': tren, '--bia-day': day, '--bia-rong': rongSo, '--don': caoSo / so26.cao, '--chan-bia': chan + 10, '--skx': SK.x, '--sky': SK.y, '--skw': SK.w, '--skh': SK.h })) g.setProperty(k, v.toFixed(2) + 'px') }
+  const thongSo = (ten) => { const k = CHANG[ten]; if (ten === 'bia') return { ...k, x: 0, y: bia.y, s: bia.s * so26.cao / 5 }; let o = dung && k.dt ? { ...k, ...k.dt } : k; if (ten === 'ava' && !dung && vh < 520) o = { ...o, xr: .457, s: .74, vua: .1, neo: k.dt.neo }; else if (!dung && camera.aspect < 1.6 && ten !== 'ava' && o.xr == null && o.x > 2 && o.mo > 0) { const g = camera.aspect / 1.6; o = { ...o, x: o.x * g, s: o.s * g } }   // máy xoay ngang: đồng hồ đứng sau linh vật
+    if (o.xr == null) return o; const nua = Math.tan(camera.fov * Math.PI / 360) * camera.position.z * camera.aspect, x = o.xr * nua; const thap = dung && vh < 700; return { ...o, x, y: o.y + (thap ? .75 : 0), s: Math.min(o.s, (nua * .98 - x) / o.vua) * (thap ? .8 : 1) } }
   const mauCache = new Map(), mau = h => mauCache.get(h) ?? (mauCache.set(h, new THREE.Color(h)), mauCache.get(h))
   // Chặng có 'neo' [bộ chọn, 0 mép trên .. 1 mép dưới]: hình đi theo phần tử đó, y là khoảng lệch lên trên
   const mocNeo = ten => { const n = thongSo(ten).neo, el = n && document.querySelector(n[0]); if (!el) return null; const r = el.getBoundingClientRect(); return r.top + scrollY + r.height * n[1] }
@@ -144,12 +154,12 @@ export function taoTheGioi(canvas, { nhe, giam }) {
     nhom.updateMatrixWorld(); v3.set(chuot.mx, chuot.my, .5).unproject(camera).sub(camera.position).normalize(); const kc = (S.z - camera.position.z) / v3.z; v3.multiplyScalar(kc).add(camera.position).applyMatrix4(im.copy(nhom.matrixWorld).invert()); u.uChuot.value.copy(v3); u.uLuc.value = chuot.luc * .9
     uNen.a.value.copy(mA.toi); uNen.b.value.copy(mA.sang); uNen.ngay.value = S.ngay; uNen.t.value = giay; v3.set(S.x, S.y, 0).project(camera); uNen.tam.value.set(v3.x * .5 + .5, v3.y * .5 + .5)
     // Nền mạch: trôi chậm hơn trang, cuộn nhanh thì tín hiệu chạy nhanh theo
-    { const dc = Math.min(400, Math.abs(scrollY - cuonCu)); cuonCu = scrollY; if (!giam) uNen.gio.value += dt + dc / vh * .55; uNen.troi.value.set(chuot.x * .012, -scrollY / vh * .3 + chuot.y * .012); uNen.mach_.value = S.mach * (dung ? .6 : 1); uNen.san.value = S.san; uNen.m1.value.copy(mA.c1); uNen.m2.value.copy(mA.c2); uNen.song.value.z += dt
+    { const dc = Math.min(400, Math.abs(scrollY - cuonCu)); cuonCu = scrollY; if (!giam) uNen.gio.value += dt + dc / vh * .55; uNen.troi.value.set(chuot.x * .012, -scrollY / vh * .3 + chuot.y * .012); uNen.mach_.value = S.mach * (dung ? .6 : 1); uNen.sk.value = coSk * S.sk * (1 - muot(.3, 1, scrollY / vh)); coSk = Math.min(1, coSk + (uNen.uSk.value.image.width > 1 ? dt * 1.8 : 0)); uNen.m1.value.copy(mA.c1); uNen.m2.value.copy(mA.c2); uNen.song.value.z += dt
       const l = uNen.chuot.value; l.x += (chuot.mx * .5 + .5 - l.x) * kChuot * 1.6; l.y += (chuot.my * .5 + .5 - l.y) * kChuot * 1.6; l.z += ((chuot.co ? 1 : 0) - l.z) * kChuot }
     // Bìa: cụm chữ nghiêng theo chuột, kéo ngang để xoay, vỡ thành 26 mảnh khi cuộn đi
     const tan = S.so26 > .01 ? Math.max(1 - S.so26, muot(.12, .98, scrollY / vh)) : 1, tanH = giam ? 0 : muot(.02, 1, tan); if (bia.cho) bia.vao = Math.min(2, bia.vao + dt * .62)
     { const l = 1 - Math.exp(-dt * 5); bia.ry += (bia.my - bia.ry) * l; bia.rx += (bia.mx - bia.rx) * l; if (!bia.giu) { bia.my *= Math.exp(-dt * 1.6); bia.mx *= Math.exp(-dt * 1.6) } }
-    so26.group.position.set(0, bia.y, 0); so26.group.scale.setScalar(bia.s); so26.group.rotation.set(-chuot.y * .13 + bia.rx, Math.sin(giay * .35) * .05 + chuot.x * .24 + bia.ry, 0)
+    so26.group.position.set(0, bia.y, 0); so26.group.scale.setScalar(bia.s); so26.group.rotation.set(-chuot.y * .08 + bia.rx, Math.sin(giay * .35) * .035 + chuot.x * .16 + bia.ry, 0)
     if (S.so26 > .01) { so26.group.updateMatrixWorld(); const c = nhe ? { x: 99, y: 99 } : so26.tia(chuot.mx, chuot.my, camera); so26.capNhat(giay, dt, { tan: tanH, mo: giam ? S.so26 : 1, vao: bia.vao, chuot: c, luc: giam || nhe || !chuot.co ? 0 : 1, tinh: giam })
       u.uMo.value = Math.max(S.mo, muot(.1, .6, tan) * .9 * (1 - muot(.8, 1, tan)) + S.mo); if (A.hinh === B.hinh) nhom.rotation.y = noi(so26.group.rotation.y, nhom.rotation.y, muot(.2, 1, tan)) } else so26.group.visible = false
     // Bản đồ mở chương 1 và vụ nổ sáng ở đoạn kết
@@ -160,7 +170,7 @@ export function taoTheGioi(canvas, { nhe, giam }) {
     const cg = cho.find(k => k.ten === 'gpu')
     if (cg && S.gpu > .001) { const g = moiGPU(); const tl = muot(cg.tren + vh * .35, cg.duoi - vh * .95, scrollY + vh * .5) ; bungMuot += (tl - bungMuot) * (giam ? 1 : 1 - Math.exp(-dt * 7)); g.group.visible = g.den.visible = true
       const ra = (scrollY - (cg.duoi - vh)) * px   // hết cảnh ghim thì khối GPU trôi lên cùng trang
-      g.capNhat(bungMuot, giay); const co = (dung ? .45 : .94) * noi(1.08, .98, bungMuot) * (.7 + .3 * S.gpu); g.group.scale.setScalar(co); g.group.position.set(dung ? -.5 : 2.75, (dung ? (vh < 700 ? 1.7 : 1.2) : -.1) + (ra > 0 ? ra : (S.gpu - 1) * 6), 0); g.group.rotation.set(.62 - bungMuot * .22 - chuot.y * .1, -.5 + bungMuot * .95 + Math.sin(giay * .3) * .05 + chuot.x * .34, 0)
+      g.capNhat(bungMuot, giay); const hepNgang = dung ? 1 : Math.min(1, camera.aspect / 1.6); const co = (dung ? .45 : .94 * hepNgang ** 1.6) * noi(1.08, .98, bungMuot) * (.7 + .3 * S.gpu); g.group.scale.setScalar(co); g.group.position.set(dung ? -.1 - .62 * bungMuot : 2.4 * hepNgang ** 2 - (vh < 520 ? .35 : 0), (dung ? (vh < 700 ? 1.4 : 1.2) : -.1) + (ra > 0 ? ra : (S.gpu - 1) * 6), 0); g.group.rotation.set(.62 - bungMuot * .22 - chuot.y * .1, -.5 + bungMuot * .95 + Math.sin(giay * .3) * .05 + chuot.x * .34, 0)
     } else if (gpu) gpu.group.visible = gpu.den.visible = false
     bloom.strength = S.bloom; bloom.enabled = bac < 2 && S.bloom > .02
     for (const f of nghe) f({ S, gpu, camera, nhom, bung: bungMuot, giay, chang: t < .5 ? a.ten : b.ten })
@@ -171,8 +181,9 @@ export function taoTheGioi(canvas, { nhe, giam }) {
     batDau() { if (chay || matCanh) return; chay = true; truoc = performance.now(); id = requestAnimationFrame(ve) }, dungLai() { chay = false; cancelAnimationFrame(id) },
     /** Điều khiển cụm chữ ở bìa. */
     bia: { mo: () => { bia.cho = true }, anh: url => new THREE.TextureLoader().load(url, t => so26.datAnh(t)), chon: so26.chon, sangKhoang: so26.sangKhoang, song: so26.song,
-      tia: (x, y) => so26.tia(x / innerWidth * 2 - 1, 1 - y / (canvas.clientHeight || innerHeight) * 2, camera), chieu: i => { const p = so26.chieu(i, camera); return { x: p.x * innerWidth, y: p.y * (canvas.clientHeight || innerHeight) } },
-      diem: (x, y, z = .3) => { v3.set(x, y, z).applyMatrix4(so26.group.matrixWorld).project(camera); return { x: (v3.x * .5 + .5) * innerWidth, y: (.5 - v3.y * .5) * (canvas.clientHeight || innerHeight) } }, tamManh: so26.tamManh, vao: () => bia.vao,
+      tia: (x, y) => so26.tia(x / innerWidth * 2 - 1, 1 - y / (canvas.clientHeight || innerHeight) * 2, camera), sanKhau: url => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.SRGBColorSpace; uNen.uSk.value = t }), banSau: url => new THREE.TextureLoader().load(url, so26.datSau),
+      // dung: đứng trên sàn, không nghiêng theo cụm số
+      diem: (x, y, z = 0, dung = false) => { v3.set(x, y, z); dung ? v3.multiplyScalar(bia.s).setY(v3.y + bia.y) : v3.applyMatrix4(so26.group.matrixWorld); v3.project(camera); return { x: (v3.x * .5 + .5) * innerWidth, y: (.5 - v3.y * .5) * (canvas.clientHeight || innerHeight) } }, tamManh: so26.tamManh, vao: () => bia.vao,
       xoay: (dx, dy, giu) => { bia.giu = giu; bia.my = Math.max(-1.1, Math.min(1.1, bia.my + dx)); bia.mx = Math.max(-.5, Math.min(.5, bia.mx + dy)) }, tha: () => { bia.giu = false } },
     /** Vụ nổ sáng ở cổng 2027. */
     no: () => { tuNo = 0 },
@@ -185,7 +196,7 @@ export function taoTheGioi(canvas, { nhe, giam }) {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); matCanh = true; api.dungLai(); document.documentElement.classList.add('khong-gl') })
   canvas.addEventListener('webglcontextrestored', () => { matCanh = false; if (gpu) moiTruong(); document.documentElement.classList.remove('khong-gl'); kichCo(); api.batDau() })
   layHinh('26')
-  const con = Object.keys(HINH).concat('2027'); const ranh = window.requestIdleCallback ?? (f => setTimeout(f, 60)); const nua = () => { const k = con.shift(); if (k) { layHinh(k); ranh(nua, { timeout: 1500 }) } else ranh(() => { if (gpu) return; moiGPU(); gpu.group.visible = gpu.den.visible = false }) }
+  napDauAI().then(() => { hA = hB = '' }, () => {}); const con = [...new Set(Object.values(CHANG).map(k => k.hinh))].filter(k => k !== 'dauAI' && k !== '26'); const ranh = window.requestIdleCallback ?? (f => setTimeout(f, 60)); const nua = () => { const k = con.shift(); if (k) { layHinh(k); ranh(nua, { timeout: 1500 }) } else ranh(() => { if (gpu) return; moiGPU(); gpu.group.visible = gpu.den.visible = false }) }
   api.napDan = () => ranh(nua, { timeout: 800 })
   return api
 }

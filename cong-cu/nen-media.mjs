@@ -1,7 +1,7 @@
 // NÉN + NHÚNG BASE64. Đọc media-goc/, nén AVIF và WebP ở 2 cỡ, ghi thành các gói JS trong src/media/.
 // Trang chỉ tải đúng 1 gói cho mỗi chương: goi-<chuong>-<dang>-<co>.js
 import fs from 'node:fs/promises'; import { existsSync } from 'node:fs'; import path from 'node:path'; import os from 'node:os'
-import sharp from 'sharp'; import DS from './danh-sach-media.mjs'
+import { createHash } from 'node:crypto'; import sharp from 'sharp'; import DS from './danh-sach-media.mjs'
 const GOC = 'media-goc', RA = 'src/media', DO_CL = { avif: 52, webp: 74 }
 const CO = { lon: m => m.rong, nho: m => Math.min(m.rong, 900) }
 const thieu = DS.filter(m => !existsSync(path.join(GOC, m.tep)))
@@ -17,6 +17,10 @@ async function lam(m) {
     for (const d of ['avif', 'webp']) for (const c of ['lon', 'nho']) dat(d, c, `data:video/${duoi.slice(1)};base64,${b.toString('base64')}`)
     meta[m.ma] = { goi: m.goi, video: true, w: m.w ?? 16, h: m.h ?? 9 }; return
   }
+  // Ảnh không đổi thì lấy lại bản đã nén lần trước (chỉ có khi chạy máy dựng thử, bản Docker luôn nén mới)
+  const dem = path.join(RA, '.dem', createHash('sha1').update(await fs.readFile(tep)).update(JSON.stringify([m, DO_CL, 'v1'])).digest('hex') + '.json')
+  try { const c = JSON.parse(await fs.readFile(dem, 'utf8')); meta[m.ma] = { ...c.meta, goi: m.goi }; for (const [d, co, uri] of c.ds) dat(d, co, uri); return } catch {}
+  const ds = [], dat2 = (d, co, uri) => { ds.push([d, co, uri]); dat(d, co, uri) }
   const nap = await sharp(tep).rotate().toBuffer(); const i0 = await sharp(nap).metadata()
   let s = sharp(nap), W = i0.width, H = i0.height
   if (m.cat) { const [x, y, x2, y2] = m.cat; const o = { left: Math.round(x*W), top: Math.round(y*H), width: Math.round((x2-x)*W), height: Math.round((y2-y)*H) }; s = s.extract(o); W = o.width; H = o.height }
@@ -26,8 +30,9 @@ async function lam(m) {
   await Promise.all(Object.entries(CO).flatMap(([co, f]) => ['avif', 'webp'].map(async dang => {
     const r = sharp(chuan).resize({ width: f(m), withoutEnlargement: true })
     const b = dang === 'avif' ? await r.avif({ quality: m.khongMat ? 80 : DO_CL.avif, effort: 4 }).toBuffer() : await r.webp({ quality: m.khongMat ? 92 : DO_CL.webp, effort: 5, smartSubsample: true }).toBuffer()
-    dat(dang, co, `data:image/${dang};base64,${b.toString('base64')}`)
+    dat2(dang, co, `data:image/${dang};base64,${b.toString('base64')}`)
   })))
+  await fs.mkdir(path.dirname(dem), { recursive: true }); await fs.writeFile(dem, JSON.stringify({ meta: meta[m.ma], ds }))
 }
 const hang = DS.filter(m => !thieu.includes(m)); const t0 = Date.now()
 sharp.concurrency(1)

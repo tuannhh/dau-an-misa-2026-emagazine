@@ -42,11 +42,17 @@ Với cảm ứng, trình duyệt gửi `pointerleave` ngay sau `pointerup`. X�
 ## 14. Số thứ tự truyền qua `varying` bị lệch
 `vMa` nội suy ra 6,9999 làm chọn nhầm ô ảnh, mảnh bị nhiễu hạt. Trong fragment shader phải làm tròn trước khi dùng.
 
-## 15. Phông Days vẽ sai dấu cách không ngắt
-U+A0 hiện thành chữ "A". `@font-face` loại mã này bằng `unicode-range`.
+## 15. Đặt tên biến CSS trùng nhau
+`--h` là độ mở của khung ảnh, được chuyển động. Dùng lại tên này cho chiều cao linh vật thì hình phóng to gấp nhiều lần. Chiều cao linh vật là `--cao`.
 
 ## 16. Lề theo màn hình cộng với `max-width` làm chữ xếp dọc
 `--le` lớn dần trên màn rộng hơn 1440px. Phần tử vừa có `padding: 0 var(--le)` vừa có `max-width` thì ở màn khoảng 2500px chỉ còn chỗ cho một từ mỗi dòng. Đặt `max-width` ở phần tử con, và luôn chụp thử ở 2560px.
 
 ## 17. `gsap.from` với ảnh đang tải
 Ảnh có `opacity: 0` cho tới khi tải xong. `gsap.from(..., {opacity: 0})` lấy luôn số 0 đó làm đích nên ảnh không bao giờ hiện. Dùng `fromTo` và ghi rõ đích.
+
+## 18. `neo` không dùng được cho phần tử nằm trong khung ghim
+Vị trí `neo` đo một lần theo trang. Phần tử trong `position: sticky` đứng yên khi cuộn nên hình trôi mất. Chỉ đặt `neo` khi phần tử đó cuộn bình thường (mục 17 trên điện thoại).
+
+## 19. Nhãn GPU đè nhau trên điện thoại
+Chiều cao nhãn thay đổi theo bề rộng, không đặt khoảng cách cố định. `main.js` đo từng nhãn, xếp từ trên xuống rồi đẩy ngược lên nếu hết chỗ.

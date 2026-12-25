@@ -17,7 +17,7 @@
 | 11 | Chủ dự án chốt 23/12/2026: giữ câu chung "Sản phẩm công nghệ số của MISA", không nêu tên sản phẩm. Là mục duy nhất không có nguồn |
 | 3 | Hội Doanh nhân trẻ công bố 21/12/2026, lễ trao 29/12/2026. "TOP 30" theo tài liệu gốc, chưa thấy trong nguồn công khai |
 | 7 | Không dùng số hạng mục của giải, không cần cho bài |
-| 14 | Nguồn chỉ nói "đầu tư hệ thống DGX B300", không có số lượng nên không ghi |
+| 14 | Nguồn chỉ nói "đầu tư hệ thống DGX B300", không có số lượng nên không ghi. Lợi ích trên mô hình lấy từ NVIDIA: 8 GPU, 2,1 TB, attention gấp 2 lần DGX B200 (trang DGX B300); tới 35 lần rẻ hơn mỗi token là dòng Blackwell Ultra so với Hopper (blog Inside NVIDIA Blackwell Ultra). Phải giữ chú thích phạm vi so sánh |
 | 19 | 40.090 tỷ là **lũy kế** đến 18/8/2026; riêng 2025 là 18.725 tỷ |
 | 24 | Với Hà Nội chỉ có nguồn về thư cảm ơn 30/9/2026, chưa thấy tin ký kết. Ảnh 24.1c chụp ở Bắc Ninh |
 | Ảnh 8.2 | Không dùng: lộ mã số thuế và tên doanh nghiệp khác |

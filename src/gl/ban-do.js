@@ -8,7 +8,7 @@ const trong = (x, y, d) => { let c = false; for (let i = 0, j = d.length - 1; i 
 const DAY = .2   // bề dày khối đất liền
 const tamCum = ds => [ds.reduce((a, p) => a + p[0], 0) / ds.length, ds.reduce((a, p) => a + p[1], 0) / ds.length]
 const HS = tamCum(VN.hoangSa), TS = tamCum(VN.truongSa), HN = VN.tinh[0]
-export const NEO_BAN_DO = { haNoi: [...HN, .15], hoangSa: [HS[0], HS[1] - .34, .05], truongSa: [.42, TS[1] - .1, .05] }
+export const NEO_BAN_DO = { haNoi: [...HN, .15], hoangSa: [HS[0], HS[1] - .34, .05], truongSa: [TS[0] + .1, Math.min(...VN.truongSa.map(p => p[1])) - .16, .05] }
 
 export function banDo(n, rng = Math.random) {
   const viTri = new Float32Array(n * 3), sac = new Float32Array(n); let k = 0

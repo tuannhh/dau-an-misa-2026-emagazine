@@ -1,11 +1,11 @@
-// Cắt số "26" thành đúng 26 mảnh pha lê (13 mảnh mỗi chữ số, đánh số dọc theo nét viết) và tách chữ "DẤU ẤN MISA" thành từng khối.
+// Cắt số "26" thành đúng 26 mảnh pha lê (13 mảnh mỗi chữ số, đánh số dọc theo nét viết) và xuất cả hai chữ số nguyên khối (than).
 // Chỉ chạy lại khi đổi phông hoặc đổi chữ. Cần opentype.js và polygon-clipping (cài tạm, xem memory-bank/07):
 //   NODE_PATH=<thư mục cài tạm>/node_modules node cong-cu/lam-manh-26.mjs
 import fs from 'node:fs'; import { createRequire } from 'node:module'
 const can = createRequire((process.env.NODE_PATH ?? '.').replace(/\\/g, '/') + '/x.js')
 const op = can('opentype.js'), pcM = can('polygon-clipping'), pc = pcM.default ?? pcM
-const b = fs.readFileSync('media-goc/font/days.otf'), f = op.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length))
-const RONG = 8.8, KHE = .05
+const b = fs.readFileSync('media-goc/font/gHeavy.otf'), f = op.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length))
+const RONG = 8.8, KHE = .02
 let hat = 26; const rnd = () => (hat = (Math.imul(hat, 1664525) + 1013904223) >>> 0) / 4294967296
 function vong(p, n = 16) { const ra = []; let v = [], x = 0, y = 0
   for (const c of p.commands) { if (c.type === 'M') { v = [[c.x, -c.y]]; ra.push(v) } else if (c.type === 'L') v.push([c.x, -c.y])
@@ -24,7 +24,7 @@ const doi = (mp, k, dx, dy) => mp.map(pl => pl.map(v => v.map(([x, y]) => [x*k +
 const gon = v => { const r = []; for (const p of v) if (!r.length || Math.hypot(p[0] - r.at(-1)[0], p[1] - r.at(-1)[1]) > .012) r.push(p); while (r.length > 3 && Math.hypot(r[0][0] - r.at(-1)[0], r[0][1] - r.at(-1)[1]) <= .012) r.pop(); return r }
 
 // ---- Số 26
-const so = ['2', '6'].map((c, i) => khoi(f.getPath(c, i ? f.getAdvanceWidth('2', 100) + 3 : 0, 0, 100)))
+const so = ['2', '6'].map((c, i) => khoi(f.getPath(c, i ? f.getAdvanceWidth('2', 100) - 1 : 0, 0, 100)))
 const hAll = hopCua(so.flat()), k = RONG / (hAll[2] - hAll[0]), dx = -(hAll[0] + hAll[2]) / 2 * k, dy = -(hAll[1] + hAll[3]) / 2 * k
 const so2 = so.map(s => doi(s, k, dx, dy)), cao = (hAll[3] - hAll[1]) * k
 const dau = [[-9, 1.2], [9, 1.4]]   // nơi đặt bút của số 2 và số 6
@@ -41,13 +41,10 @@ so2.forEach((mp, s) => { const h = hopCua(mp), diem = []; const o = p => mp.some
   const con = tot.g.map((_, i) => i), thu = []; let nay = dau[s]; while (con.length) { con.sort((a, b3) => Math.hypot(tot.g[a][0]-nay[0], (tot.g[a][1]-nay[1])*(thu.length ? 1 : 3)) - Math.hypot(tot.g[b3][0]-nay[0], (tot.g[b3][1]-nay[1])*(thu.length ? 1 : 3))); const i = con.shift(); thu.push(i); nay = tot.g[i] }
   console.log('số', s ? 6 : 2, 'điểm xấu', tot.x.toFixed(2), 'mảnh', tot.o2.map(m => m.length).join(''))
   for (const i of thu) manh.push({ t: tot.g[i], d: tot.o2[i] }) })
-// ---- Dòng chữ, cùng bề ngang với số 26
-const DONG = 'DẤU ẤN MISA'; let x0 = 0; const tho = []; for (const c of DONG) { if (c === ' ') { x0 += 30; continue } tho.push(khoi(f.getPath(c, x0, 0, 100))); x0 += f.getAdvanceWidth(c, 100) + 3 }
-const hc = hopCua(tho.flat()), kc = RONG / (hc[2] - hc[0]), hM = hopCua(tho.at(-4)); const chu = tho.map(m => { const d = doi(m, kc, -(hc[0] + hc[2]) / 2 * kc, 0), h = hopCua(d); return { t: [(h[0]+h[2])/2, hM[3]*kc/2], d } })
 const tron = o => ({ t: o.t.map(v => +v.toFixed(3)), d: o.d.map(pl => pl.map(v => gon(v).map(p => p.map(q => +q.toFixed(3))))) })
-const ra = { rong: RONG, cao: +cao.toFixed(3), hoa: +(hM[3]*kc).toFixed(3), tren: +(hc[3]*kc).toFixed(3), manh: manh.map(tron), chu: chu.map(tron) }
+const ra = { rong: RONG, cao: +cao.toFixed(3), than: so2.map(d => tron({ t: [0, 0], d })), manh: manh.map(tron) }
 fs.writeFileSync('src/gl/manh-26.js', '// Tự sinh bởi cong-cu/lam-manh-26.mjs. Không sửa tay.\nexport default ' + JSON.stringify(ra) + '\n')
-console.log('cao số', ra.cao, 'cao chữ hoa', ra.hoa, 'kể cả dấu', ra.tren, (JSON.stringify(ra).length/1024).toFixed(0) + 'KB')
+console.log('cao số', ra.cao, (JSON.stringify(ra).length/1024).toFixed(0) + 'KB')
 // Ảnh xem thử
 const W = 1200, q = (mp) => mp.map(pl => pl.map(v => 'M' + v.map(([x, y]) => `${(x*110+W/2).toFixed(1)} ${(420-y*110).toFixed(1)}`).join('L') + 'Z').join('')).join('')
-if (process.env.XEM) fs.writeFileSync(process.env.XEM, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="760"><rect width="100%" height="100%" fill="#020a2c"/>${ra.manh.map((m, i) => `<path fill-rule="evenodd" fill="hsl(${200+i*4} 80% ${45+i%3*10}%)" d="${q(m.d)}"/><text x="${m.t[0]*110+W/2}" y="${420-m.t[1]*110}" fill="#fff" font-size="22">${i+1}</text>`).join('')}<g transform="translate(0 -290)" fill="#fff" fill-rule="evenodd">${ra.chu.map(m => `<path d="${q(m.d)}"/>`).join('')}</g></svg>`)
+if (process.env.XEM) fs.writeFileSync(process.env.XEM, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="760"><rect width="100%" height="100%" fill="#020a2c"/>${ra.manh.map((m, i) => `<path fill-rule="evenodd" fill="hsl(${200+i*4} 80% ${45+i%3*10}%)" d="${q(m.d)}"/><text x="${m.t[0]*110+W/2}" y="${420-m.t[1]*110}" fill="#fff" font-size="22">${i+1}</text>`).join('')}</svg>`)

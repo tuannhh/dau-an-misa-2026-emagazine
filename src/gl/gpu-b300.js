@@ -100,17 +100,18 @@ export function taoGPU({ chatLuong = 'cao' } = {}) {
     m.rotation.x = -Math.PI/2
   }
   const bolt = own(cylinder.clone().rotateX(Math.PI/2))
-  const weave = paint(512,c=>{
-    c.fillStyle='#302b20'; c.fillRect(0,0,1024,1024)
-    for(let sign of [-1,1]) for(let i=-16;i<=32;i++) {
-      for(const [offset,color,width] of [[0,'#17120e',29],[0,'#a99871',19],[-5,'#fff7db',7]]) {
-        c.beginPath(); c.moveTo(0,i*64+offset); c.lineTo(1024,i*64+offset+sign*1024)
-        c.strokeStyle=color; c.lineWidth=width; c.stroke()
-      }
-    }
+  // Mặt nắp là tấm bọt kim loại: hạt sần vàng, bạc, đen lẫn vào nhau như ảnh chụp thiết bị thật
+  let hatBot=77
+  const ngau=()=>{ hatBot=(Math.imul(hatBot,1664525)+1013904223)>>>0; return hatBot/4294967296 }
+  const weave = paint(1024,c=>{
+    c.fillStyle='#4d4636'; c.fillRect(0,0,1024,1024)
+    for(let i=0;i<26000;i++) { const x=ngau()*1024,y=ngau()*1024,r=1.4+ngau()*3.4,k=ngau()
+      c.fillStyle=k<.42?'#1b1813':k<.7?'#8b7c5b':k<.9?'#c4b48c':'#fff4d2'; c.globalAlpha=.55+ngau()*.45
+      c.beginPath(); c.ellipse(x,y,r,r*(.35+ngau()*.6),ngau()*3.14,0,7); c.fill() }
+    c.globalAlpha=1
   })
   weave.wrapS=weave.wrapT=THREE.RepeatWrapping
-  weave.repeat.set(7.5,6.75)
+  weave.repeat.set(2.6,2.35)
   const outline = paint(512,c=>{
     c.fillStyle='black'; c.fillRect(0,0,1024,1024)
     c.fillStyle='white'
@@ -118,30 +119,30 @@ export function taoGPU({ chatLuong = 'cao' } = {}) {
     c.roundRect(0,0,1024,1024,52)
     c.fill()
   },true)
-  const grille = metal(0xeadfc7,.54,.45,{alphaMap:outline,alphaTest:.5,map:weave,bumpMap:weave,bumpScale:.003})
+  const grille = metal(0xf2e6cb,.62,.5,{alphaMap:outline,alphaTest:.5,map:weave,bumpMap:weave,bumpScale:.9})
   box(lid,gold,0,.02,0,5.48,.426,4.94,.088)
   box(lid,black,0,-.202,0,5.33,.04,4.79,.016)
   box(lid,edge,0,-.229,0,5.42,.044,4.88,.02)
-  top(lid,grille,.234,5.19,4.65)
-  // Bảng tên NVIDIA (đường nét logo chính thức: biểu tượng xanh, chữ trắng trên nền đen), đặt chìm giữa nắp
-  const bang = paint(low?1024:2048,c=>{
-    c.setTransform(1,0,0,1,0,0); const W=c.canvas.width, k=W/2048
-    c.scale(k,k*2048/704)   // mặt bảng tỉ lệ 2048:704
-    const g=c.createLinearGradient(0,0,2048,704); g.addColorStop(0,'#15181c'); g.addColorStop(.5,'#0a0c0f'); g.addColorStop(1,'#16191e'); c.fillStyle=g; c.fillRect(0,0,2048,704)
-    c.strokeStyle='#76b900'; c.lineWidth=7; c.strokeRect(30,30,1988,644)
-    c.save(); c.translate(150,92); c.scale(21.6,21.6); c.fillStyle='#76b900'; c.fill(new Path2D(NV_MAT)); c.restore()
-    c.save(); c.translate(760,248); c.scale(1.78,1.78); c.translate(-316.2,-33.8); c.fillStyle='#fff'; c.fill(new Path2D(NV_CHU),'evenodd'); c.restore()
+  top(lid,grille,.2345,5.2,4.66)
+  // Logo NVIDIA (đường nét chính thức) in nhỏ, màu bạc ánh vàng, nằm sát góc mặt nắp như thiết bị thật
+  const bang = paint(low?512:1024,c=>{
+    c.setTransform(1,0,0,1,0,0); const W=c.canvas.width, k=W/1024
+    c.clearRect(0,0,W,W); c.scale(k,k*1024/190)   // mặt chữ tỉ lệ 1024:190
+    c.fillStyle='#fff6dc'
+    c.save(); c.translate(4,-14); c.scale(9.1,9.1); c.fill(new Path2D(NV_MAT)); c.restore()
+    c.save(); c.translate(252,42); c.scale(1.2,.92); c.translate(-316.2,-33.8); c.fill(new Path2D(NV_CHU),'evenodd'); c.restore()
   })
-  const tenNV = own(new THREE.MeshStandardMaterial({map:bang,metalness:.2,roughness:.42,emissive:0xffffff,emissiveMap:bang,emissiveIntensity:.5}))
-  box(lid,black,0,.236,0,3.86,.026,1.36,.012)
-  top(lid,tenNV,.2505,3.78,1.3)
+  const tenNV = own(new THREE.MeshStandardMaterial({map:bang,transparent:true,metalness:.35,roughness:.35,emissive:0xfff0c8,emissiveMap:bang,emissiveIntensity:.55,polygonOffset:true,polygonOffsetFactor:-2}))
+  top(lid,tenNV,.2395,2.05,.38,1.36,2.02)
   for (const s of [-1,1]) {
     box(lid,black,0,-.538,s*2.411,5.38,.156,.076,.025)
     box(lid,black,s*2.657,-.538,0,.076,.156,4.76,.026)
     box(lid,gold,0,-.354,s*2.409,5.46,.25,.105,.036)
     box(lid,gold,s*2.676,-.354,0,.103,.25,4.74,.035)
-    box(lid,black,0,.005,s*2.47,4.94,.19,.012,.005)
-    for(let i=-70;i<=70;i++) batch(lid,gold,i*.034,.005,s*2.478,.011,.18,.012)
+    // Khe tay cầm dài dọc cạnh, trong khe thấy các lá tản nhiệt
+    box(lid,black,0,-.01,s*2.466,4.62,.17,.014,.005)
+    box(lid,edge,0,.082,s*2.472,4.66,.016,.014,.004)
+    for(let i=-64;i<=64;i++) batch(lid,copper,i*.035,-.012,s*2.472,.009,.15,.004)
     box(lid,black,s*2.741,.02,0,.008,.07,4.47,.003)
     box(lid,edge,s*2.746,.011,0,.006,.021,4.37,.002)
     for(const t of [-1,1]) {

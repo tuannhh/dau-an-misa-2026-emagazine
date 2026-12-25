@@ -13,14 +13,15 @@ Các tầng: thư viện, nén ảnh (khoảng 100 giây, chỉ chạy lại khi
 ```
 docker compose --profile dev up -d dev
 ```
-Lần đầu tự nén ảnh vào volume `media`. Đổi ảnh thì chạy `docker compose exec dev npm run media`.
+Lần đầu tự nén ảnh vào volume `media`. Đổi ảnh thì chạy `docker compose exec dev npm run media` (có bộ nhớ đệm nên chỉ nén ảnh mới).
 
 Khi đổi ảnh, tệp cũ trong volume được ghi đè, không bị xóa.
 
 ## Kiểm thử
-`npm test` (chạy tự động khi đóng gói). Kiểm bằng trình duyệt thật: `node thu/kiem.mjs <kịch bản>` với `bia`, `biadt`, `tuongtac`, `tocdo`, `dtdd`, `motfile`, `khonggl`, `itcd`, `webp`. Đặt `GOC=http://localhost:8151/` để kiểm bản dev.
+`npm test` (chạy tự động khi đóng gói). Kiểm bằng trình duyệt thật: `node thu/kiem.mjs <kịch bản>` với `bia`, `biadt`, `tuongtac`, `tocdo`, `dtdd`, `motfile`, `khonggl`, `itcd`, `webp`. Đặt `GOC=http://localhost:8151/` để kiểm bản dev. Chụp nhanh: `node thu/chup.mjs 8151 <tiền tố ảnh> 844x390m "0,#dau-12+1.2"` (chữ `m` là giả lập điện thoại; số sau `+` là số màn hình cuộn thêm).
 
 ## Làm lại hình ở bìa
+- Vẽ nhân vật mới: `python cong-cu/ve-codex.py <mã>`, tách nền `python cong-cu/tach-nen.py <mã>` (nền hồng) hoặc `tach-nen-den.py` (nền đen), khai báo ở `cong-cu/danh-sach-media.mjs`. Cụm chữ bìa: `cong-cu/tach-cum-chu.py`.
 - Đổi ảnh trong 26 mảnh: `node cong-cu/ghep-tam-bia.mjs` rồi nén lại ảnh.
 - Đổi cách cắt mảnh hoặc chữ: `cong-cu/lam-manh-26.mjs`, cần `opentype.js` và `polygon-clipping` (không nằm trong `package.json` vì chỉ dùng khi sinh lại).
 

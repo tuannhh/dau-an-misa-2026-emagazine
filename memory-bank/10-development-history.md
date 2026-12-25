@@ -51,3 +51,9 @@
 **Đã làm:** bản mạch sống chạy tín hiệu trên toàn trang, phản ứng theo chuột, cú bấm và tốc độ cuộn; mặt sàn mạch theo phối cảnh ở bìa; dải sáng xanh trôi chậm.
 **Why:** bản thử đầu cho mọi đường mạch cùng hiện, chữ bị rối, nên chỉ giữ một phần đường luôn hiện.
 **Tài liệu kèm theo:** 06.
+
+### 10. Bìa và kiểu chữ theo mẫu, điện thoại, kết một màn hình (25/12/2026)
+**Yêu cầu:** bìa và phông chữ theo mẫu thiết kế; Trường Sa gần hơn; con số có hiệu ứng chạy; nền dịu, bớt đường mạch; các mục gần nhau hơn; hình mở chương 2, AIaaS, AaaS rõ chất AI; GPU đúng hình B300 và nói lợi ích; phần kết 2027 gọn một màn hình; sửa lỗi điện thoại, nhất là khi xoay ngang.
+**Đã làm:** dựng lại bìa (sân khấu, số 26 kính, 8 nhân vật mới), ba phông mới, ba hình SaaS, AIaaS, AaaS, nắp B300 theo ảnh thật, bố cục hai cột riêng cho điện thoại xoay ngang, nhãn GPU tự xếp.
+**Why:** mẫu của chủ dự án là chuẩn hình ảnh từ nay; máy xoay ngang trước đó dùng chung luật một cột nên ảnh cao hơn màn hình.
+**Tài liệu kèm theo:** 05, 06, 07, 09.
