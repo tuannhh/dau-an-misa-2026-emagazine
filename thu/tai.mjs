@@ -1,0 +1,20 @@
+// Đo tốc độ tải khi mạng có hạn. node thu/tai.mjs <url> <mt|dt> [Mbps]   (mt: máy tính 1600x900; dt: điện thoại, CPU chậm 4 lần)
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
+const [, , url, may = 'mt', mb = '10'] = process.argv, dt = may === 'dt', cong = 9800 + Math.floor(process.pid % 100), hs = fs.mkdtempSync(path.join(os.tmpdir(), 'tai-'))
+const cr = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--use-angle=d3d11', `--remote-debugging-port=${cong}`, `--user-data-dir=${hs}`, '--window-size=1600,900', '--no-first-run', 'about:blank'], { stdio: 'ignore' }); process.on('exit', () => cr.kill())
+const ngu = t => new Promise(r => setTimeout(r, t)); let tg; for (let i = 0; i < 40; i++) { try { tg = (await (await fetch(`http://127.0.0.1:${cong}/json`)).json()).find(t => t.type === 'page'); if (tg) break } catch {} await ngu(250) }
+const ws = new WebSocket(tg.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0, tai = 0, so = 0; const cho = new Map(), loi = [], bo = new Set()
+ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id) { cho.get(d.id)?.(d.result ?? d.error); cho.delete(d.id) } else if (d.method === 'Network.requestWillBeSent') { if (/^(data|blob):/.test(d.params.request.url)) bo.add(d.params.requestId) } else if (d.method === 'Network.loadingFinished' && !bo.has(d.params.requestId)) { tai += d.params.encodedDataLength; so++ } else if (d.method === 'Runtime.exceptionThrown') loi.push(d.params.exceptionDetails.exception?.description) }
+const g = (method, params = {}) => new Promise(r => { cho.set(++id, r); ws.send(JSON.stringify({ id, method, params })) }), js = async x => (await g('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true })).result?.value
+for (const d of ['Page', 'Runtime', 'Network']) await g(d + '.enable')
+await g('Emulation.setDeviceMetricsOverride', { width: dt ? 390 : 1600, height: dt ? 844 : 900, deviceScaleFactor: dt ? 2 : 1, mobile: dt }); if (dt) { await g('Emulation.setCPUThrottlingRate', { rate: 4 }); await g('Emulation.setTouchEmulationEnabled', { enabled: true }) }
+await g('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: mb * 1e6 / 8, uploadThroughput: 5e5 })
+await g('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__lcp=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>__lcp=Math.round(e.startTime))).observe({type:"largest-contentful-paint",buffered:true});window.__cls=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)__cls+=e.value})).observe({type:"layout-shift",buffered:true})' })
+await g('Page.navigate', { url }); const kq = { may, mbps: +mb }
+// Bìa đủ: mọi ảnh trong bìa đã có hình và cảnh 3D đã chạy
+for (let k = 0; k < 160; k++) { await ngu(150); if (kq.bia_du_anh_ms == null && await js('[...document.querySelectorAll(".bia [data-anh]")].length>3&&[...document.querySelectorAll(".bia [data-anh]")].every(i=>i.naturalWidth)')) { kq.bia_du_anh_ms = await js('Math.round(performance.now())'); kq.luc_do_KB = Math.round(tai / 1024) } if (kq.canh_3d_ms == null && await js('document.documentElement.classList.contains("co-gl")')) kq.canh_3d_ms = await js('Math.round(performance.now())'); if (kq.bia_du_anh_ms && kq.canh_3d_ms) break }
+kq.fcp = await js('Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime)'); kq.lcp = await js('__lcp'); kq.cls = await js('+__cls.toFixed(3)')
+// Nhảy thẳng tới mục 23: bao lâu ảnh hiện
+kq.nhay_toi_muc23_ms = await js('(async()=>{const e=document.querySelector("#dau-23"),i=e.querySelector("img[data-anh]");scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:"instant"});const t=performance.now();while(!i.naturalWidth&&performance.now()-t<25000)await new Promise(r=>setTimeout(r,40));return Math.round(performance.now()-t)})()')
+kq.toi_luc_nay_KB = Math.round(tai / 1024); kq.so_yeu_cau = so; kq.loi = loi
+console.log(JSON.stringify(kq)); ws.close(); cr.kill(); await ngu(400); try { fs.rmSync(hs, { recursive: true, force: true }) } catch {}

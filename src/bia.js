@@ -1,7 +1,7 @@
 // Tương tác ở bìa: rê chuột lên số 26 để mở từng dấu ấn, bấm để đọc, kéo để xoay,
 // rê vào người, linh vật hoặc tên chương để thấy chương đó chiếm những mảnh nào.
 import gsap from 'gsap'
-import { taiGoi, duongAnh } from './tai-anh.js'
+import { duongAnh } from './tai-anh.js'
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
 const COT = 6, HANG = 5   // lưới ảnh trong bia-tam.jpg
 
@@ -93,5 +93,5 @@ export async function taoBia(gl, { giam, nhe, den }) {
     tuDong = (tuDong + 1) % 26; nay = tuDong; b.chon(tuDong)
   }, 2000)
 
-  b.mo(); document.documentElement.classList.add('co-gl'); await taiGoi('mo'); for (const [ma, f] of [['san-khau', b.sanKhau], ['kv-cskh', b.banSau]]) { const v = duongAnh(ma); if (v) f(v) } const u = duongAnh('bia-tam'); if (u) { b.anh(u); oAnh.style.backgroundImage = `url(${u})`; coAnh = true }
+  b.mo(); document.documentElement.classList.add('co-gl'); for (const [ma, f] of [['san-khau', b.sanKhau], ['kv-cskh', b.banSau]]) { const v = await duongAnh(ma); if (v) f(v) } const u = await duongAnh('bia-tam'); if (u) { b.anh(u); oAnh.style.backgroundImage = `url(${u})`; coAnh = true }
 }

@@ -25,7 +25,7 @@
 ## Luồng: nén và nhúng ảnh
 1. Khai báo ở `cong-cu/danh-sach-media.mjs`: mã, tệp, gói, bề ngang tối đa.
 2. `nen-media.mjs` nén mỗi ảnh ra AVIF (q52) và WebP (q74), hai cỡ (đủ cỡ, tối đa 900px), kèm ảnh mờ 20px.
-3. Ghi gói `goi-<gói>-<dạng>-<cỡ>.js`. Gói: mo, c1a, c1b, c2, c3, c4, ket.
-4. Trình duyệt (`src/tai-anh.js`) thử AVIF, chọn cỡ theo bề ngang × mật độ điểm ảnh (≤1000 dùng bản nhỏ), tải gói khi còn cách chương hai màn hình, đổi base64 thành Blob URL. Sau 2,5 giây tải dần phần còn lại; bật tiết kiệm dữ liệu thì không tải trước.
+3. Ghi tệp rời `cong/anh/<mã>-<băm>.<dạng>`, danh sách tên tệp `tep.json`, và gói base64 `goi-<gói>.js` chỉ dùng cho bản một tệp. Gói: mo, c1a, c1b, c2, c3, c4, ket; ảnh gói `mo` tải ngay khi mở trang.
+4. Trình duyệt (`src/tai-anh.js`) thử AVIF, tải từng ảnh khi còn cách khoảng hai màn hình, chọn bản 900px hay bản lớn theo bề ngang hiển thị thật. Máy tính mạng tốt thì lúc rảnh tải nốt phần còn lại, mỗi lần 2 tấm; điện thoại hoặc bật tiết kiệm dữ liệu thì chỉ tải khi cần. Ảnh trong khung bị cắt (mở chương, hành lang ngang) phải theo dõi cả vùng chứa, vì trình duyệt không báo ảnh sắp hiện khi nó bị khung che.
 
 Video: chưa có tư liệu. Đường đi đã sẵn: `nen-video.sh` nén dưới 4MB, khai báo trong danh sách media, trang tự dựng thẻ `<video>` tắt tiếng và chỉ phát khi trên màn hình.

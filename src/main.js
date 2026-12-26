@@ -2,7 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
-import { taiGoi, henTai, duongAnh } from './tai-anh.js'
+import { henTai, duongAnh } from './tai-anh.js'
 import { taoBia } from './bia.js'
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const goc = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
@@ -10,9 +10,8 @@ goc.classList.add('co-js'); if (__MOT_FILE__) goc.classList.add('mot-file')
 const giam = matchMedia('(prefers-reduced-motion:reduce)').matches, nhe = matchMedia('(pointer:coarse)').matches || innerWidth < 820, rong = matchMedia('(min-width:1000px)'), ngang = matchMedia('(min-width:1000px) and (min-height:600px)')
 history.scrollRestoration = 'manual'
 
-// ---- Ảnh base64
-taiGoi('mo'); henTai([['.c1', ['c1a']], ['.hanh', ['c1b']], ['.c2', ['c2']], ['.c3', ['c3']], ['.c4', ['c4']], ['#ket', ['ket']]])
-addEventListener('load', () => setTimeout(async () => { if (navigator.connection?.saveData) return; for (const g of ['c1a', 'c1b', 'c2', 'c3', 'c4', 'ket']) await taiGoi(g)?.catch(() => {}) }, 2500))
+// ---- Ảnh: tải từng tấm khi sắp cuộn tới
+henTai(ngang)
 
 // ---- Cuộn mượt
 let lenis = null
@@ -43,7 +42,7 @@ function capThuoc() { const p = scrollY + innerHeight * .5; let i = -1; while (i
   const c = chuong.find(({ el }) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5 }); tenDinh.textContent = c?.ten ?? tenDinh.textContent; tenDinh.classList.toggle('co', !!c); goc.classList.toggle('o-bia', scrollY < innerHeight * .9); goc.classList.toggle('ban-ngay', c?.el.classList.contains('c3') ?? false) }
 const thuoc = $('.thuoc'), khoaThuoc = () => { thuoc.inert = !rong.matches }; khoaThuoc(); rong.addEventListener('change', khoaThuoc) // thước thu nhỏ chỉ để xem
 const muc = $('#muc-luc'), nut = $('.nut-muc'); nut.addEventListener('click', () => { muc.showModal(); nut.setAttribute('aria-expanded', 'true'); lenis?.stop() }); muc.addEventListener('close', () => { nut.setAttribute('aria-expanded', 'false'); if (lenis?.isStopped) lenis.start() }); muc.addEventListener('click', e => e.target === muc && muc.close())
-const phong = $('#phong'); document.addEventListener('click', e => { const b = e.target.closest('[data-phong]'); if (!b) return; const u = duongAnh(b.dataset.phong); if (!u) return; const im = $('img', phong); im.src = u; im.alt = $('img', b)?.alt ?? ''; $('p', phong).textContent = im.alt; phong.showModal(); lenis?.stop() })
+const phong = $('#phong'); document.addEventListener('click', async e => { const b = e.target.closest('[data-phong]'); if (!b) return; const u = await duongAnh(b.dataset.phong); if (!u || phong.open) return; const im = $('img', phong), g = $('img', b); im.removeAttribute('src'); for (const k of ['width', 'height']) g?.hasAttribute(k) && im.setAttribute(k, g.getAttribute(k)); im.src = u; im.alt = $('img', b)?.alt ?? ''; $('p', phong).textContent = im.alt; phong.showModal(); lenis?.stop() })
 phong.addEventListener('click', e => (e.target === phong || e.target.tagName === 'IMG') && phong.close()); phong.addEventListener('close', () => lenis?.start())
 addEventListener('keydown', e => { if (muc.open || phong.open || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = Math.min(25, Math.max(0, nay + (e.key === 'ArrowRight' ? 1 : -1))); toi('dau-' + String(n + 1).padStart(2, '0')) } })
 

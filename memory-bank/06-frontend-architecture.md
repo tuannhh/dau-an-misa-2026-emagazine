@@ -7,7 +7,7 @@
 | `src/giao-dien/trang.css` | Toàn bộ giao diện; chương 3 đổi biến màu sang ban ngày |
 | `src/bia.js` | Tương tác ở bìa: rê, bấm, kéo, chạm, tự sáng lần lượt |
 | `src/main.js` | Cuộn, thước 26 vạch, mục lục, hành lang ngang, phóng ảnh, đếm số, nối WebGL |
-| `src/tai-anh.js` | Tải gói base64 |
+| `src/tai-anh.js` | Tải từng ảnh khi sắp cuộn tới, chọn định dạng và cỡ |
 | `src/gl/chang.js` | **Kịch bản nền**: mỗi `data-chang` trên trang ứng với một hình, vị trí, độ đậm, màu |
 | `src/gl/the-gioi.js` | Một canvas, 96.000 hạt (điện thoại 34.000) biến hình giữa các chặng; tự hạ chất lượng nếu máy chậm |
 | `src/gl/hinh-vi-mach.js` | Chip AI và đường mạch, chương 1 |

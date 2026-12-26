@@ -10,7 +10,7 @@ Không áp dụng: trang công khai, không nhận dữ liệu người dùng, k
 
 ## Quyết định có chủ đích
 - `style-src 'unsafe-inline'`: cần cho tỉ lệ khung và chuyển động đặt bằng thuộc tính style.
-- `img-src data: blob:` và `connect-src data:`: ảnh nhúng base64 được giải mã qua `fetch(data:)`.
+- `img-src data: blob:`: ảnh mờ chờ tải nằm sẵn trong HTML, cảnh 3D dùng blob. `connect-src data:` để dành cho đường nạp base64 của bản một tệp.
 - `/tai-ve/` luôn gửi dạng tải về, vì bản một tệp có script nội tuyến, không nới CSP cho nó.
 
 ## Thông tin nhạy cảm

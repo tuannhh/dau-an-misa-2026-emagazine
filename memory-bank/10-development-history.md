@@ -57,3 +57,10 @@
 **Đã làm:** dựng lại bìa (sân khấu, số 26 kính, 8 nhân vật mới), ba phông mới, ba hình SaaS, AIaaS, AaaS, nắp B300 theo ảnh thật, bố cục hai cột riêng cho điện thoại xoay ngang, nhãn GPU tự xếp.
 **Why:** mẫu của chủ dự án là chuẩn hình ảnh từ nay; máy xoay ngang trước đó dùng chung luật một cột nên ảnh cao hơn màn hình.
 **Tài liệu kèm theo:** 05, 06, 07, 09.
+
+### 11. Đẩy lên GitHub, tách ảnh khỏi mã (26/12/2026)
+**Yêu cầu:** đẩy mã kèm ảnh bài viết lên GitHub; nếu trang tải nặng thì tách ảnh, không nhất thiết base64.
+**Đã làm:** tạo kho riêng tư, thêm 12 ảnh Facebook. Ảnh và phông thành tệp riêng, tải từng tấm, chọn cỡ theo màn hình, thêm `thu/tai.mjs` để đo. Mục 2 ở trên không còn đúng cho trang web, chỉ đúng cho bản một tệp.
+**Kết quả đo trên cùng một máy, bản cũ so với bản mới:** bìa đủ ảnh ở máy tính 10 Mbps 2,2 giây còn 1,3; điện thoại 10 Mbps 4,1 còn 1,6; máy tính 3 Mbps 5,8 còn 2,1. Nhảy tới mục 23 ở 3 Mbps: 5,6 giây còn 0,5.
+**Why:** gói base64 phải tải và giải mã xong cả chương thì tấm đầu tiên mới hiện; phông nhúng trong CSS chặn lần vẽ đầu.
+**Tài liệu kèm theo:** 02, 04, 05, 06, 07, 08.

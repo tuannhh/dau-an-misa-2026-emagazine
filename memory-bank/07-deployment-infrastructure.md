@@ -18,7 +18,7 @@ Lần đầu tự nén ảnh vào volume `media`. Đổi ảnh thì chạy `dock
 Khi đổi ảnh, tệp cũ trong volume được ghi đè, không bị xóa.
 
 ## Kiểm thử
-`npm test` (chạy tự động khi đóng gói). Kiểm bằng trình duyệt thật: `node thu/kiem.mjs <kịch bản>` với `bia`, `biadt`, `tuongtac`, `tocdo`, `dtdd`, `motfile`, `khonggl`, `itcd`, `webp`. Đặt `GOC=http://localhost:8151/` để kiểm bản dev. Chụp nhanh: `node thu/chup.mjs 8151 <tiền tố ảnh> 844x390m "0,#dau-12+1.2"` (chữ `m` là giả lập điện thoại; số sau `+` là số màn hình cuộn thêm).
+`npm test` (chạy tự động khi đóng gói). Kiểm bằng trình duyệt thật: `node thu/kiem.mjs <kịch bản>` với `bia`, `biadt`, `tuongtac`, `tocdo`, `dtdd`, `motfile`, `khonggl`, `itcd`, `webp`. Đặt `GOC=http://localhost:8151/` để kiểm bản dev. Đo tốc độ tải khi mạng có hạn: `node thu/tai.mjs <url> <mt|dt> <Mbps>`. Chụp nhanh: `node thu/chup.mjs 8151 <tiền tố ảnh> 844x390m "0,#dau-12+1.2"` (chữ `m` là giả lập điện thoại; số sau `+` là số màn hình cuộn thêm).
 
 ## Làm lại hình ở bìa
 - Vẽ nhân vật mới: `python cong-cu/ve-codex.py <mã>`, tách nền `python cong-cu/tach-nen.py <mã>` (nền hồng) hoặc `tach-nen-den.py` (nền đen), khai báo ở `cong-cu/danh-sach-media.mjs`. Cụm chữ bìa: `cong-cu/tach-cum-chu.py`.
@@ -31,7 +31,7 @@ Chưa có. Ảnh Docker chạy được ở bất kỳ máy chủ nào; đặt H
 ## Việc còn treo
 - Chưa có tên miền, HTTPS, thẻ `og:image` (cần địa chỉ tuyệt đối).
 - Cổng 8150 mở ra mạng nội bộ của máy. Muốn chỉ dùng trong máy thì đổi thành `127.0.0.1:8150:8080`.
-- Kho git mới có trên máy, chưa đẩy lên GitHub; `D:\_git` không được Drive sao lưu nên lịch sử chỉ có một bản.
+- GitHub: https://github.com/tuannhh/dau-an-misa-2026-emagazine (riêng tư), có cả ảnh gốc và bộ 12 ảnh Facebook ở `bo-anh-facebook/`. `D:\_git` không được Drive sao lưu nên nhớ đẩy sau khi commit.
 - Chưa thử trên điện thoại thật và Safari.
 - Các điểm nội dung chờ xác nhận: xem bảng ở 05.
 
