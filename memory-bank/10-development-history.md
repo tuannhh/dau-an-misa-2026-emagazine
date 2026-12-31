@@ -98,3 +98,12 @@
 - Nút chia sẻ ở đầu trang và cuối trang là liên kết thường tới `sharer.php`; máy tính mở cửa sổ nhỏ, điện thoại mở thẳng. Không nhúng mã của Facebook nên không phải nới CSP và không theo dõi người đọc.
 **Lưu ý:** Facebook lưu lại thông tin link. Link đã từng chia sẻ thì vào https://developers.facebook.com/tools/debug/ bấm "Scrape Again" để cập nhật ảnh.
 **Tài liệu kèm theo:** 07.
+
+### 15. Đổi chỗ mục 13 và 14, số liệu mới, căn đều hai bên (31/12/2026)
+**Yêu cầu:** năm góp ý của chủ dự án sau khi xem trên điện thoại.
+**Đã làm:**
+- Mục 13 là sản phẩm công nghiệp chủ lực Hà Nội, mục 14 là Sao Khuê; ô ảnh ở bìa (`ghep-tam-bia.mjs`) đổi theo.
+- Mục 3: 60.000+ đơn vị hành chính sự nghiệp, 500.000+ doanh nghiệp, hộ kinh doanh. **Số do chủ dự án cung cấp ngày 31/12/2026**, bài nguồn trên misa.vn vẫn ghi 44.500 và 400.000 tại thời điểm tháng 8.
+- Mục 24 đổi tiêu đề. Mục 20 thêm ảnh `quy_mo` (hiện trọn, không cắt vì số nằm sát mép dưới), ảnh `20` xuống hàng ảnh nhỏ.
+- Chữ nội dung căn đều hai bên. Dùng hàm `cd` thay cho `c`: ít khoảng trắng không ngắt hơn và `text-wrap: wrap`, vì `pretty` và việc nối cụm từ làm dòng hụt chữ, khoảng trắng giãn rộng. Tiêu đề, chú thích, nhãn số vẫn căn trái và dùng `c`.
+**Tài liệu kèm theo:** 05, 06.

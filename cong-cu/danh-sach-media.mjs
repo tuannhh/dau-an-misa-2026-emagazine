@@ -11,14 +11,14 @@ export default [
   A('bia-tam', 'mo', 2400),   // 26 ảnh trong các mảnh pha lê ở bìa, sinh bởi ghep-tam-bia.mjs
   // Chương 1
   A('1', 'c1a', 1920), A('2', 'c1a'), A('ptt_nghe', 'c1a', 1300), A('ptt', 'c1a', 1200), A('5', 'c1a'), A('thqg', 'c1a'), A('svdv', 'c1a', 1500), A('svdv_cup', 'c1a', 1200),
-  A('thm', 'c1b'), A('thm_cup', 'c1b', 1000), A('4.3', 'c1b'), A('4.2', 'c1b', 1100), A('miv', 'c1b'), A('7', 'c1b'), A('7.1', 'c1b', 1000), A('td', 'c1b'), A('8c', 'c1b'), A('8.3', 'c1b', 1100), A('saokhue', 'c1b', 1600), A('sk_nhom', 'c1b', 900), A('sk_cn', 'c1b', 900), A('cncl', 'c1b'),
+  A('thm', 'c1b'), A('thm_cup', 'c1b', 1000), A('4.3', 'c1b'), A('4.2', 'c1b', 1100), A('miv', 'c1b'), A('7', 'c1b'), A('7.1', 'c1b', 1000), A('td', 'c1b'), A('8c', 'c1b'), A('8.3', 'c1b', 1100), A('cncl', 'c1b'), A('saokhue', 'c1b', 1600), A('sk_nhom', 'c1b', 900), A('sk_cn', 'c1b', 900),
   // Chương 2
   { ma: 'canh2', tep: 've/tho/canh2-hop.png', goi: 'c2', rong: 1920 }, V('mo-saas', 'c2', 900), V('mo-aiaas', 'c2', 960), V('mo-aaas', 'c2', 1000), A('quang', 'c2', 1300), A('dxsummit', 'c2', 1700),
   ...['taichinh', 'kinhdoanh', 'nhansu', 'crm', 'sanxuat'].map(i => V(`iso-${i}`, 'c2', 640)),
   A('b300_mo', 'c2'), A('b300_day', 'c2', 1030), A('b300_lap', 'c2', 1200), A('ms_nhom', 'c2', 1700), A('ms_dev', 'c2', 1344), A('vp_ai', 'c2', 1000), A('nvidiac', 'c2', 1700),
   // Chương 3
   { ma: 'canh3', tep: 've/tho/ava-ho-kd.png', goi: 'c3', rong: 1536 }, A('hkd', 'c3', 1700), A('hkd_so', 'c3', 1254), A('lending', 'c3', 1100),
-  A('20', 'c3', 1500), A('20.1', 'c3', 800), A('20.2', 'c3', 800), A('20.3', 'c3', 800), A('20.4', 'c3', 800),
+  A('quy_mo', 'c3', 1801), A('20', 'c3', 1500), A('20.1', 'c3', 800), A('20.2', 'c3', 800), A('20.3', 'c3', 800), A('20.4', 'c3', 800),
   A('quangtri', 'c3', 1400), A('cafe', 'c3', 1400), A('dongthanh', 'c3', 1100), A('doi_robot', 'c3', 1200), A('robot', 'c3', 1000),
   // Chương 4
   { ma: 'canh4', tep: 've/tho/bat-tay-moi.png', goi: 'c4', rong: 1536 },
