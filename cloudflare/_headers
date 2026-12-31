@@ -1,0 +1,19 @@
+# Tiêu đề bảo mật và bộ nhớ đệm, cùng nội dung với nginx/bao-mat.conf và vercel.json. Sửa một nơi thì sửa cả ba.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+
+# Tên tệp có mã băm nên lưu bộ nhớ đệm vĩnh viễn được. Dòng "!" gỡ giá trị mặc định trước, nếu không hai giá trị bị nối với nhau.
+/anh/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare bỏ đuôi .html trên địa chỉ nên phải ghi rõ tên tệp tải về.
+/tai-ve/*
+  Content-Disposition: attachment; filename="dau-an-misa-2026.html"

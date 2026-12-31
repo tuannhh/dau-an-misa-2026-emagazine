@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-mot-file/
+.wrangler/
+.dev.vars
 src/media/
 logs/
 desktop.ini

@@ -5,7 +5,7 @@
 // Mọi dữ kiện đều có nguồn ở mục `nguon`. Không thêm con số nào nếu không có nguồn.
 const M = (ma, ten = 'MISA') => ({ ten, url: `https://www.misa.vn/${ma}` })
 // Địa chỉ công khai của trang: dùng cho nút chia sẻ và thẻ og. Đổi tên miền thì chỉ sửa ở đây.
-export const DIA_CHI = 'https://dau-an-misa-2026.vercel.app/'
+export const DIA_CHI = process.env.DIA_CHI || 'https://dau-an-misa-2026.vercel.app/'
 
 export const BAI = {
   ten: '26 dấu ấn tiên phong Agentic AI',

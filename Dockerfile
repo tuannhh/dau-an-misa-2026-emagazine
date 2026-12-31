@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
-FROM node:24-alpine AS thu-vien
+# bookworm-slim thay cho alpine: workerd (đi kèm wrangler) không chạy trên musl
+FROM node:24-bookworm-slim AS thu-vien
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund

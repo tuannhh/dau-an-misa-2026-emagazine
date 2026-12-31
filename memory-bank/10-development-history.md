@@ -120,3 +120,8 @@
 - Mục 15: bỏ đoạn `sau`, dòng Nguồn chuyển lên dưới ba bước, mục 16 nối ngay vào.
 - Mục 20: `quy_mo` lên hàng ảnh đầu, `hkd_so` xuống cạnh chữ. Cả hai là ảnh vuông, phải hiện trọn vì có số ở sát mép.
 - `bo-anh-facebook/muc-12-da-sua-chu.png` sửa từ ảnh chụp màn hình nên chỉ nét ở mức ảnh gốc 923px.
+
+### 18. Nhánh `cloudflare`: chạy trên Cloudflare Workers (31/12/2026)
+**Yêu cầu:** nhánh mới tên `cloudflare`, chuyển sang chạy serverless trên Cloudflare bằng wrangler.
+**Đã làm:** cấu hình wrangler, `_headers`, lệnh đóng gói không cần Docker, `DIA_CHI` nhận từ biến môi trường. Đã dựng từ đầu trong máy Linux sạch và chạy thử bằng `wrangler dev`; chưa đưa lên tài khoản Cloudflare nào.
+**Tài liệu kèm theo:** 07.

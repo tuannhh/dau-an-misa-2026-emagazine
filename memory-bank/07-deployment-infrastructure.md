@@ -48,3 +48,18 @@ ls index.html assets && vercel deploy --prod --yes
 ```
 - Thiếu `MSYS_NO_PATHCONV=1` thì Git Bash đổi sai đường dẫn, `tar` không chép gì và Vercel nhận trang trống. `vercel link` tự tạo `.env.local` chứa mã truy cập, phải xóa.
 - Kiểm sau khi deploy: `GOC=https://dau-an-misa-2026.vercel.app/ node thu/kiem.mjs bia` (và `biadt`, `tuongtac`, `tocdo`).
+
+## Cloudflare Workers (chỉ có ở nhánh `cloudflare`)
+Dùng Static Assets: Cloudflare trả tệp thẳng từ biên, yêu cầu tệp tĩnh không tính vào hạn mức Workers. `cloudflare/worker.js` chỉ chạy khi không có tệp khớp, trả lỗi 404 kèm `no-store` (vì `_headers` áp cả cho lỗi 404, trình duyệt sẽ nhớ lỗi một năm).
+- `wrangler.jsonc`: tên Worker `dau-an-misa-2026`, thư mục đưa lên `dist/`.
+- `cloudflare/_headers`: tiêu đề bảo mật và bộ nhớ đệm, lặp lại `nginx/` và `vercel.json`; sửa một nơi thì sửa cả ba.
+- `cong-cu/dong-goi-cloudflare.mjs`: nén ảnh, kiểm thử, dựng bản web và bản một tệp, không cần Docker.
+
+**Cách 1, nối GitHub (nên dùng):** Cloudflare > Workers & Pages > Create > Import a repository, chọn kho này, nhánh `cloudflare`.
+- Build command: `npm run build:cloudflare`. Deploy command: `npx wrangler deploy`.
+- Build variable `DIA_CHI`: địa chỉ công khai của trang trên Cloudflare, có `https://` và dấu `/` ở cuối. Bỏ trống thì thẻ og và nút chia sẻ vẫn trỏ về bản Vercel.
+- Cần Node từ 22.19 (`NODE_VERSION`).
+
+**Cách 2, đưa lên từ máy:** `npm ci`, `npx wrangler login`, rồi `npm run deploy:cloudflare`. Xem thử trước ở http://localhost:8152: `npm run build:cloudflare` rồi `npm run xem:cloudflare`.
+
+Lưu ý: `workerd` không chạy trên Alpine nên Dockerfile của nhánh này dùng `node:24-bookworm-slim`. Cloudflare bỏ đuôi `.html` trên địa chỉ (chuyển hướng 307), nên tên bản tải về ghi rõ trong `_headers`.

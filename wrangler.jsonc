@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Trang tĩnh chạy trên Cloudflare Workers (Static Assets): Cloudflare trả tệp thẳng từ biên, Worker chỉ lo trang lỗi 404.
+  "name": "dau-an-misa-2026",
+  "compatibility_date": "2026-12-31",
+  "main": "cloudflare/worker.js",
+  "assets": { "directory": "./dist" },
+  "dev": { "port": 8152 }
+}
