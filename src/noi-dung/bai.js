@@ -12,13 +12,14 @@ export const BAI = {
   moTa: 'Nhìn lại năm 2026 của Tập đoàn MISA qua 26 dấu ấn: vị thế quốc gia, làm chủ AI, đưa công nghệ vào đời sống và kết nối kiến tạo giá trị bền vững.',
   bia: { ten: 'Dấu ấn hành trình Agentic AI: 26 dấu ấn của MISA trong năm 2026', cong: 'Looking back to 2026', goi: 'Cuộn để mở số báo' },
   mo: {
-    tieu: 'Một năm,|hai mươi sáu lần|để lại dấu.',
-    sapo: 'Cuối năm 2025, MISA nhận nhiệm vụ quốc gia làm chủ công nghệ AI Agent tự vận hành. Ngày 5/1/2026, MISA công bố bước chuyển từ doanh nghiệp phần mềm sang tập đoàn AI. Phần còn lại của năm là câu trả lời.',
+// Nguyên văn lời dẫn do chủ dự án gửi ngày 31/12/2026.
+    tieu: 'Looking back to 2026|Tập đoàn MISA × 26 dấu ấn|hành trình Agentic AI ✨🎊',
+    sapo: 'Tự hào về trí tuệ Việt Nam, về một MISA vươn tầm, khẳng định vị thế tiên phong làm chủ công nghệ chiến lược trong kỷ nguyên Agentic AI và thúc đẩy chuyển đổi số quốc gia.',
     doan: [
-      'Câu trả lời có trên sân khấu của những giải thưởng trong nước và khu vực, trong phòng máy chủ nơi siêu máy tính NVIDIA DGX B300 vừa được mở thùng, và ở những AI Agent đã vào ca làm việc bên cạnh con người.',
-      'Câu trả lời cũng ở những nơi rất gần: quầy một cửa có robot chào người dân bằng tiếng Việt, buổi tập huấn gỡ từng thắc mắc về thuế cho hộ kinh doanh, khoản vay đến với một cửa hàng nhỏ nhờ chính dữ liệu bán hàng của mình.',
-      'Sau 32 năm, MISA vẫn theo đuổi việc phụng sự xã hội bằng công nghệ. Điều mới của năm 2026 là cách làm: con người đặt mục tiêu và quyết định, AI Agent gánh phần việc lặp lại, suốt 24/7.',
-      'Xin mời bạn đọc 26 dấu ấn ấy qua bốn chương: vị thế quốc gia, hành trình làm chủ AI, công nghệ trong đời sống và những cái bắt tay để cùng đi đường dài.',
+      'Tự hào về khát vọng đổi mới sáng tạo, về hành trình chuyển mình mạnh mẽ từ doanh nghiệp phần mềm sang Tập đoàn AI, góp phần vào sự phát triển của Đất nước.',
+      'Và tự hào về tinh thần tận tâm phụng sự; lấy công nghệ làm nền tảng và kiến tạo những giá trị thiết thực nhất đến tổ chức, doanh nghiệp, hộ kinh doanh và cá nhân.',
+      '2026 – Một hành trình tiên phong, một dấu ấn tự hào, một MISA vững bước làm chủ AI, khẳng định tầm vóc doanh nghiệp công nghệ quốc gia, khát vọng đưa thương hiệu Việt vươn tầm thế giới!',
+      'Xin chào 2027 với sứ mệnh Phụng sự xã hội làm nền tảng, lấy phương châm “Tận tâm phụng sự - Làm chủ AI - Phát triển bền vững” là kim chỉ nam chinh phục những mục tiêu mới.',
     ],
   },
   chuong: [
@@ -87,7 +88,7 @@ export const BAI = {
       anh: { 'miv': 'Phó Tổng Giám đốc Nguyễn Thị Ngoan đại diện MISA nhận giải Vàng Make in Viet Nam 2026' },
       nguon: [M('159961/misa-lending-lan-thu-hai-chinh-phuc-giai-vang-make-in-viet-nam-khang-dinh-hieu-qua-khoi-thong-dong-von-cho-doanh-nghiep-viet/'), { ten: 'Báo Nhân Dân', url: 'https://nhandan.vn/ton-vinh-60-san-pham-cong-nghe-so-make-in-viet-nam-post1013821.html' }] },
     10: { tieu: 'MISA AMIS là|Giải pháp đổi mới|sáng tạo 2026', ngay: '4/10/2026, Hà Nội',
-      sapo: 'MISA AMIS được vinh danh ở hạng mục phục vụ doanh nghiệp, khi đã có hơn 400.000 khách hàng sử dụng.',
+      sapo: 'MISA AMIS được vinh danh ở hạng mục phục vụ doanh nghiệp, khi đã có hơn 500.000 khách hàng sử dụng.',
       doan: ['Better Choice Awards do Trung tâm Đổi mới sáng tạo Quốc gia (NIC) và VCCorp đồng tổ chức.'],
       anh: { '7': 'MISA AMIS trên sân khấu Better Choice Awards 2026', '7.1': 'Kỷ niệm chương và chứng nhận của giải' },
       nguon: [M('159031/misa-amis-duoc-vinh-danh-giai-phap-doi-moi-sang-tao-tai-better-choice-awards-2026/'), { ten: 'Báo Điện tử Chính phủ', url: 'https://baochinhphu.vn/better-choice-awards-2026-vinh-danh-nhung-doi-moi-sang-tao-do-nguoi-viet-lam-chu-102261004193703839.htm' }] },

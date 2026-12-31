@@ -107,3 +107,7 @@
 - Mục 24 đổi tiêu đề. Mục 20 thêm ảnh `quy_mo` (hiện trọn, không cắt vì số nằm sát mép dưới), ảnh `20` xuống hàng ảnh nhỏ.
 - Chữ nội dung căn đều hai bên. Dùng hàm `cd` thay cho `c`: ít khoảng trắng không ngắt hơn và `text-wrap: wrap`, vì `pretty` và việc nối cụm từ làm dòng hụt chữ, khoảng trắng giãn rộng. Tiêu đề, chú thích, nhãn số vẫn căn trái và dùng `c`.
 **Tài liệu kèm theo:** 05, 06.
+
+### 16. Lời dẫn mở mới, số khách hàng mục 10 (31/12/2026)
+- Lời dẫn mở đầu dùng nguyên văn chủ dự án gửi, chỉ thêm dấu chấm cuối bài và dùng dấu × thay chữ x ở tiêu đề. Biểu tượng ✨🎊 nằm trong `.hoi`, cỡ nhỏ hơn chữ để không chạm số 26.
+- Mục 10: hơn 500.000 khách hàng sử dụng MISA AMIS, **số do chủ dự án cung cấp ngày 31/12/2026**; bài nguồn ghi hơn 400.000 tại thời điểm nhận giải.
