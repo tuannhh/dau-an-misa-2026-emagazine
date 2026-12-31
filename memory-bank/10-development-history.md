@@ -109,5 +109,5 @@
 **Tài liệu kèm theo:** 05, 06.
 
 ### 16. Lời dẫn mở mới, số khách hàng mục 10 (31/12/2026)
-- Lời dẫn mở đầu dùng nguyên văn chủ dự án gửi, chỉ thêm dấu chấm cuối bài và dùng dấu × thay chữ x ở tiêu đề. Biểu tượng ✨🎊 nằm trong `.hoi`, cỡ nhỏ hơn chữ để không chạm số 26.
+- Lời dẫn mở đầu dùng nguyên văn chủ dự án gửi, chỉ thêm dấu chấm cuối bài và dùng dấu × thay chữ x ở tiêu đề. Hai biểu tượng ✨🎊 trong bản gửi đã bỏ theo góp ý sau đó; ba dòng tiêu đề giãn rộng để nét chữ viết tay không đè dòng dưới.
 - Mục 10: hơn 500.000 khách hàng sử dụng MISA AMIS, **số do chủ dự án cung cấp ngày 31/12/2026**; bài nguồn ghi hơn 400.000 tại thời điểm nhận giải.

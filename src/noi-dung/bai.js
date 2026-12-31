@@ -13,7 +13,7 @@ export const BAI = {
   bia: { ten: 'Dấu ấn hành trình Agentic AI: 26 dấu ấn của MISA trong năm 2026', cong: 'Looking back to 2026', goi: 'Cuộn để mở số báo' },
   mo: {
 // Nguyên văn lời dẫn do chủ dự án gửi ngày 31/12/2026.
-    tieu: 'Looking back to 2026|Tập đoàn MISA × 26 dấu ấn|hành trình Agentic AI ✨🎊',
+    tieu: 'Looking back to 2026|Tập đoàn MISA × 26 dấu ấn|hành trình Agentic AI',
     sapo: 'Tự hào về trí tuệ Việt Nam, về một MISA vươn tầm, khẳng định vị thế tiên phong làm chủ công nghệ chiến lược trong kỷ nguyên Agentic AI và thúc đẩy chuyển đổi số quốc gia.',
     doan: [
       'Tự hào về khát vọng đổi mới sáng tạo, về hành trình chuyển mình mạnh mẽ từ doanh nghiệp phần mềm sang Tập đoàn AI, góp phần vào sự phát triển của Đất nước.',

@@ -97,7 +97,7 @@ export function dungTrang() {
 <nav class="bia-chuong" aria-label="Bốn chương">${BAI.chuong.map(k => `<a href="#chuong-${k.id}" data-khoang="${k.id}" data-tu="${k.tu}" data-den="${k.den}"><span>${so2(k.tu)} - ${so2(k.den)}</span><b>${cum(k.ten)}</b></a>`).join('')}</nav>
 <a class="cuon" href="#mo-dau">${c(BAI.bia.goi)}</a>
 <a class="bia-the" href="#dau-01" tabindex="-1" aria-hidden="true"><i></i><span><b></b><em></em></span></a>${['bia-tam', 'san-khau', 'kv-cskh'].map(m => `<img class="an" data-anh="${m}" alt="" aria-hidden="true">`).join('')}</div></section>
-<section class="mo-dau" id="mo-dau" data-chang="mo"><h2>${cum(BAI.mo.tieu).replace(' ✨🎊', '<i class="hoi" aria-hidden="true">✨🎊</i>')}</h2><p class="sapo">${cd(BAI.mo.sapo)}</p><div class="van">${BAI.mo.doan.map(p => `<p>${cd(p)}</p>`).join('')}</div></section>
+<section class="mo-dau" id="mo-dau" data-chang="mo"><h2>${cum(BAI.mo.tieu)}</h2><p class="sapo">${cd(BAI.mo.sapo)}</p><div class="van">${BAI.mo.doan.map(p => `<p>${cd(p)}</p>`).join('')}</div></section>
 ${BAI.chuong.map(k => `<div class="chuong c${k.id}">${moChuong(k)}${THAN[k.id]()}</div>`).join('\n')}
 <section class="ket" id="ket"><div class="ket-duong" data-chang="ket1"><div class="kd-dinh"><p><span class="kd-1">${c(BAI.ket.tren[0])}</span> <span class="kd-2">${cum(BAI.ket.tren[1])}</span></p></div></div><div class="ket-cuoi" data-chang="ket2"><div class="ket-anh">${anh('ketmc', 'Nhân viên MISA, khách hàng, đối tác và các AI Agent cùng bước về phía trước')}</div><div class="ket-chu"><h2>${BAI.ket.ba.map(b => `<span>${c(b)}</span>`).join(' ')}</h2><p>${c(BAI.ket.duoi)}</p></div></div></section>
 </main>
