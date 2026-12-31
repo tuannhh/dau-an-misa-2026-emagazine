@@ -29,7 +29,7 @@ Khi đổi ảnh, tệp cũ trong volume được ghi đè, không bị xóa.
 Chưa có. Ảnh Docker chạy được ở bất kỳ máy chủ nào; đặt HTTPS ở lớp phía trước.
 
 ## Việc còn treo
-- Chưa có tên miền, HTTPS, thẻ `og:image` (cần địa chỉ tuyệt đối).
+- Chưa có tên miền riêng. Địa chỉ công khai nằm ở `DIA_CHI` trong `src/noi-dung/bai.js`: đổi tên miền thì sửa ở đó rồi đóng gói lại, nút chia sẻ và thẻ og đổi theo.
 - Cổng 8150 mở ra mạng nội bộ của máy. Muốn chỉ dùng trong máy thì đổi thành `127.0.0.1:8150:8080`.
 - GitHub: https://github.com/tuannhh/dau-an-misa-2026-emagazine (riêng tư), có cả ảnh gốc và bộ 12 ảnh Facebook ở `bo-anh-facebook/`. `D:\_git` không được Drive sao lưu nên nhớ đẩy sau khi commit.
 - Chưa thử trên điện thoại thật và Safari.

@@ -4,6 +4,9 @@
 // Mỗi mục: tieu (tiêu đề), sapo (câu dẫn, đọc riêng vẫn hiểu), doan (thân bài), so (số nổi bật), trich (câu trích).
 // Mọi dữ kiện đều có nguồn ở mục `nguon`. Không thêm con số nào nếu không có nguồn.
 const M = (ma, ten = 'MISA') => ({ ten, url: `https://www.misa.vn/${ma}` })
+// Địa chỉ công khai của trang: dùng cho nút chia sẻ và thẻ og. Đổi tên miền thì chỉ sửa ở đây.
+export const DIA_CHI = 'https://dau-an-misa-2026.vercel.app/'
+
 export const BAI = {
   ten: '26 dấu ấn tiên phong Agentic AI',
   moTa: 'Nhìn lại năm 2026 của Tập đoàn MISA qua 26 dấu ấn: vị thế quốc gia, làm chủ AI, đưa công nghệ vào đời sống và kết nối kiến tạo giá trị bền vững.',

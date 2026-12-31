@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'
-import { BAI } from '../src/noi-dung/bai.js'; import { dungTrang } from '../src/trang/dung-trang.js'; import DS from '../cong-cu/danh-sach-media.mjs'; import { CHANG } from '../src/gl/chang.js'
+import { BAI, DIA_CHI } from '../src/noi-dung/bai.js'; import { dungTrang } from '../src/trang/dung-trang.js'; import DS from '../cong-cu/danh-sach-media.mjs'; import { CHANG } from '../src/gl/chang.js'
 const html = dungTrang()
 test('đủ 26 dấu ấn, đúng thứ tự trên trang', () => { const a = [...html.matchAll(/data-dau="(\d+)"/g)].map(m => +m[1]); assert.deepEqual(a, Array.from({ length: 26 }, (_, i) => i + 1)) })
 test('bốn chương phủ kín 1-26 không chồng nhau', () => { let k = 1; for (const c of BAI.chuong) { assert.equal(c.tu, k); k = c.den + 1 } assert.equal(k, 27) })
@@ -11,3 +11,5 @@ test('liên kết nội bộ đều có đích', () => { for (const m of html.ma
 test('không còn chữ undefined', () => assert.ok(!/undefined|NaN/.test(html)))
 test('mỗi ảnh có đủ 2 định dạng, 2 cỡ', () => { if (!fs.existsSync('src/media/tep.json')) return; const T = JSON.parse(fs.readFileSync('src/media/tep.json', 'utf8')); for (const m of DS) { assert.equal(T[m.ma]?.length, 5, m.ma); for (const f of T[m.ma].slice(1)) assert.ok(fs.existsSync(`src/media/cong/anh/${f}`), f) } })
 test('bản đồ chương 1 có đủ Hoàng Sa, Trường Sa và 34 tỉnh, thành phố', async () => { const VN = (await import('../src/gl/viet-nam.js')).default; assert.equal(VN.tinh.length, 34); assert.ok(VN.hoangSa.length >= 10); assert.ok(VN.truongSa.length >= 20); assert.match(html, /Quần đảo<br>Hoàng Sa/); assert.match(html, /Quần đảo<br>Trường Sa/) })
+test('có nút chia sẻ Facebook trỏ về trang công khai, ảnh thumbnail đủ 1200x630', () => { assert.match(DIA_CHI, /^https:\/\/[^/]+\/$/); assert.equal(html.split('sharer.php?u=' + encodeURIComponent(DIA_CHI) + '"').length - 1, 2)
+  const b = fs.readFileSync('src/chia-se/chia-se.jpg'); let i = 2; while (!(b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2)) i += 2 + b.readUInt16BE(i + 2); assert.deepEqual([b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], [1200, 630]); assert.ok(b.length < 3e5) })

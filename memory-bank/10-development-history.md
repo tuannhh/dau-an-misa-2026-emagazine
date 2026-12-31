@@ -89,3 +89,12 @@
 **Không còn dùng trên trang:** `dong-phuc-{tay,tiem,cafe}`, `canh2` cũ, `phim_*`; tệp gốc vẫn giữ.
 **Why:** ảnh phim đẹp nhưng không đúng việc bài đang kể, người đọc thấy lệch ngay.
 **Tài liệu kèm theo:** 05, 06.
+
+### 14. Ảnh thumbnail và nút chia sẻ Facebook (31/12/2026)
+**Yêu cầu:** ảnh thumbnail khi chia sẻ link lên Facebook, lấy từ banner chính cũng được; có nút chia sẻ Facebook trên trang.
+**Đã làm:**
+- `src/chia-se/chia-se.jpg` (1200x630) chụp từ chính bìa trang bằng `cong-cu/anh-chia-se.mjs`: bỏ nút và thước, phóng to tên bốn chương. Bìa đổi thì chạy lại lệnh này rồi đóng gói lại.
+- `vite.config.js` (`theChiaSe`) thêm thẻ og và chép ảnh ra `anh/chia-se-<mã băm>.jpg`. Ảnh đổi thì tên đổi, Facebook không dùng lại ảnh cũ đã lưu.
+- Nút chia sẻ ở đầu trang và cuối trang là liên kết thường tới `sharer.php`; máy tính mở cửa sổ nhỏ, điện thoại mở thẳng. Không nhúng mã của Facebook nên không phải nới CSP và không theo dõi người đọc.
+**Lưu ý:** Facebook lưu lại thông tin link. Link đã từng chia sẻ thì vào https://developers.facebook.com/tools/debug/ bấm "Scrape Again" để cập nhật ảnh.
+**Tài liệu kèm theo:** 07.

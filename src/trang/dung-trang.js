@@ -1,6 +1,6 @@
 // Dựng HTML của toàn bài lúc đóng gói (không chạy trên trình duyệt).
 import fs from 'node:fs'
-import { BAI } from '../noi-dung/bai.js'
+import { BAI, DIA_CHI } from '../noi-dung/bai.js'
 import VN from '../gl/viet-nam.js'
 let meta = {}; try { meta = JSON.parse(fs.readFileSync(new URL('../media/meta.json', import.meta.url), 'utf8')) } catch { try { meta = JSON.parse(fs.readFileSync('src/media/meta.json', 'utf8')) } catch { console.warn('Chưa có src/media/meta.json: chạy npm run media') } }
 const so2 = n => String(n).padStart(2, '0')
@@ -77,9 +77,13 @@ const muc = () => BAI.chuong.map(k => `<li><a class="mk" href="#chuong-${k.id}">
 const LINH_VAT = [['kv-nam', 'nam', 1, -5.35, -4.75, 4.2, .5, 1, 1], ['kv-nhansu', 'nhansu', 2, -.82, -1.78, 3.55, .24, 1, 0], ['kv-docsach', 'docsach', 2, 3.3, 1.02, 2.5, .5, .5, 0], ['kv-totnghiep', 'totnghiep', 2, 2.02, -1.9, 1.3, .52, 1, 0], ['kv-bacsi', 'bacsi', 3, 4.35, -3.95, 2.95, .4, 1, 1], ['kv-ba', 'ba', 4, 0, -3.98, 1.35, .5, 1, 1], ['kv-bay', 'bay', 0, -4, 2.5, 1.55, .5, .5, 0]]
 const SAO = 'M0-10C1.6-3 3-1.6 10 0 3 1.6 1.6 3 0 10-1.6 3-3 1.6-10 0-3-1.6-1.6-3 0-10Z'
 
+// Liên kết thường nên không có JavaScript vẫn chia sẻ được; main.js mở thành cửa sổ nhỏ trên máy tính.
+const FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-9.1h3.1l.5-3.6h-3.6V7.1c0-1 .3-1.7 1.8-1.7h1.9V2.2C17 2.1 15.9 2 14.6 2c-2.8 0-4.7 1.7-4.7 4.8v2.5H6.8v3.6h3.1V22z"/></svg>'
+const nutChiaSe = (lop, chu) => `<a class="chia-se ${lop}" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(DIA_CHI)}" target="_blank" rel="noopener" aria-label="Chia sẻ lên Facebook">${FB}<span>${chu}</span></a>`
+
 export function dungTrang() {
   const thuoc = Array.from({ length: 26 }, (_, i) => i + 1).map(n => { const k = BAI.chuong.find(q => n >= q.tu && n <= q.den); return `<a href="#dau-${so2(n)}" data-n="${n}" class="${n === k.tu ? 'dau-chuong' : ''}" aria-label="Dấu ấn ${n}: ${tron(D[n].tieu)}"><span>${so2(n)} ${c(D[n].tieu)}</span></a>` }).join('')
-  return `<header class="dinh"><a class="logo" href="#bia" aria-label="MISA, về đầu trang">${anh('logo', 'MISA')}</a><p class="dinh-ten" aria-live="off"></p><button type="button" class="nut-muc" aria-expanded="false" aria-controls="muc-luc">Mục lục</button></header>
+  return `<header class="dinh"><a class="logo" href="#bia" aria-label="MISA, về đầu trang">${anh('logo', 'MISA')}</a><p class="dinh-ten" aria-live="off"></p>${nutChiaSe('nut-cs', 'Chia sẻ')}<button type="button" class="nut-muc" aria-expanded="false" aria-controls="muc-luc">Mục lục</button></header>
 <dialog id="muc-luc" data-lenis-prevent aria-label="Mục lục 26 dấu ấn"><form method="dialog"><button class="dong">Đóng</button></form><ol class="muc">${muc()}</ol></dialog>
 <nav class="thuoc" aria-label="Thước 26 dấu ấn"><i class="thuoc-chay"></i>${thuoc}</nav>
 <main id="noi-dung">
@@ -95,6 +99,6 @@ export function dungTrang() {
 ${BAI.chuong.map(k => `<div class="chuong c${k.id}">${moChuong(k)}${THAN[k.id]()}</div>`).join('\n')}
 <section class="ket" id="ket"><div class="ket-duong" data-chang="ket1"><div class="kd-dinh"><p><span class="kd-1">${c(BAI.ket.tren[0])}</span> <span class="kd-2">${cum(BAI.ket.tren[1])}</span></p></div></div><div class="ket-cuoi" data-chang="ket2"><div class="ket-anh">${anh('ketmc', 'Nhân viên MISA, khách hàng, đối tác và các AI Agent cùng bước về phía trước')}</div><div class="ket-chu"><h2>${BAI.ket.ba.map(b => `<span>${c(b)}</span>`).join(' ')}</h2><p>${c(BAI.ket.duoi)}</p></div></div></section>
 </main>
-<footer class="chan"><p><a href="#bia">Về đầu trang</a> <a class="tai" href="./tai-ve/dau-an-misa-2026.html" download>Tải bản đọc không cần mạng</a></p></footer>
+<footer class="chan">${nutChiaSe('cs-cuoi', 'Chia sẻ lên Facebook')}<p><a href="#bia">Về đầu trang</a> <a class="tai" href="./tai-ve/dau-an-misa-2026.html" download>Tải bản đọc không cần mạng</a></p></footer>
 <dialog id="phong" aria-label="Xem ảnh lớn"><form method="dialog"><button class="dong">Đóng</button></form><img alt=""><p></p></dialog>`
 }
