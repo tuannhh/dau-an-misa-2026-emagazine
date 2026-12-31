@@ -155,7 +155,9 @@ html:not(.co-js) .mo-chuong{height:auto}html:not(.co-js) .nv{position:static;opa
 @media(any-pointer:coarse){.bia-the.co{pointer-events:auto}}
 /* ---------- Kiểu bài ---------- */
 .vung{position:relative;padding:var(--k5) 0}.c2 .vung:last-child,.c3 .vung:last-child{padding-bottom:22vh}
-.noi-tiep{margin:auto;padding:var(--k6) var(--le);display:grid;gap:var(--k3)}.noi-tiep p:first-child{font-weight:600;font-size:clamp(21px,2vw,33px);line-height:1.46;max-width:34em;text-wrap:pretty}
+.ch-dinh .nguon{margin-top:var(--k3)}
+/* Mục 15 đã chừa sẵn khoảng trống dưới chữ, mục 16 nối ngay vào */
+.chuyen+.vung{padding-top:0}.chuyen+.vung>.dau:first-child{padding-top:var(--k3)}
 /* Hành lang: cùng khuôn đôi, thêm ảnh phụ thẳng đáy với ảnh chính */
 .hanh{position:relative}.hanh-ray{display:flex;flex-direction:column}
 .phu{display:grid;grid-template-columns:1fr;gap:var(--giua)}.phu.hai{grid-template-columns:1fr 1fr}.phu .khung{--goc:18px}
@@ -207,7 +209,8 @@ html:not(.co-js) .mo-chuong{height:auto}html:not(.co-js) .nv{position:static;opa
 .khoi div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.khoi button{overflow:hidden;cursor:zoom-in;aspect-ratio:3/2}.khoi img{width:100%;height:100%;object-fit:cover;background-size:cover;transition:transform .6s}.khoi button:hover img{transform:scale(1.08)}
 .k-lon>.than>.khoi{grid-row:1/4}
 /* Ảnh có số liệu ở sát mép dưới: luôn hiện trọn, không cắt */
-#dau-20 .khung.khoi .khung-o{aspect-ratio:1;max-height:none;width:100%}.k-lon>.than>.khoi~.cac-so{grid-column:1/8;grid-row:2}.k-lon>.than>.khoi~.nguon{grid-row:3}
+/* Hai ảnh số liệu vuông ở mục 20 phải hiện trọn, cắt là mất số */
+#dau-20 .khung.khoi .khung-o{aspect-ratio:1;max-height:none;width:100%}#dau-20 .hang [data-phong=quy_mo]{aspect-ratio:1!important}.k-lon>.than>.khoi~.cac-so{grid-column:1/8;grid-row:2}.k-lon>.than>.khoi~.nguon{grid-row:3}
 .ba-tay{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--giua)}.ba-tay h4{display:flex;justify-content:space-between;align-items:baseline;gap:var(--k2);font-size:clamp(21px,1.75vw,29px);margin-top:var(--k3);line-height:1.2}.ba-tay .ngay{font-size:16px;font-weight:700;color:var(--nhan)}.ba-tay p{margin-top:var(--k1);color:var(--than);text-wrap:pretty}
 /* ---------- Kết ---------- */
 .ket{text-align:center}.ket-duong{height:165vh}.kd-dinh{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;cursor:pointer}
@@ -231,7 +234,7 @@ dialog{border:0;color:#f3f9ff;max-width:none;max-height:none}dialog::backdrop{ba
 #phong{margin:auto;background:none;width:96vw;text-align:center}#phong img{max-width:96vw;max-height:82dvh;width:auto;height:auto;margin:12px auto}#phong p{font-weight:600}
 
 /* Ảnh khuôn đôi không cao quá màn hình để chú thích không chạm thước */
-@media(min-width:1000px){.k-doi>.hinh .khung-o{max-height:max(380px,calc(100svh - 210px))}#dau-20 .hang:first-child .khung-o,#dau-22 .hang:first-child .khung-o{max-height:max(340px,calc(100svh - 410px))}#dau-23 .khung-o,#dau-24 .khung-o{max-height:max(320px,calc(100svh - 510px))}}
+@media(min-width:1000px){.k-doi>.hinh .khung-o{max-height:max(380px,calc(100svh - 210px))}#dau-22 .hang:first-child .khung-o{max-height:max(340px,calc(100svh - 410px))}#dau-23 .khung-o,#dau-24 .khung-o{max-height:max(320px,calc(100svh - 510px))}}
 /* Màn thấp: dồn thân bài để cả lời dẫn nằm trọn trên thước */
 @media(min-width:1000px) and (max-height:800px){.mo-dau{padding-top:84px}.mo-dau h2{font-size:clamp(28px,min(3.4vw,5.4vh),44px)}.mo-dau .sapo{margin-top:16px;font-size:17.5px;line-height:1.42}.mo-dau .van{margin-top:14px}.mo-dau .van p{font-size:15.5px;line-height:1.5}.mo-dau .van p+p{margin-top:.6em}}
 @media(min-width:1000px) and (max-height:760px){:root{--c-tieu:clamp(26px,4.7vh,36px);--c-sapo:18px;--c-than:16px;--k3:16px}.so{font-size:44px}.k-hanh .dau-bai h3{font-size:clamp(22px,4vh,30px)}.co-js .k-hanh{width:min(1240px,calc(100vh*1.5))}.buoc{margin-top:var(--k3);gap:12px}.buoc strong{font-size:24px}.cuon{display:none}.bia-chuong{bottom:22px}.dem{font-size:clamp(76px,10vw,150px)}}
@@ -297,3 +300,7 @@ dialog{border:0;color:#f3f9ff;max-width:none;max-height:none}dialog::backdrop{ba
 @media(min-width:1000px) and (max-width:1199px){.gpu .van p{font-size:15px}.gpu-nhan li{width:190px;font-size:13px}.gpu-nhan b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{#nen,.dinh,.thuoc,.cuon{display:none}body{color:#000}}
+/* Điện thoại xoay ngang: ảnh số liệu vuông không cao quá màn hình */
+@media(max-height:500px) and (min-aspect-ratio:85/100){#dau-20 .khung.khoi{width:min(100%,calc(100svh - 80px))}}
+/* Tiêu đề dài nhất hành lang: thu nhẹ để đủ ba dòng, cả mục nằm trọn màn hình laptop */
+#dau-12 .dau-bai h3{font-size:calc(var(--c-tieu)*.88)}@media(min-width:1000px){#dau-12 .dau-bai h3{font-size:calc(var(--c-tieu)*.82)}}@media(min-width:1000px) and (max-height:800px){#dau-12 .phu{margin-top:14px}#dau-12 .phu .khung-o{max-height:96px}#dau-12 .than{margin-top:10px}}

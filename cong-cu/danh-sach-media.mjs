@@ -11,7 +11,7 @@ export default [
   A('bia-tam', 'mo', 2400),   // 26 ảnh trong các mảnh pha lê ở bìa, sinh bởi ghep-tam-bia.mjs
   // Chương 1
   A('1', 'c1a', 1920), A('2', 'c1a'), A('ptt_nghe', 'c1a', 1300), A('ptt', 'c1a', 1200), A('5', 'c1a'), A('thqg', 'c1a'), A('svdv', 'c1a', 1500), A('svdv_cup', 'c1a', 1200),
-  A('thm', 'c1b'), A('thm_cup', 'c1b', 1000), A('4.3', 'c1b'), A('4.2', 'c1b', 1100), A('miv', 'c1b'), A('7', 'c1b'), A('7.1', 'c1b', 1000), A('td', 'c1b'), A('8c', 'c1b'), A('8.3', 'c1b', 1100), A('cncl', 'c1b'), A('saokhue', 'c1b', 1600), A('sk_nhom', 'c1b', 900), A('sk_cn', 'c1b', 900),
+  A('thm', 'c1b'), A('thm_cup', 'c1b', 1000), A('4.3', 'c1b'), A('4.2', 'c1b', 1100), A('miv', 'c1b'), A('7', 'c1b'), A('7.1', 'c1b', 1000), A('td', 'c1b'), A('8c', 'c1b'), A('bk_khcn', 'c1b', 1400), A('8.3', 'c1b', 1100), A('cncl', 'c1b'), A('saokhue', 'c1b', 1600), A('sk_nhom', 'c1b', 900), A('sk_cn', 'c1b', 900),
   // Chương 2
   { ma: 'canh2', tep: 've/tho/canh2-hop.png', goi: 'c2', rong: 1920 }, V('mo-saas', 'c2', 900), V('mo-aiaas', 'c2', 960), V('mo-aaas', 'c2', 1000), A('quang', 'c2', 1300), A('dxsummit', 'c2', 1700),
   ...['taichinh', 'kinhdoanh', 'nhansu', 'crm', 'sanxuat'].map(i => V(`iso-${i}`, 'c2', 640)),

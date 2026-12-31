@@ -111,3 +111,12 @@
 ### 16. Lời dẫn mở mới, số khách hàng mục 10 (31/12/2026)
 - Lời dẫn mở đầu dùng nguyên văn chủ dự án gửi, chỉ thêm dấu chấm cuối bài và dùng dấu × thay chữ x ở tiêu đề. Hai biểu tượng ✨🎊 trong bản gửi đã bỏ theo góp ý sau đó; ba dòng tiêu đề giãn rộng để nét chữ viết tay không đè dòng dưới.
 - Mục 10: hơn 500.000 khách hàng sử dụng MISA AMIS, **số do chủ dự án cung cấp ngày 31/12/2026**; bài nguồn ghi hơn 400.000 tại thời điểm nhận giải.
+
+### 17. Thumbnail chữ to, mục 12, 15, 20 (31/12/2026)
+**Yêu cầu:** bốn mục trên thumbnail tỏa ra, chữ to dễ đọc; bỏ đoạn Chủ tịch chia sẻ và chỉnh khoảng trống; sửa chữ trắng ở mục 12; đổi chỗ hai ảnh số liệu ở mục 20.
+**Đã làm:**
+- Codex vẽ lại nền sân khấu có bốn bảng lớn (`media-goc/ve/tho/san-khau-cs2.png`, mã `san-khau-cs2` trong `ve-codex.py`; `san-khau-cs` là phương án không dùng). `anh-chia-se.mjs` thay nền này vào lúc chụp rồi đặt chữ lên mặt bảng theo phối cảnh. Nền chỉ dùng cho thumbnail, bìa trên trang giữ nguyên.
+- Mục 12: dòng trắng dùng nguyên văn chủ dự án gửi; tiêu đề theo ảnh chủ dự án gửi (Bộ Khoa học và Công nghệ, Cục Thuế); thêm ảnh lễ trao bằng khen `bk_khcn`. Ngày 28/12 và Đà Nẵng đọc từ phông sân khấu trong ảnh, chưa có bài báo làm nguồn.
+- Mục 15: bỏ đoạn `sau`, dòng Nguồn chuyển lên dưới ba bước, mục 16 nối ngay vào.
+- Mục 20: `quy_mo` lên hàng ảnh đầu, `hkd_so` xuống cạnh chữ. Cả hai là ảnh vuông, phải hiện trọn vì có số ở sát mép.
+- `bo-anh-facebook/muc-12-da-sua-chu.png` sửa từ ảnh chụp màn hình nên chỉ nét ở mức ảnh gốc 923px.
