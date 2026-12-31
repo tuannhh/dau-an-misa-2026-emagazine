@@ -22,7 +22,6 @@ export const CHANG = {
   gpu:      c('mangLuoi', TIM, { x: 7.2, y: -2.5, s: 1.2, mo: 0, gpu: 1, xoayY: .05, toi: '#04093a', sang: '#17238c', bloom: .1, dt: { x: 1.5, y: -3, s: .5, mo: 0 } }),
   c2cuoi:   c('mangLuoi', TIM, { x: 7.2, y: -2.5, s: 1.2, mo: 0, bloom: .15, xoayY: .05, dt: { x: 1.5, y: -3, s: .5, mo: 0 } }),
   c3:       c('phoCho', NGAY, { x: 3.3, y: 1.35, s: .82, lac: .16, dt: { x: 0, s: .46, y: .9 } }),
-  ava:      c('dongHo', NGAY, { x: 2.4, s: .78, ry: -.3, dt: { x: 0, y: 0, s: .5, ry: 0, mo: .6, neo: ['.ava-hinh', .5] } }),
   c3bai:    c('phoCho', NGAY, { x: 0, y: -4.6, s: 1.35, mo: 0, dt: { y: -4, s: .5, mo: 0 } }),
   c4:       c('mangLuoi', BIEN, { x: 2.2, s: 1.02, mo: .8, bloom: .4, lac: .2, xoayY: .09, dt: { x: 0, s: .46, y: .9 } }),
   c4bai:    c('mangLuoi', BIEN, { x: 7.2, y: -2.5, s: 1.3, mo: 0, bloom: .15, xoayY: .05, dt: { x: 1.5, y: -3, s: .5, mo: 0 } }),

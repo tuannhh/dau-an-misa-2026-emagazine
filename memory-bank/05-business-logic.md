@@ -14,12 +14,16 @@
 ### Quyết định nội dung đã chốt hoặc cần nhớ
 | Mục | Nội dung |
 |---|---|
-| 11 | Chủ dự án chốt 23/12/2026: giữ câu chung "Sản phẩm công nghệ số của MISA", không nêu tên sản phẩm. Là mục duy nhất không có nguồn |
-| 3 | Hội Doanh nhân trẻ công bố 21/12/2026, lễ trao 29/12/2026. "TOP 30" theo tài liệu gốc, chưa thấy trong nguồn công khai |
-| 7 | Không dùng số hạng mục của giải, không cần cho bài |
-| 14 | Nguồn chỉ nói "đầu tư hệ thống DGX B300", không có số lượng nên không ghi. Lợi ích trên mô hình lấy từ NVIDIA: 8 GPU, 2,1 TB, attention gấp 2 lần DGX B200 (trang DGX B300); tới 35 lần rẻ hơn mỗi token là dòng Blackwell Ultra so với Hopper (blog Inside NVIDIA Blackwell Ultra). Phải giữ chú thích phạm vi so sánh |
-| 19 | 40.090 tỷ là **lũy kế** đến 18/8/2026; riêng 2025 là 18.725 tỷ |
-| 24 | Với Hà Nội chỉ có nguồn về thư cảm ơn 30/9/2026, chưa thấy tin ký kết. Ảnh 24.1c chụp ở Bắc Ninh |
+| Danh sách | Theo tài liệu cập nhật 31/12/2026: chương 1 mục 1-14, chương 2 mục 15-19, chương 3 mục 20-22, chương 4 mục 23-26. Ba dấu ấn cũ đã bỏ: tuân thủ thuế, AVA Bán hàng, Áo vàng xuống chợ. Hai mục cầm tay chỉ việc và miễn phí trọn đời gộp thành mục 20 |
+| 3 | Hai lần gặp: diễn đàn 14/8/2026 (ảnh `ptt_nghe`) và Đà Nẵng 28/12/2026 (ảnh `ptt`). Tên người trong chú thích chỉ lấy theo nguồn |
+| 17 | Nguồn chỉ nói "đầu tư hệ thống DGX B300", không có số lượng nên không ghi. Lợi ích trên mô hình lấy từ NVIDIA: 8 GPU, 2,1 TB, attention gấp 2 lần DGX B200 (trang DGX B300); tới 35 lần rẻ hơn mỗi token là dòng Blackwell Ultra so với Hopper (blog Inside NVIDIA Blackwell Ultra). Phải giữ chú thích phạm vi so sánh |
+| 21 | 49.200 tỷ là lũy kế tới 28/12/2026; 40.090 tỷ là lũy kế tới 18/8/2026 |
+| 24 | Với Hà Nội chỉ có nguồn về thư cảm ơn 30/9/2026, chưa thấy tin ký kết. Ảnh 24.1c chụp ở Bắc Ninh. Ảnh ký với VINATIPC trong thư mục mới không dùng vì không phải tỉnh, thành phố |
+| 16 | Ảnh là buổi trình bày thật của Tổng Giám đốc tại DX Summit 28/5/2026 (`quang`, `dxsummit`), lấy từ bài misa.vn đang dẫn nguồn, cắt bỏ dải logo ở đáy; người trong ảnh theo chú thích của bài. Bản gốc: `quang_goc.jpg`, `dxs_goc.jpg` |
+| 20 | `hkd` (nhân viên MISA hướng dẫn tại sạp) và `hkd_so` (kết quả chương trình với Hội Tư vấn Thuế Việt Nam) do chủ dự án gửi. Số 4.000 người dự, 2.500 câu hỏi lấy từ `hkd_so`; đồ họa không ghi ngày nên bài cũng không ghi. Đừng lẫn với 3 triệu+ lượt xem của buổi 11/2 |
+| Ảnh cho dấu ấn | Phải khớp đúng nội dung bài. Có ảnh thật thì dùng ảnh thật, không dùng khung hình phim. Hình vẽ chỉ ở bìa, cảnh mở chương, mục 15, năm hình nhỏ mục 16 và `vp_ai`; mặt người phải sáng đều, không loang màu |
+| Chú thích | Không ghi "từ phim giới thiệu MISA", chân trang không có đoạn nói về tư liệu. Dòng "Nguồn:" dưới mỗi dấu ấn vẫn giữ; ghi chú số liệu B300 nằm ngay dưới dòng nguồn của mục 17, chữ nhỏ hơn |
+| Linh vật dáng người | Luôn mặc áo phông vàng MISA cùng quần hoặc váy, không để hở thân máy |
 | Ảnh 8.2 | Không dùng: lộ mã số thuế và tên doanh nghiệp khác |
 
 ## Luồng: nén và nhúng ảnh

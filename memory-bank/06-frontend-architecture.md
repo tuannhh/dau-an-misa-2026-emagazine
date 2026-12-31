@@ -12,13 +12,13 @@
 | `src/gl/the-gioi.js` | Một canvas, 96.000 hạt (điện thoại 34.000) biến hình giữa các chặng; tự hạ chất lượng nếu máy chậm |
 | `src/gl/hinh-vi-mach.js` | Chip AI và đường mạch, chương 1 |
 | `src/gl/dau-ai.js`, `dau-ai.webp` | Đầu người và bộ não AI bằng hạt (mở chương 2), vòng quang quanh hình SaaS, AIaaS, AaaS |
-| `src/gl/hinh-diem.js` | Phố chợ, đồng hồ, mạng lưới, con đường |
+| `src/gl/hinh-diem.js` | Mạng lưới, con đường |
 | `src/gl/so26.js`, `manh-26.js` | Số 26 bằng kính, bên trong là 26 mảnh ứng với 26 dấu ấn; `manh-26.js` do `cong-cu/lam-manh-26.mjs` sinh ra |
 | `src/gl/ban-do.js`, `viet-nam.js` | Bản đồ Việt Nam bằng ánh sáng ở mở chương 1; `viet-nam.js` do `cong-cu/lam-ban-do.mjs` sinh ra |
 | `src/gl/mach-nen.js` | Nền mạch sống: tấm đường mạch vẽ sẵn, lặp liền mép, và hàm GLSL cho tín hiệu chạy |
 | `src/gl/no-sang.js` | Vụ nổ sáng ở câu mở năm 2027 |
 | `src/gl/duong-chu.js` | Nét chữ để hạt ghép thành 26 và 2027 |
-| `src/gl/gpu-b300.js` | Mô hình GPU B300 bung lớp, mục 14. Nắp dựng theo ảnh thật `b300_gpu.jpg`: mặt bọt kim loại, khung vàng nhạt, logo NVIDIA nhỏ ở góc |
+| `src/gl/gpu-b300.js` | Mô hình GPU B300 bung lớp, mục 17. Nắp dựng theo ảnh thật `b300_gpu.jpg`: mặt bọt kim loại, khung vàng nhạt, logo NVIDIA nhỏ ở góc |
 
 ## Hệ thống chữ và khoảng cách
 - Theo mẫu chủ dự án đưa (`media-goc/ve/mau/`). `Khoi` (Chakra Petch Bold): số, tên chương, câu lớn, in hoa nghiêng. `Viet` (MTD Attention Script): cụm đầu của tên chương, màu vàng. `Inter`: tiêu đề mục (in hoa, xanh ngọc) và thân bài.
@@ -30,6 +30,8 @@
 - Bố cục theo mẫu: sân khấu xanh (ảnh `san-khau` vẽ trong shader nền), số 26 kính đứng trên bục, bốn tấm sáng hai bên mang tên bốn chương, cụm chữ "Dấu ấn Hành trình Agentic AI" (`cum-chu`, cắt từ mẫu) dưới bục.
 - `xepBia()` trong `the-gioi.js` tính cỡ và chỗ đứng, trả về CSS qua biến `--bia-day`, `--don`, `--skx`, `--sky`, `--skw`, `--skh`, `--chan-bia`. Chữ, linh vật và tên chương đều bám vào các biến này; đừng đặt số px riêng.
 - Người và linh vật khai báo ở `LINH_VAT` (`dung-trang.js`) theo đơn vị của số 26. Cuối danh sách có cờ `san`: đứng trên sàn thì không nghiêng theo cụm số.
+- Cảnh mở chương là ảnh ngang phủ kín màn: trên màn dọc chỉ còn thấy khoảng 1/4 bề ngang. Vì vậy trên màn dọc ảnh chỉ cao 62% màn, phần dưới tan vào màu nền của khung, để thấy được khoảng 40-50% bề ngang. Thay ảnh thì chọn lại chỗ cắt (`#chuong-2`, `#chuong-3`, `#chuong-4` trong `trang.css`), rồi chụp ở 390x844 để chắc không mất mặt nhân vật.
+- Vẽ lại một linh vật: đính kèm hình cũ và ảnh áo mẫu, yêu cầu giữ nguyên dáng, chỉ đổi trang phục, nền magenta phẳng; lưu vào `media-goc/ve/tho/<mã>.png`, chạy `python cong-cu/tach-nen.py <mã>`. Hình phát sáng (`mo-saas`, `mo-aiaas`) vẽ trên nền đen, tách bằng `tach-nen-den.py`; hình có người thật (`mo-aaas`) vẽ trên nền magenta, vì nền đen làm tóc và quần áo tối bị trong suốt.
 - Rê lên một mảnh: ảnh thật hiện ra, thẻ dấu ấn đứng trên mảnh. Bấm: tới bài. Kéo: xoay. Rê vào linh vật hoặc tên chương: sáng các mảnh của chương đó. Để yên: các mảnh lần lượt sáng. Cuộn: vỡ thành 26 mảnh.
 - Điện thoại: chạm mảnh để xem thẻ, chạm thẻ để đọc.
 - Chữ HTML `.bia-khoi` hiện ngay từ đầu và nhường chỗ khi có lớp `co-gl`.
@@ -63,7 +65,9 @@ Sau khi sửa bố cục, chụp thử ở 360x640, 390x844, 667x375, 844x390, 9
 - **Nền khi đọc**: sau phần chữ tắt hẳn hạt (`mo: 0`). Hình rõ chỉ dành cho bìa, mở chương và cảnh ghim. Chặng có `cuon: 1` thì hình trôi theo trang; có `neo: [bộ chọn, 0..1]` thì hình bám theo phần tử đó.
 
 ## Các phần của trang
-Bìa, mở đầu, chương 1 (1 đến 11; 5 đến 11 là hành lang ngang trên máy tính), chương 2 (12 đến 16), chương 3 (17 đến 22, nền sáng), chương 4 (23 đến 26), kết.
+Bìa, mở đầu, chương 1 (1 đến 14; 7 đến 14 là hành lang ngang trên máy tính), chương 2 (15 đến 19), chương 3 (20 đến 22, nền sáng), chương 4 (23 đến 26), kết.
+
+Icon trình duyệt: `src/icon/misa-*.png`, cắt phần chữ MISA của logo (bỏ khẩu hiệu vì ở 16px không đọc được).
 
 ## Trường hợp dự phòng
 Không WebGL: lớp `khong-gl`, nền chuyển màu. Tắt JavaScript: vẫn đọc đủ chữ. `prefers-reduced-motion`: bỏ chuyển động. Bàn phím: mũi tên trái, phải để sang dấu ấn; Esc đóng hộp thoại.

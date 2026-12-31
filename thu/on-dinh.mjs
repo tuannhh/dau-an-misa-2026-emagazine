@@ -1,0 +1,11 @@
+// Chiều cao từng phần trước và sau khi ảnh tải xong: lệch nghĩa là trang bị xô khi cuộn. node thu/on-dinh.mjs <url> <rộng> <cao>
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
+const [url, W, H] = process.argv.slice(2), cong = 9600 + process.pid % 150, hs = fs.mkdtempSync(path.join(os.tmpdir(), 'od-')), dt = +W < 900
+const cr = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--use-angle=d3d11', `--remote-debugging-port=${cong}`, `--user-data-dir=${hs}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' }); process.on('exit', () => cr.kill())
+const ngu = t => new Promise(r => setTimeout(r, t)); let tg; for (let i = 0; i < 40 && !tg; i++) { try { tg = (await (await fetch(`http://127.0.0.1:${cong}/json`)).json()).find(t => t.type === 'page') } catch {} await ngu(250) }
+const ws = new WebSocket(tg.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0; const cho = new Map(); ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id) { cho.get(d.id)?.(d.result); cho.delete(d.id) } }
+const g = (method, params = {}) => new Promise(r => { cho.set(++id, r); ws.send(JSON.stringify({ id, method, params })) }), js = async x => (await g('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true })).result?.value
+await g('Emulation.setDeviceMetricsOverride', { width: +W, height: +H, deviceScaleFactor: dt ? 2 : 1, mobile: dt }); await g('Page.enable'); await g('Page.navigate', { url }); await ngu(3500)
+const do_ = () => js('Object.fromEntries([...document.querySelectorAll("section,[data-dau]")].map((e,i)=>[e.id||e.className.slice(0,18)+i,Math.round(e.offsetHeight)]))')
+const truoc = await do_(); await js('(async()=>{const h=innerHeight*2;for(let y=0;y<document.documentElement.scrollHeight;y+=h){scrollTo({top:y,behavior:"instant"});await new Promise(r=>setTimeout(r,120))}})()'); await ngu(1500); const sau = await do_()
+console.log(W + 'x' + H, JSON.stringify(Object.entries(truoc).filter(([k, v]) => Math.abs(v - sau[k]) > 1).map(([k, v]) => `${k}: ${v} -> ${sau[k]}`))); ws.close(); cr.kill(); await ngu(400); try { fs.rmSync(hs, { recursive: true, force: true }) } catch {}

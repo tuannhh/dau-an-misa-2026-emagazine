@@ -2714,11 +2714,7 @@ export function conDuong(n, rng = Math.random) {
 }
 
 export const HINH = {
-  phanMem,
-  boNao,
-  bayAgent,
   phoCho,
-  dongHo,
   mangLuoi,
   conDuong,
 };

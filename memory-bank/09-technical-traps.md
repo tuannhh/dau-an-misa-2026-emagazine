@@ -19,7 +19,7 @@ Màu trên 0,76 bị nén. Shader nền trong `the-gioi.js` nhân bù ở chế 
 96.000 hạt chồng nhau cộng bloom sẽ thành mảng trắng. Chỉnh `mo` và `bloom` trong `chang.js`, không tăng cỡ hạt.
 
 ## 7. Dựng GPU gây khựng trên điện thoại
-Dựng lúc cuộn tới mục 14 làm khung hình đứng 1,8 giây (CPU giả lập chậm 4 lần). Giờ dựng sẵn lúc rảnh, còn khoảng 0,3 giây.
+Dựng lúc cuộn tới mục GPU làm khung hình đứng 1,8 giây (CPU giả lập chậm 4 lần). Giờ dựng sẵn lúc rảnh, còn khoảng 0,3 giây.
 
 ## 8. Google Drive chèn `desktop.ini`
 Đã loại trong `.dockerignore`. Nếu tạo git thì để dữ liệu ở `D:\_git`.
@@ -31,7 +31,7 @@ Dựng lúc cuộn tới mục 14 làm khung hình đứng 1,8 giây (CPU giả 
 Đặt `always` cho bộ nhớ đệm một năm thì trình duyệt giữ luôn phản hồi 404. Chỉ dùng `always` cho header bảo mật.
 
 ## 11. Khung ghim cao một màn hình cắt mất chữ ở màn thấp
-Hành lang chỉ chạy ngang khi cao từ 600px; dưới 760px chữ tự nhỏ lại. Thử ở 1366×640 sau mỗi lần thêm chữ vào mục 5 đến 11, 12, 14, 17.
+Hành lang chỉ chạy ngang khi cao từ 600px; dưới 760px chữ tự nhỏ lại. Thử ở 1366×640 sau mỗi lần thêm chữ vào hành lang ngang hoặc cảnh ghim.
 
 ## 12. Mở thẳng `#dau-25` dừng ở mục 22
 Lenis giữ chiều cao trang đo trước khi hành lang ngang giãn ra, nên chặn cuộn sớm. `cuonToi()` gọi `lenis.resize()` trước khi cuộn. Vị trí đọc khi tải lại do `main.js` tự nhớ (`scrollRestoration = 'manual'`), vì để trình duyệt tự khôi phục thì tranh chấp với `#`.
@@ -52,7 +52,16 @@ Với cảm ứng, trình duyệt gửi `pointerleave` ngay sau `pointerup`. X�
 Ảnh có `opacity: 0` cho tới khi tải xong. `gsap.from(..., {opacity: 0})` lấy luôn số 0 đó làm đích nên ảnh không bao giờ hiện. Dùng `fromTo` và ghi rõ đích.
 
 ## 18. `neo` không dùng được cho phần tử nằm trong khung ghim
-Vị trí `neo` đo một lần theo trang. Phần tử trong `position: sticky` đứng yên khi cuộn nên hình trôi mất. Chỉ đặt `neo` khi phần tử đó cuộn bình thường (mục 17 trên điện thoại).
+Vị trí `neo` đo một lần theo trang. Phần tử trong `position: sticky` đứng yên khi cuộn nên hình trôi mất. Chỉ đặt `neo` khi phần tử đó cuộn bình thường.
 
 ## 19. Nhãn GPU đè nhau trên điện thoại
 Chiều cao nhãn thay đổi theo bề rộng, không đặt khoảng cách cố định. `main.js` đo từng nhãn, xếp từ trên xuống rồi đẩy ngược lên nếu hết chỗ.
+
+## 20. Chữ nghiêng tô màu bằng `background-clip:text` bị cụt mép
+Màu chỉ vẽ trong ô của từng chữ cái, mà chữ nghiêng nhô ra ngoài ô. Nới `padding` và bù bằng `margin` âm cùng cỡ (`.kd-2 .kt`).
+
+## 21. Ảnh tải chậm làm hình nền lệch khỏi chữ
+Ảnh có `alt` mà chưa có `src` được xếp như chữ, `aspect-ratio` không có tác dụng, nên trang đổi chiều cao khi ảnh về và mọi mốc cuộn sai. Ảnh đứng ngoài `khung()` phải có `display:block`. `main.js` theo dõi chiều cao trang để đo lại, nhưng đó chỉ là lưới đỡ. Kiểm bằng `node thu/on-dinh.mjs <url> 390 844`: danh sách rỗng là đạt.
+
+## 22. Đo mốc cuộn khi máy đang bận thì báo sai
+`thu/kiem.mjs tuongtac` và các lần đo tốc độ phải chạy một mình; chạy cùng lúc với kịch bản khác thì cuộn chưa tới nơi đã bị đọc kết quả.

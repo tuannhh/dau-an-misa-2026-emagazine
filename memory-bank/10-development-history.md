@@ -64,3 +64,28 @@
 **Kết quả đo trên cùng một máy, bản cũ so với bản mới:** bìa đủ ảnh ở máy tính 10 Mbps 2,2 giây còn 1,3; điện thoại 10 Mbps 4,1 còn 1,6; máy tính 3 Mbps 5,8 còn 2,1. Nhảy tới mục 23 ở 3 Mbps: 5,6 giây còn 0,5.
 **Why:** gói base64 phải tải và giải mã xong cả chương thì tấm đầu tiên mới hiện; phông nhúng trong CSS chặn lần vẽ đầu.
 **Tài liệu kèm theo:** 02, 04, 05, 06, 07, 08.
+
+### 12. Theo tài liệu cập nhật, ảnh mới, icon MISA (31/12/2026)
+**Yêu cầu:** khớp 26 dấu ấn với tài liệu mới; dùng ảnh mới; lời dẫn mở dưới 300 từ; icon trình duyệt là logo MISA; mascot mặc áo phông, quần hoặc váy, tương tác với người thật; hiển thị tốt và tải nhanh trên cả máy tính lẫn điện thoại; sửa câu 2027 bị cắt chữ.
+**Đã làm:** viết lại 26 mục, bố cục và ảnh theo số mới; cảnh mở chương 3, 4, phần kết và ảnh minh họa mục 16, 20, 21 lấy từ phim giới thiệu MISA; năm hình AI Agent theo nghiệp vụ ở mục 16; icon; báo trước ảnh bìa trong HTML; đo lại mốc khi trang đổi chiều cao; thêm `thu/on-dinh.mjs`.
+**Kết quả đo:** điện thoại giả lập 6 Mbps, CPU chậm 4 lần: bìa đủ ảnh 2,1 giây, không báo trước là 2,7.
+**Linh vật mặc đồng phục (31/12/2026):** vẽ lại bằng AMIS OneAI (mô hình GPT Image 2.5 Sunburst, 2K, 12 credit mỗi ảnh, 12 ảnh). Áo phông vàng MISA với quần hoặc váy xanh đậm.
+- Bìa: `kv-nhansu`, `kv-docsach`, `kv-cskh` mặc váy; `kv-bacsi` mặc quần, blouse mở; `kv-ba` chỉ đổi áo linh vật ở giữa. Dáng và tỉ lệ giữ như cũ nên không phải chỉnh `LINH_VAT`.
+- Trong bài: `canh2` thêm hai kỹ sư người thật; `mo-aaas` (vòng sáu AI Agent); `dong-phuc-{buoc,tay,hop,tiem,cafe}` là khung hình phim, chỉ đổi quần áo linh vật.
+- Giữ nguyên: `kv-bay`, `kv-totnghiep` (robot tròn, không có dáng người), `vp_ai` và năm hình `iso-*` (ảnh chủ dự án gửi, linh vật chưa mặc đồng phục), `canh3` (linh vật đã mặc áo sẵn).
+- Hình cũ ở `media-goc/ve/tho/cu/`.
+**Why:** lấy cảnh phim có sẵn vì đúng yêu cầu "đỡ phải gen lại" và giữ đồng nhất hình ảnh với phim.
+**Tài liệu kèm theo:** 01, 05, 06, 09.
+
+### 13. Góp ý vòng hai: ảnh khớp nội dung, bỏ ghi nguồn phim (31/12/2026)
+**Yêu cầu:** mười góp ý trên ảnh chụp trang; làm ấn tượng, chỉn chu hơn.
+**Đã làm:**
+- Mục 16: ảnh Tổng Giám đốc trình bày ở DX Summit thay khung hình phim, viết lại đoạn chữ. Năm hình `iso-*` cho linh vật mặc đồng phục.
+- Mục 15: `mo-aaas` là AVA cùng hai nhân viên MISA giữa bảy bảng số liệu ảo.
+- Mở chương 2 là cảnh AI Agent họp với khách (`canh2-hop`, bản làm sáng của `dong-phuc-hop`); chương 3 là AVA giúp chủ sạp vải (`ava-ho-kd`); chương 4 là cảnh bắt tay vẽ mới, mặt sáng đều (`bat-tay-moi`).
+- Mục 17: ghi chú số liệu lên sát dòng nguồn, chữ nhỏ. Mục 20: hai ảnh hướng dẫn hộ kinh doanh. Mục 21: bỏ ảnh quán cà phê.
+- Viết lại lời dẫn bốn chương; bỏ chú thích "từ phim" và đoạn chữ ở chân trang.
+**Chọn hình:** mỗi cảnh cho cả AMIS OneAI và Codex vẽ rồi so. Codex được dùng ở `canh3`, `canh4` và `iso-*`; OneAI ở `mo-aaas`. Đề bài để ở `cong-cu/ve-codex.py`.
+**Không còn dùng trên trang:** `dong-phuc-{tay,tiem,cafe}`, `canh2` cũ, `phim_*`; tệp gốc vẫn giữ.
+**Why:** ảnh phim đẹp nhưng không đúng việc bài đang kể, người đọc thấy lệch ngay.
+**Tài liệu kèm theo:** 05, 06.
